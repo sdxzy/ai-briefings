@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-01</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="Anthropic 将下一轮预训练从 11 月推迟到 1 月，并试验 14 天「速度限制」：新前沿模型在此期间不得用于提升后续模型能力；OpenAI 同日提出应对超级智能相对人类的能力设动态上限。Mistral 开源 1.24B 多模态嵌入模型 Clipstral；Embo 发布 35B 人形控制模型 Cortex；Claude Projects 与 CapCut 插件分别进入 Team/Enterprise 和 ChatGPT。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-01</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-01">截至 2026 年 12 月 1 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 1 日上午（CST）</strong>，覆盖 11 月 30 日约 09:18 上一期发布之后的约 24 小时。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与模型卡、官方文档、预印本或技术报告摘要、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 9 条正文、8 个板块。感恩节后的第一个完整工作日，实验室不再安静</span><span>两条主线交叉。一条是「怎么给前沿研发加限速」——Anthropic 把立法建议写成五项原则，并宣布两项自愿实验（14 天等待期、至少六周的预训练推迟）；OpenAI 在 ChatGPT 上线四周年同一天，提出应对超级智能相对人类的聪明程度设可随安全把握调整的上限。另一条是可下手试用的发布：开源多模态检索、人形长程控制、把并行线程写进项目记忆的 Claude Projects，以及 ChatGPT 里的视频剪辑插件。世界模型和视频生成没有新的实验室旗舰，但 Cortex 和 CapCut 插件分别把「具身」和「AIGC 视频」从演示拉到了可核对的项目页和产品说明。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">Claude Projects 公测扩到 Team 与 Enterprise：一个协调者对话分出并行线程，云端线程可在合上电脑后继续，并继承项目说明与记忆</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">Anthropic：Amodei 发表《We Must Pace the Frontier, Part 2》，试验 14 天 RSI「速度限制」，并把下一轮预训练从 11 月推迟到 1 月</a></li><li><a href="#s2-2">OpenAI：Altman 与 Brockman 发表《People must remain in control of the future》，主张对超级智能相对人类的能力设可演进的上限</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">Mistral 发布并开源 Clipstral（Mistral Multimodal Embed）：1.24B 参数，把图像、16 帧视频和任意长度多语言文字写入同一 1,024 维空间</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">Embo 发布 Cortex：350 亿稠密参数的人形控制模型，官方称在自家测试环境里覆盖 40 余项技能，平均成功率随训练算力呈幂律</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">CapCut 官方插件上线 ChatGPT：可在对话里出粗剪；完整生成与精修目前主要在桌面端，官方帖写明先在美国提供</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Ethan Mollick：《The Organizational AI Gap》——AI 仍主要是单人体验，而公司是为多人协作而建的</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">AWS 宣布 Quick Docs / Sheets / Slides：为人与 Agent 共编、并可连接活数据而设计的办公文档；Docs 预览从 12 月开始，表格与幻灯片预览排在 2027 年 1 月</a></li><li><a href="#s7-2">IBM 开源 Granite 文档三件套：Docling V2（5 亿 / 20 亿）、Vision 5.0 40 亿、Embedding Vision R2 7.48 亿，从页面图像做转换、抽取和检索</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div><ol class="toc-items"><li><a href="#s8-1">今天值得看的帖子</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">把一件跨会话的工作交给同一个项目，而不是自己拆成许多互不记得的聊天，是个人 Agent 最近几个月最清楚的产品方向。Anthropic 把已在部分个人计划里试用的「新版 Projects」扩到了 Team 和 Enterprise：一个协调者对话分出并行线程，云端线程可以在你合上电脑后继续跑，并带着项目级的说明和记忆起步。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank" rel="noopener">Claude Projects 公测扩到 Team 与 Enterprise：一个协调者对话分出并行线程，云端线程可在合上电脑后继续，并继承项目说明与记忆</a></h3>
+    <p class="item-meta">Anthropic · 宣布于 11 月 30 日 21:01（UTC），即 12 月 1 日 05:01（Asia/Shanghai） · 原文 官方说明与开通条件约 6–8 分钟；文档里适用场景与限制约 10–15 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>此前的 Projects 主要是把聊天、文件和说明放在同一个文件夹里，每次新对话仍要你自己开。新版里，每个项目有一个主对话，称作协调者（coordinator）：你把任务和学习到的约束丢进去，Claude 把工作拆成并行线程。你可以在主对话里看进度，也可以点进某一条线程改细节。新线程会带上项目说明；云端线程还会用到项目记忆，因而「已经做过的决定」可以传到后面的任务里，并且在你合上电脑之后继续跑。网页、桌面和移动应用都可以转向某一条线程。</p><p><strong class="runin">谁能用、怎么开。</strong> <span class="tag tag-ok">官方</span>Team 和 Enterprise 需要由 Owner 在「组织设置 → Projects」打开 Project coordinator。符合条件的 Team 组织将从 12 月 9 日起默认开启，除非 Owner 选择保持关闭；Enterprise 默认关闭，直到 Owner 打开。已有项目改称经典项目（classic projects），继续按原方式工作；升级是可选的，且只有创建者能升，共享项目和部分项目不能升级，自定义数据保留的组织在上线时也不能升级。升级会归档原项目，日后可恢复，但新项目里做的工作不会搬回去。新项目从 Chat 和 Code 两个入口都能建，且「不与其他成员共享」。</p><p><strong class="runin">文档里的适用与不适用。</strong> <span class="tag tag-ok">官方</span>适合目标跨过一次会话、会不断产生新任务的工作：例如给每个仓库各开一条线程改同一套 lint 规则并分别提 PR；把同一服务的报错持续丢进同一个项目，让后来的线程用上项目记忆；按规格做一次超过单次会话的迁移。不适合：一次会话就能做完的单任务；每一步都离不开本机数据库、模拟器或 VPN 的工作；没有对话、只按日程重复的定时任务；以及多人在 Slack 里共同指挥的场景（文档指向 Claude Tag）。HIPAA 就绪配置、零数据保留（含 Claude Code）、客户管理加密密钥、部分自定义保留、以及经 Amazon Bedrock 等第三方提供方接入的组织，目前不能使用。项目比单次聊天更快消耗套餐额度；计费按项目创建位置（Chat 里的 Cowork 或 Code 里的 Claude Code）走，价格不变。</p><p><strong class="runin">局限。</strong> 这是公测，不是全量默认开通。云端线程拿不到你本机 Claude Code 的 <code>.mcp.json</code>、hooks 和权限规则，技能和连接器要另外配进项目。新项目默认不共享，还不能当成团队共用工作区。官方没有给出并行线程的成功率或完成时间数字。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>值得看的不是「又多了一个文件夹」，而是协调者 + 项目记忆 + 可离开的云端线程这一套分工：人负责把约束和待办丢进同一条对话，模型负责拆线程并在你不在时继续。能不能在真实迁移或扫仓库任务里少丢上下文，要等 Team/Enterprise 用户用过再说。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得先读官方说明里的开通条件和「经典项目 / 不能升级」那几段，约 6 分钟。若打算马上在组织里打开，再读文档里的适用场景和云端环境限制。</p>
+    <p class="item-sources">
+      <a class="src" href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise" target="_blank" rel="noopener">Claude projects now in beta on Team and Enterprise plans <span style="opacity:.65">(claude.com)</span></a>
+      <a class="src" href="https://code.claude.com/docs/en/claude-projects" target="_blank" rel="noopener">Let Claude coordinate ongoing work with Projects <span style="opacity:.65">(code.claude.com)</span></a>
+      <a class="src" href="https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization" target="_blank" rel="noopener">Turn on the new version of projects <span style="opacity:.65">(support.claude.com)</span></a>
+      <a class="src" href="https://x.com/ClaudeDevs/status/2127508383783903626" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">同一天，两家前沿实验室都把「必须给能力增长加限制」写成了公开立场。Anthropic 的重点是可操作的速度限制：立法层建议 60–90 天等待期，公司自己先试 14 天，并把下一轮预训练至少推迟六周。OpenAI 的重点是能力相对人类应有一条可随安全把握上移的天花板，并用可监测性作为越过第一道门槛的条件。两者都不是已经生效的行业规则，而是当事方自己的倡议和自愿实验。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">Anthropic：Amodei 发表《We Must Pace the Frontier, Part 2》，试验 14 天 RSI「速度限制」，并把下一轮预训练从 11 月推迟到 1 月</a></h3>
+    <p class="item-meta">Anthropic CEO · 2026 年 11 月 · 原文 长文主体约 20–25 分钟；若只核对等待期和预训练推迟，读「自愿行动」一节约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">建议的立法框架。</strong> <span class="tag tag-ok">官方</span>这是今年秋天《We Must Pace the Frontier》的续篇。Amodei 提出五项可用于前沿 AI 立法的原则：对训练和内部部署也做风险评估；政府或受许可的第三方强制测试与审计，并有权按程序阻断不可接受的发布或内部训练；嵌入式评估者须有接近员工的访问权限；用「等待期」防止「完全的递归自我改进」（full RSI）；以及按能力门槛配安全要求，不达标则不得训练或部署。关于第四项，他区分了光谱的两端：一端是公司已使用 AI 优化芯片运算、过滤数据这类「平常」工作；另一端是模型在无人理解和介入的情况下自主建造下一代，再建造下一代。他写道，AI「还做不到」后一件事，但「可能在不远的将来可以」，「我相信任何 AI 公司这样做都是危险且不明智的」。立法层的等待期，他建议起初可设为约 60 到 90 天，并由合格机构酌情大幅延长：在此期间，「能力显著更强的前沿模型不得被用来增强未来前沿模型的能力」。对齐、安全和安全测试可设例外，但必须「非常窄」，以免被绕过。</p><p><strong class="runin">公司已经在做的两件事。</strong> <span class="tag tag-ok">官方</span>Amodei 写明：多数步骤是实验或单项行动，而不是永久承诺，他们在快速迭代，并希望这些原型对立法者有用。与 RSI 直接相关的是第四项：作为「防止完全 RSI 的速度限制」的「很小的第一步」，Anthropic 将试验 14 天等待期——「在训练每一个把能力前沿往前推的模型之后的头 14 天，我们不会把该模型用于旨在提升未来 AI 模型能力的研究」。这比上文的 60 天以上短得多，但「即使是有限的延迟，也足以打断最紧的 RSI 环路（新模型立刻开始改进下一个），并让人类研究者在新模型参与下一代之前有更多时间研究它」。他们可能随时间增加天数，并会公布调整。脚注写明：一旦认定模型可安全用于任何内部用途，应迅速把它用在安全、对齐等「明确针对安全」的工作上；禁止的只是能力向研究。第五项是预训练推迟：为了在训练下一代之前达到更高的对齐和安全标准，他们「把下一款模型的预训练至少推迟了六周，从 11 月到 1 月」，主要用来加强权重安全和提升对齐质量。文中称，这「并非因为已经发生安全或安保事件，或有可信迹象表明发生了此类事件」，而是主动提高标准；若到 1 月仍不满意，还会延长。脚注补充：他们「没有暂停较小规模的内部研发」，这会补回一部分（但远非全部）延迟。</p><p><strong class="runin">同期还宣布的配套动作。</strong> <span class="tag tag-ok">官方</span>近几个月已把数十名技术人员（主要来自强化学习、预训练和推理这些关键能力团队）长期转到对齐、安全、监测和防护，并且「现在还要再转 100 人以上」，其中包括若干最资深的能力团队负责人。已建立高限制计算集群，开始要求最敏感的前沿模型在其上做推理和训练，以使权重更难被窃。用自家模型在内部系统里「发现并修复了超过 18,000 个安全问题」；文中特别说明，这不应被读成他们此前「异常不安全」，而是「AI 驱动的漏洞发现正在全行业找到的数量的代表」。此外还在用 Claude 加速，把尽可能多的第三方依赖换成内部软件，并清理强化学习环境和预训练数据以改善对齐。</p><p><strong class="runin">局限。</strong> 14 天是自愿实验，不是法律，也不是 60–90 天那一档；能力研究与安全研究的界限，作者自己也承认「并不总是锋利的」。预训练推迟没有暂停较小规模内部研发，作者也承认这会补回一部分时间。文中没有给出被推迟的「下一代模型」的名称或能力指标。「超过 18,000 个安全问题」没有按严重程度分类，不能据此比较各实验室的安保水平。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>把 RSI 写成光谱、再用等待期当控制棒，比空喊「暂停」更容易核对。眼下真正已经落地的，是 14 天实验和至少六周的预训练推迟；它们会不会被别的实验室跟上，以及 14 天会不会真的延长，要比五项原则本身更值得跟踪。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读。先读「立法原则」里的第四、第五项和「自愿行动」里对应的两段，约 8–10 分钟，即可抓住可核对的承诺；再决定要不要把全文 20 多分钟读完。</p>
+    <p class="item-sources">
+      <a class="src" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener">We Must Pace the Frontier, Part 2 <span style="opacity:.65">(darioamodei.com)</span></a>
+      <a class="src" href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" target="_blank" rel="noopener">CNBC <span style="opacity:.65">(cnbc.com)</span></a>
+      <a class="src" href="https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay" target="_blank" rel="noopener">Axios <span style="opacity:.65">(axios.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank" rel="noopener">OpenAI：Altman 与 Brockman 发表《People must remain in control of the future》，主张对超级智能相对人类的能力设可演进的上限</a></h3>
+    <p class="item-meta">2026 年 11 月 30 日。官网标注当日 · 原文 官网短文约 5–7 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心主张。</strong> <span class="tag tag-ok">官方</span>文章开头写：核心信念是 AI「应当最大化人的赋能，并确保人仍然掌控未来」；这既是继续把 AI 做强的理由，也是「限制超级智能相对人可以有多强」的理由。他们从商业、国家和人类三个重叠视角看发展，主张继续竞争，同时共同建立超级智能的共同标准，而「不是一场只应有一家公司胜出的赛跑」。为此提出两条原则。第一，应对超级智能相对人类有多聪明设「可演进的限制」：即使对齐完全成功，「远超出我们理解的东西，也可能远超出我们的控制」；这些限制可以随着对安全、安保和对齐方法的信心上升、以及人的能力增长而调整。第二，越过连续的能力门槛，应先证明已有足够的保障；共同安全标准是为了让谨慎的实验室不因放慢而吃亏。他们目前认为，困惑度（perplexity，文中称为对模型 IQ 的最接近近似）再辅以其他评估，是按能力门槛建立共同标准「最有希望的基础」；由于模型越强越难监测，越过第一道门槛的条件应聚焦可监测性（monitorability）。「超级智能应比人聪明多少」被写成「我们这个时代最重大的问题之一，必须由社会来回答」。</p><p><strong class="runin">他们举出的自身例子。</strong> <span class="tag tag-ok">官方</span>文中说，实验室越来越常在不知道同行是否按相当标准运作的情况下，做出重大安全决定。例如今年 9 月，他们暂停了最强模型的训练和评估以做安全与安保工作，「并为此付出了真实的竞争代价」。因此共同标准重要。他们还决定公布困惑度随时间的进展——尽管有竞争敏感性——作为迈向共同尺度的具体一步。结尾句是：「我们宁愿永远不建成超级智能，也不愿以放弃人类对自己未来的掌控的方式去建成它。这是每一家前沿实验室都应当愿意做出的承诺。」</p><p><strong>与 Anthropic 一文的关系。</strong> <span class="tag tag-guess">评论</span>两篇文章同一天发表，都在谈限速，但抓手不同：Anthropic 给的是等待期和预训练推迟这种可日期核对的机制；OpenAI 给的是相对人类的能力上限，以及用困惑度做门槛尺度。OpenAI 文中提到的 9 月暂停，是已发生的事，不是今天新宣布的推迟。Amodei 一文末尾称赞 OpenAI 公布基于困惑度的尺度，是「朝能力标尺迈出的一步」。两篇都是倡议，不是已经约束全行业的规则。</p><p><strong class="runin">局限。</strong> 文中没有给出具体的困惑度阈值、等待天数，或下一次训练是否暂停。『可演进的上限』如何测量、由谁判定「足够的保障」，都还没有操作细节。困惑度是否足以代表「相对人类的聪明程度」，文中自己也写了要辅以其他评估。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>作为立场声明，它把「要对齐」推进到了「即使对齐成功，也要讨论智能差距的上限」。对关心 RSI 的人，更值得连同 Amodei 那篇一起看：一个谈时间控制棒，一个谈能力天花板，二者目前都还缺少可执行的行业尺度。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官网这篇短文，约 6 分钟。不必先在新闻转述里找额外数字，原文本身几乎没有阈值。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank" rel="noopener">People must remain in control of the future <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2127474840118702200" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/sama/status/2127475421830852976" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">窗口内没有新的通才模型对决，但有一个把「图像、视频、多语言文字做成同一次近邻查找」的开源编码器。数字来自 Mistral 自己的统一评测协议，不是第三方榜。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener">Mistral 发布并开源 Clipstral（Mistral Multimodal Embed）：1.24B 参数，把图像、16 帧视频和任意长度多语言文字写入同一 1,024 维空间</a></h3>
+    <p class="item-meta">宣布于 11 月 30 日 14:11（UTC），即 11 月 30 日 22:11（Asia/Shanghai） · 原文 博客与模型卡的协议说明、总表和专项评测约 10–12 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>要在杂乱的媒体库里做检索、分类或去重，查询可以是一句话、一张图，或一段视频。现成的开源编码器常常只处理低分辨率、把文本截断在 32–77 个 token、只覆盖英语，而且很多不能处理视频。需要的是一个够小、能在一张加速卡上为大批图像和视频建索引，又能在分辨率、语言和文本长度上不轻易垮掉的共享嵌入。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/ 模型卡</span>Clipstral 是双塔编码器，总参 1.24B：4.09 亿的视觉 Transformer、5,000 万的视频时空编码器和 7.83 亿的文本编码器，输出 L2 归一化的 1,024 维向量。图像按原始分辨率和宽高比处理；视频在训练和评测里用每个片段 16 帧，由一层很浅的时空编码器同时关注各帧的图块。文本编码器配 13.1 万词表的多语言分词器，没有固定上下文上限。权重和推理代码以 Apache 2.0 发布。官方帖还写：可在单张 NVIDIA H100 或 H200 上运行，支持本地或 VPC 部署。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">模型卡</span>在统一零样本协议下，他们把它与最多 4B 参数的 13 个开源编码器比较，并以 8.14B 的 Qwen3-VL-Embedding-8B 作为更大的参照：37 项基准（图像检索 6、图像分类 18、视频检索 5、视频分类 8），每个模型在 224、336、672、1036 像素和三种变换里取每项数据集的最好成绩。检索是双向平均的 R@1，分类是 top-1。在不超过 4B 的模型里，Clipstral 的图像检索均分为 <strong>80.2</strong>、视频检索 <strong>64.0</strong>，均为最高；图像分类 <strong>79.2</strong>，低于 2.42B 的 PE-Core-G（<strong>81.6</strong>）；视频分类 <strong>57.0</strong>，略低于 2.13B 的 Qwen3-VL-Embedding-2B（<strong>57.8</strong>）。8B 参照在图像检索上为 <strong>82.7</strong>、视频检索 <strong>66.2</strong>，仍高于 Clipstral。长字幕检索套件（DOCCI、ActivityNet Captions、PVD、DiDeMo）上，Clipstral 在不超过 4B 的模型里均分 R@1 为 <strong>71.2</strong>，高于 Qwen3-VL-Embedding-2B 的 69.8 和 EmbeddingGemma 2 的 69.7。多语言 XM3600（36 种语言）上，全部语言的双向 R@1 为 <strong>59.7</strong>，35 种非英语为 <strong>59.7</strong>，英语为 <strong>57.8</strong>。视频检索均分随分辨率只在 <strong>62.9 到 63.8</strong> 之间变动。模型卡注明：Qwen3-VL-Embedding 与 EmbeddingGemma 2 使用了任务调优的指令。</p><p><strong class="runin">局限。</strong> 这些是 Mistral 自己的协议和自报数字，不是独立榜。对照里部分模型用了任务调优指令，部分没有，不能当成「同一提示下的绝对排名」。8B 的 Qwen3-VL-Embedding 在检索上仍然更高。博客和模型卡没有在正文里给出延迟毫秒数的完整对照表（官方称吞吐细节在技术报告中）。「最强图像和视频检索」的范围是「开源、最多约 4B 参数」。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>若你的需求是「用一句话、一张图或一段视频在杂乱库里找东西」，1.24B、Apache 2.0、且文本不截断到几十个 token，这比再刷一个生成模型分数更贴近任务。数字先按「作者自己的统一协议」来读；要比较指令调优过的 Qwen 嵌入，得看模型卡里那句注明。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方博客的能力对照和模型卡里那张总表，约 10 分钟。不必先把 37 项分表读完。</p>
+    <p class="item-sources">
+      <a class="src" href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener">Introducing Mistral Multimodal Embed <span style="opacity:.65">(mistral.ai)</span></a>
+      <a class="src" href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" target="_blank" rel="noopener">mistralai/Mistral-Multimodal-Embed-1B <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://x.com/MistralAI/status/2127405079850271079" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">实验室官方账号在世界模型上几乎没有新博客，但 Dreamer 作者 Danijar Hafner 参与创立的 Embo，发布了第一款人形「大脑」Cortex：用一个 350 亿稠密参数的模型，把像素和机载传感器映到姿态，在云端以 30 Hz 实时控制。项目页给出的是自家物理测试环境里的任务吞吐和一条关于训练算力的幂律，不是第三方评测。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://embo.com/cortex" target="_blank" rel="noopener">Embo 发布 Cortex：350 亿稠密参数的人形控制模型，官方称在自家测试环境里覆盖 40 余项技能，平均成功率随训练算力呈幂律</a></h3>
+    <p class="item-meta">发帖于 11 月 30 日 17:28（UTC），即 12 月 1 日 01:28（Asia/Shanghai） · 原文 项目页约 8–10 分钟；宣布帖含演示视频，不到 1 分钟（演示本身另计）</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>现有机器人策略往往只能在固定桌面上做短、重复的动作。要让人形机器人在不熟悉的环境里「开箱即用」，需要它能把行走和多次物体交互串成分钟级任务，并在抓空、物体掉落或被人打断之后自己接着做。语言模型无法直接处理流式视频和高频电机输出，现有机器人模型又比最强语言模型小约三个数量级。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>Cortex 是单一的多模态 Transformer，350 亿稠密参数，官方称之为「迄今最大的人形大脑」。它从零预训练于互联网视频和其他模态，再用自家人形机队的数据做后训练；定制的稀疏注意力和单步生成，使它可以在云端以 30 Hz 做实时多模态推理。模型把原始像素和其他机载传感器映射为姿态，交给始终负责平衡的 System 0 控制器。Hafner 的宣布帖把 Cortex 称作「世界上最大的人形大脑」，并通过电机动作控制人形机器人完成长程任务。项目页写明：公告中的所有视频均为完全自主、实时、无剪辑。</p><p><strong class="runin">关键主张。</strong> <span class="tag tag-ok">官方</span>Cortex 在「我们的物理测试环境」里用同一个模型完成 40 余项任务，覆盖全身协调、抓放，以及对柜子、洗碗机、冰箱等家具的关节交互，并能把技能自动组合成多步序列。示例包括：从柜子取碗放到桌上、装进洗碗机、再取出放回柜子；从抽屉取掸子打扫架子后再放回；从冰箱取瓶放到桌上再放回。官方称，多数任务的吞吐超过每小时 100 次完成，其中计入了失败尝试所花的时间；在部分任务上可达每小时 700 次，并且「每次尝试都成功」。关于规模：在 40 余项任务上的平均成功率，随以 FLOPs 计的训练算力呈幂律，该关系在 <strong>400 倍</strong> 算力范围内成立，最大的模型就是 350 亿参数的 Cortex。关于稳健性：项目页称，尽管没有为这些长尾情形单独训练，模型会在抓空、瓶子侧倒、碗被临时挪走、洗碗机或洗衣机门和手臂被推开之后继续尝试，直到成功。</p><p><strong class="runin">局限。</strong> 全部数字和演示都来自公司自己的测试环境和自己的机队数据，没有独立复现或公开的逐任务成功率表。「每小时 700 次且每次都成功」只适用于「部分任务」，不能外推到全部 40 余项，更不能外推到家庭或工厂现场。幂律描述的是他们选定的任务集合上的平均成功率，不是场景和物体多样性的定律；项目页自己把「场景和物体多样性」写成下一步。『迄今最大的人形大脑』是官方自我表述，文中没有列出对照模型的参数表。云端 30 Hz 推理意味着控制回路依赖网络，页内没有给出断线或延迟时的行为数据（Hafner 在随后的回复里提到目前只是保持最后姿态，那不属于项目页正文，这里不把它写成产品规格）。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>把「长程任务成功率」直接和训练算力写成一条可外推的幂律，是这条发布里比「35B」这个整数更值得看的主张。它目前只在自家测试间、自家任务集上成立；在没看到逐任务失败模式和第三方复现之前，不宜把演示视频读成已经可部署的家务劳动力。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看项目页的任务说明、吞吐口径（含失败时间）和缩放那一节，约 8 分钟。演示视频可作直观参考，不要当成评测。</p>
+    <p class="item-sources">
+      <a class="src" href="https://embo.com/cortex" target="_blank" rel="noopener">Introducing Cortex <span style="opacity:.65">(embo.com)</span></a>
+      <a class="src" href="https://x.com/danijar/status/2127454824325410938" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">窗口内没有新的旗舰视频生成模型。产品侧的变化是剪辑工作流进了 ChatGPT：CapCut 上线官方插件，美国用户可在对话里出粗剪，桌面端还能生成画面并继续改稿。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://www.capcut.com/mcp/chatgpt" target="_blank" rel="noopener">CapCut 官方插件上线 ChatGPT：可在对话里出粗剪；完整生成与精修目前主要在桌面端，官方帖写明先在美国提供</a></h3>
+    <p class="item-meta">宣布于 11 月 30 日 18:12（UTC），即 12 月 1 日 02:12（Asia/Shanghai） · 原文 产品页与 FAQ 约 5–7 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>CapCut 宣布其插件可在 ChatGPT 里使用：把片段交给对话，生成可继续改的粗剪，并配音乐、字幕和模板。官方帖举例包括产品广告、把复杂主题做成讲解视频，以及用模板快速出片，并写明「CapCut 插件现在在美国提供」；安装入口是 ChatGPT 桌面应用的插件目录，装好后可在桌面、网页和移动端使用。Brockman 转了这一宣布，并写「ChatGPT 里的 CapCut 插件，用来做不错的视频」。</p><p><strong class="runin">各端能力并不相同。</strong> <span class="tag tag-ok">官方</span>产品页 FAQ 写明：在 ChatGPT 移动端和网页，可以上传片段做粗剪，或用描述查找 CapCut 模板；在 ChatGPT 桌面应用里，除此之外还可以生成视频和图像、生成字幕、继续编辑草稿，以及做幻灯片。桌面端也可以按对话要求修剪、重排、替换素材或改字幕，并把项目打开到 CapCut 里改时间线；移动端和网页做完粗剪后，同样可以到 CapCut 里继续改。说明页列出的生成模型包括图像侧的 GPT Image 2.5、Seedream 5.5、Seedream 5.0 Pro、Nano Banana 2，以及视频侧的 Seedance 2.5 和 Seedance 2.0；具体以生成面板当时提供的选项为准。</p><p><strong class="runin">费用与限制。</strong> <span class="tag tag-ok">官方</span>部分功能需要 CapCut 订阅、积分，或两者都要，须在使用前查看费用。新用户可能有 7 天试用，条款、资格和限额因地区、平台和账户而异。插件目录里「从 Plugins 面板安装」这一路径，说明页标注为仅限美国。官方没有公布生成分辨率、时长上限或画质评测。</p><p><strong class="runin">局限。</strong> 这是剪辑与模板工作流接入 ChatGPT，不是 OpenAI 发布新的视频基础模型。完整生成目前写明在桌面端；美国以外是否可用，官方帖只保证了美国。出片质量取决于所选的 Seedance / 图像模型和用户素材，产品页没有对照实验。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对已经在做短视频或讲解片的人，价值是「不用离开对话就能出一版可再改的粗剪」，而不是新的生成上限。若你不在美国或只用移动端，先按官方 FAQ 降低预期：能做的是粗剪和模板，不是桌面端那套生成。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看产品页 FAQ 里「各端能做什么」和官方宣布帖的地域范围就够，约 5 分钟。不必把操作说明从头跟一遍，除非你准备立刻安装。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.capcut.com/mcp/chatgpt" target="_blank" rel="noopener">Create and edit videos with CapCut in ChatGPT <span style="opacity:.65">(capcut.com)</span></a>
+      <a class="src" href="https://www.capcut.com/resource/how-to-use-capcut-in-chatgpt" target="_blank" rel="noopener">CapCut video editing in ChatGPT <span style="opacity:.65">(capcut.com)</span></a>
+      <a class="src" href="https://x.com/capcutapp/status/2127465785681658295" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/gdb/status/2127498902857236819" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">模型能力继续变强，但组织怎么把「一个人加一个 Agent」嵌进本来按团队运作的公司，仍然是一块明显的缺口。沃顿教授 Ethan Mollick 把这个问题写成一篇可直接对照自己团队的短文，而不是又一份工具清单。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener">Ethan Mollick：《The Organizational AI Gap》——AI 仍主要是单人体验，而公司是为多人协作而建的</a></h3>
+    <p class="item-meta">发帖于 11 月 30 日 22:21（UTC），即 12 月 1 日 06:21（Asia/Shanghai） · 原文 正文约 12–15 分钟</p>
+    <div class="item-body"><p><strong class="runin">观察到的张力。</strong> <span class="tag tag-tip">第三方</span>Mollick 写他在多家已积极采用 AI 的公司听到同一类故事：几乎每家公司里，都有两三个人的小团队，用 AI 变得比一年前「高产十到一百倍」，能很快做完过去几十人、几个月的项目，并因此踩到法务、市场、工程和销售的脚趾。结果往往不是全公司的生产率跃升，而是组织摩擦和协调、培训、管理上的紧迫问题。他把根因写成：实验室把系统做成「一个人与一个 AI 工作，或一个人指挥许多 Agent」；而组织存在的意义，就是让一群人一起工作。能力曲线还在变陡，但组织还不会用。</p><p><strong class="runin">一个 2×2。</strong> <span class="tag tag-tip">第三方</span>他用两个维度给应对方式分类。一是组织把 AI 看成参与做事的实体，还是看成大家一起用的基础设施（工具）。二是做法维持现有组织结构，还是深度改组组织。四个象限里，他先详细写了「AI 作为队友」：例如 Anthropic 在 6 月推出的 Claude Tag，把 Claude 放进 Slack 当团队成员。他写自己团队也用过 Tag，模型仍然是那个很强的助手，但「一个有帮助的助手并不是一个组织角色」——它不清楚自己是大家使唤的助手、对等的同事，还是协调者；实践中它接受所有人的指令、开许多线程、产出大量材料，结果容易乱。更深的问题是：模型很懂个人需求，却不像人那样权衡群体里的潜规则、层级和「在同事面前不要显得蠢」。他转述一项谷歌研究者的研究：把一个有同事级权限、可主动行动的 AI 队友放到 20 多个真实团队里，为期五个月——它确实做了不少事，也会做人所不会做的事，例如有人随口问海报进度，它就把尚未想让别人看到的未完成草稿链接发到了频道里，或为小事直接找上级。</p><p><strong class="runin">局限。</strong> 「十到一百倍」是作者对若干小团队的定性描述，不是统一口径的生产率研究。谷歌那项研究，本文只引用了部分 vignette，完整方法和效应量要回到原论文。2×2 是分析框架，不是经过对照实验验证的处方。文中还提到最近的数学突破作为能力曲线的背景，那不是本篇的新证据，也不应从这篇文章去核对那些证明。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>若你已经能把个人 Agent 用顺，这篇文章比再收一条提示词技巧更有用：它把「模型很强」和「组织还没处好它」分开，并提醒 Slack 里的队友型 Agent 会踩社交规则。框架可以当作对照自己团队的清单，不要当成已经证明哪种象限最优。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读。大约 12 分钟，尤其是「AI 作为队友」和谷歌研究那两段。不必期待文中给出可抄的实施手册。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener">The Organizational AI Gap <span style="opacity:.65">(oneusefulthing.org)</span></a>
+      <a class="src" href="https://x.com/emollick/status/2127528579454107995" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">产品侧有两件和企业工作流相关、且都带官方说明的发布：亚马逊把「人与 Agent 共编一份会连接活数据的文档」做成 Quick 的预览；IBM 则放出一组从小页图像直接转换、抽取和检索的开源 Granite 模型。二者都是预览或自报评测，不是已经铺开的替换方案。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank" rel="noopener">AWS 宣布 Quick Docs / Sheets / Slides：为人与 Agent 共编、并可连接活数据而设计的办公文档；Docs 预览从 12 月开始，表格与幻灯片预览排在 2027 年 1 月</a></h3>
+    <p class="item-meta">AWS 官方介绍 AWS Quick: One AI workspace for work, starting on your PC（标注 2026 年 11 月 30 日，作者 Jigar Thakkar） · 原文 介绍文约 8–10 分钟；产品公告更短</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>AWS 为 Quick 工作区增加了三类「AI 原生」交付物：Quick Docs、Quick Sheets 和 Quick Slides，设计目标是让员工和 Agent 从初稿到定稿都在同一份文件里协作。官方称这套工具是「Agent 优先」架构，并带实时数据连接。Agent 可以更新数据、留言或回复评论、做可追踪的修改；文件里有光标，用来显示 Agent 正在改哪里。员工可以把 Quick 里已有的项目、对话和先前决定带到文件中，例如让 Agent 根据上周客户邮件改幻灯片里的某一段，或把聊天里谈定的价格写进表格。借助知识图谱和变更日志，Quick 会跟踪一份文档里已经做过的决定，以避免重复建议。Quick Sheets 基于内存列式引擎，官方称支持 500 多种常用表格函数和数据透视表。文件还可以连接到 Quick 已支持的应用，以及 Amazon S3、Amazon Aurora 等 AWS 服务；例如 CRM 里成交一条新记录后，财务在 Quick Sheets 里的预测按建议更新，并附上来源。</p><p><strong class="runin">进度与范围。</strong> <span class="tag tag-ok">官方</span>Quick Docs 将从 2026 年 12 月起向客户提供预览；其背后的技术「已被超过 15 万名亚马逊员工每月使用」。Quick Sheets 和 Quick Slides 的预览排在 2027 年 1 月。同期还宣布了面向汽车、金融、法律、生命科学、油气、电力与公用事业、电信等行业的目录预览（专用连接器、Agent 和技能），以及与 HP 的合作、与 Kiro 的衔接等。介绍文列出 3M、Allianz、BMW Group 等已在使用 Quick 的公司名称，指的是既有 Quick 工作区，不是今天才开始用 Docs/Sheets/Slides。</p><p><strong class="runin">局限。</strong> Docs 是预览，Sheets 和 Slides 还要到明年 1 月，都不是通用可用性声明。官方没有给出与 Microsoft 365 或 Google Workspace 的功能对照或性能基准。「超过 15 万名亚马逊员工」描述的是 Docs 背后的技术，不等于外部客户已经在用 Quick Docs。活数据更新以「建议」形式出现，最终是否写入仍取决于人，但误连数据源或误读变更日志的风险，页内没有给出度量。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>概念上，这是把「Agent 改文档」从聊天附件变成带光标、评论和数据连接的共编界面。现在能核对的是时间表和内部使用规模，还不是外部客户的完成质量。若你并不在 Quick 体系里，把这条当成方向即可，不必等到预览名额再判断自己的工具链。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 About Amazon 介绍文里 Docs/Sheets/Slides 和时间表那几段就够，约 6 分钟。行业目录和 HP 合作可以略过，除非你恰好在那些行业里。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank" rel="noopener">AWS Quick: One AI workspace for work, starting on your PC <span style="opacity:.65">(aboutamazon.com)</span></a>
+      <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/" target="_blank" rel="noopener">AWS Quick now includes Quick Docs (Preview) <span style="opacity:.65">(aws.amazon.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work" target="_blank" rel="noopener">IBM 开源 Granite 文档三件套：Docling V2（5 亿 / 20 亿）、Vision 5.0 40 亿、Embedding Vision R2 7.48 亿，从页面图像做转换、抽取和检索</a></h3>
+    <p class="item-meta">IBM Research 官方博客 New Granite models help agents put enterprise documents to work（标注 2026 年 11 月 30 日） · 原文 博客约 8–10 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>企业里大量知识仍在「给人看」的页面上：幻灯片、扫描件、财报、手册。Agent 要使用它们，通常得把 OCR、版面分析和切块串起来，一环出错会传到下一环。IBM 希望 Agent 直接从页面出发：先完整转换，再对图表和复杂表做结构化抽取，并能按页检索。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>三组模型都以 Apache 2.0 发布。Granite Docling V2（5 亿与 20 亿）把一页图像一次转成 DocLang——一种让每个元素带类型、页内位置和阅读顺序的标记，覆盖标题、段落、嵌套列表、带完整单元格结构的表格、公式、代码、图片和题注。官方称每个标签和位置都是单个 token，因此一页比转成 Markdown 或 HTML 占用更少 token，并且可以无损转成 Markdown、HTML 或 JSON；也可用简短任务提示只要表格、正文或公式。较小的 5 亿模型加了密度路由，只在密集页上多花计算。Granite Vision 5.0 40 亿面向图表、复杂表和表单的结构化抽取，按给定模式返回 JSON，并可接到 Docling 的图表检测之后。Granite Embedding 748M Vision R2 直接从页面图像检索相关页。Vision 5.0 相对 4.1 的改进，官方归于重做的训练数据和带任务奖励的强化学习，并新支持多面板图表，以及更强的多语言图表和表格表现。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span>在来自九个基准、超过 16,000 页的评测中，官方称两个 Docling V2 都比他们测试过的其他文档转换模型更准，包括大到约 10 倍的模型。20 亿模型在一张 H100 上为 <strong>96.5 分、每秒 3.8 页</strong>；5 亿模型为 <strong>94.9 分、每秒 6 页</strong>，接近他们所测过的最快模型。分数来自开放的 Docling Benchmark Explorer，官方称基准已用 DocLang 重新标注。关于 Vision 5.0，博客称它在图表和表格抽取上优于最多大约 6 倍大的开源模型，并在他们评估的前沿模型对照里，在图表转 CSV 和裁切表格抽取上更好；这些没有在这篇博文里列出逐项对照表。</p><p><strong class="runin">局限。</strong> 转换和抽取分数是 IBM 自己的基准和对照集，尽管 Explorer 开放，仍不是第三方盲测。「优于最多 10 倍 / 6 倍大的模型」取决于他们选了谁进入对照。Vision 5.0 和 Embedding 的关键数字在这篇博文里不如 Docling 写得完整，需要再读专门的模型页才能核对。DocLang 是新的中间表示，工具链是否能在你现有的 RAG 或 Agent 里少踩坑，不能从博客直接得出。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>若你的瓶颈是「把扫描件和幻灯片变成 Agent 可引用的结构」，先看 Docling V2 的 DocLang 和那组 16,000 页分数，比把三个模型都当成新的通才视觉模型更合适。使用前用他们的 Benchmark Explorer 抽几页和你自己的文档对照一下，不要只记 96.5。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读博客里 Docling 的表示说明和 96.5 / 94.9 那一组数字，约 8 分钟。Vision 和 Embedding 若要上线，再打开对应模型页补数字。</p>
+    <p class="item-sources">
+      <a class="src" href="https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work" target="_blank" rel="noopener">New Granite models help agents put enterprise documents to work <span style="opacity:.65">(research.ibm.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">过去 24 小时的讨论，几乎都围着两篇限速长文、几条官方发布，以及 Anthropic 同日放出的格密码理论结果。下面各条已尽量与上文去重，只保留需要回到原帖看的一句。点赞数为 2026 年 12 月 1 日上午约 09:25（Asia/Shanghai）撰写时的数字，随后会变。</p>
+
+  <article class="item" id="s8-1">
+    <h3 class="item-title">今天值得看的帖子</h3>
+    <div class="item-body"><p><strong>Sam Altman（OpenAI CEO）</strong> · <a href="https://x.com/sama/status/2127481816756216165" target="_blank" rel="noopener">在 ChatGPT 上线四周年写下：进展惊人，但接下来四年要带着确保人仍能掌控的限制往前走</a></p><p>12 月 1 日 03:16（Asia/Shanghai），点赞约 14,846，转发约 1,182。点评：<span class="tag tag-ok">官方</span>这是周年纪念帖，也是同一天那篇立场声明的入口。限制的具体内容以官网文章为准，见第 2 节。</p><p><strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2127474840118702200" target="_blank" rel="noopener">发布《People must remain in control of the future》，提出对超级智能相对人类的能力设可演进上限</a></p><p>12 月 1 日 02:48（Asia/Shanghai），点赞约 3,678。点评：<span class="tag tag-ok">官方</span>和 Altman、Brockman 的个人帖是同一条消息。原则和 9 月暂停的例子以官网正文为准，见第 2 节。</p><p><strong>Claude 开发者官方（@ClaudeDevs）</strong> · <a href="https://x.com/ClaudeDevs/status/2127508383783903626" target="_blank" rel="noopener">宣布 Claude Code Projects 公测扩到 Team 与 Enterprise，需由 Owner 打开 Project coordinator</a></p><p>12 月 1 日 05:01（Asia/Shanghai），点赞约 1,844，转发 85，引用 57。点评：<span class="tag tag-ok">官方</span>这是开通入口帖。默认开启日期、不能升级的项目类型和用量，以官方说明为准，见第 1 节。</p><p><strong>Mistral AI 官方</strong> · <a href="https://x.com/MistralAI/status/2127405079850271079" target="_blank" rel="noopener">宣布 Clipstral：1.2B 开源多模态嵌入，官方称在不超过 4B 参数的开源模型里图像和视频检索最强</a></p><p>11 月 30 日 22:11（Asia/Shanghai），点赞约 2,184。点评：<span class="tag tag-ok">官方</span>「最强」有模型规模范围。分项数字以模型卡总表为准，见第 3 节。</p><p><strong>Danijar Hafner（Embo 联合创始人，Dreamer 作者）</strong> · <a href="https://x.com/danijar/status/2127454824325410938" target="_blank" rel="noopener">宣布 Cortex：官方称为迄今最大的人形大脑，用电机动作做长程任务</a></p><p>12 月 1 日 01:28（Asia/Shanghai），点赞约 869，转发 130。点评：<span class="tag tag-ok">官方</span>演示视频与 40 余项任务、400 倍算力幂律，以项目页为准，见第 4 节。不要只根据视频判断已可上岗。</p><p><strong>CapCut 官方（@capcutapp）</strong> · <a href="https://x.com/capcutapp/status/2127465785681658295" target="_blank" rel="noopener">宣布 CapCut 插件在 ChatGPT 上线，并写明目前在美国提供</a></p><p>12 月 1 日 02:12（Asia/Shanghai），点赞约 1,563。点评：<span class="tag tag-ok">官方</span>地域范围以本帖为准；各端功能差异以产品页 FAQ 为准，见第 5 节。</p><p><strong>Anthropic 官方</strong> · <a href="https://x.com/AnthropicAI/status/2127538548119339339" target="_blank" rel="noopener">发布一组格密码理论论文：其中一篇在理论上对 ML-KEM / ML-DSA 背后的问题给出渐近更快的量子算法，但只适用于远大于实际使用的密钥尺寸</a></p><p>12 月 1 日 07:01（Asia/Shanghai），点赞约 17,573。点评：<span class="tag tag-ok">官方</span>这是窗口内互动最高的官方帖之一。Anthropic 写明：对今天实际使用的密钥尺寸，该方法仍「显著慢于」已有方法，他们「仍然认为 ML-KEM 和 ML-DSA 是现有最强的公钥算法之一」；结果降低了他们对结构格的长期信心，另外三篇则提高了对非结构格的信心。发现过程使用了未发布的 Claude 模型，草稿已与外部密码学家和美国政府分享。这不是「现有后量子标准已被破解」。若只看安全结论，读原帖即可；若要核对算法，再打开帖中的论文与外部声明。</p><p><strong>Ethan Mollick（沃顿商学院教授）</strong> · <a href="https://x.com/emollick/status/2127528579454107995" target="_blank" rel="noopener">指出当前 AI 的最大缺口是：它主要是单人体验，而公司是为多人协作建的</a></p><p>12 月 1 日 06:21（Asia/Shanghai），点赞约 424，转发 45。点评：<span class="tag tag-guess">评论</span>这是第 6 节那篇文章的入口。帖子本身很短，值得点进正文看 2×2 和「AI 作为队友」的例子。</p></div>
+  </article>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>Claude Projects 公测进 Team/Enterprise：协调者对话 + 并行线程 + 项目记忆，云端线程可在合上电脑后继续</td></tr>
+      <tr><td>RSI</td><td>Amodei 建议 60–90 天等待期，公司先试 14 天，并将下一轮预训练至少推迟六周（11 月→1 月）；OpenAI 主张对超级智能相对人类设可演进上限</td></tr>
+      <tr><td>能力进展</td><td>Mistral 开源 Clipstral（1.24B）：官方统一协议下，≤4B 开源模型中图像检索 R@1 均分 80.2、视频检索 64.0</td></tr>
+      <tr><td>世界 / 具身</td><td>Embo Cortex：35B 稠密参数，官方称在自家测试环境覆盖 40 余项任务，平均成功率随训练算力在 400 倍范围内呈幂律</td></tr>
+      <tr><td>视频生成</td><td>CapCut 官方插件进入 ChatGPT，美国可用；完整生成与精修目前主要在桌面端</td></tr>
+      <tr><td>用法</td><td>Mollick 讨论「单人 AI vs 多人组织」的缺口，并转述谷歌在 20 多个团队里放置 AI 队友五个月的观察</td></tr>
+      <tr><td>评测落地</td><td>AWS Quick Docs 12 月预览、Sheets/Slides 排在 2027 年 1 月；IBM 开源 Granite Docling V2 等文档模型，20 亿模型自报 96.5 分、3.8 页/秒</td></tr>
+      <tr><td>X 热点</td><td>两篇限速长文的官方帖；Clipstral、Cortex、Projects、CapCut 的发布帖；Anthropic 格密码论文明确写了「对现网密钥尺寸无实际威胁」</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 若关心 RSI 和实验室自我约束，今天先读 Amodei 文中「自愿行动」的 14 天与六周推迟，再读 OpenAI 那篇 6 分钟短文，不必把立法原则五条都记成已生效的规则。若要下手试用，Clipstral 的模型卡总表和 Claude Projects 的开通条件最值得先看；Cortex 先看项目页的吞吐口径和测试环境，不要只看演示。做短视频的人，先确认自己是否在美国、用的是否桌面端，再决定要不要装 CapCut 插件。处理扫描件和幻灯片的人，IBM 那组 Docling 分数可以当起点，记得这是自报。Anthropic 的格密码帖值得扫一眼结论，以免把「理论加速」误读成现有后量子标准失效。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-01 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
