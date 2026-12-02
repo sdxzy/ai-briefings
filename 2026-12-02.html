@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-02</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="Amazon 发布开源权重编码模型 Ergo（1.1T / 55B 激活，1M 上下文），独立评测 Intelligence Index 38，与 GPT-6.1 Terra（medium）持平；DeepMind 开源 CellGemma，虚拟筛选后在实验室验证了使耐药肿瘤细胞对 CAR T 重新敏感的候选药物。EnvOpt 论文显示：用更强的数据 Agent 按可追溯训练目标迭代构造环境，小模型可连续提升，而原样让 Codex 自己进化数据则没有稳定增益。Kling 将 Dolby Vision 接入 AI 视频工作流；Claude Managed Agents 在 Bedrock 进入预览。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-02</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-02">截至 2026 年 12 月 2 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 2 日上午（CST）</strong>，覆盖 12 月 1 日约 09:26 上一期发布之后的约 24 小时。另补写昨日只在 Quick 条目里带过的 Shared Kiro Crew（官方文标注 11 月 30 日）。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与模型卡、预印本或技术报告摘要、独立评测页、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 10 条正文、8 个板块。主线是「开源权重终于有一家美国云厂商拿出可核对的编码模型」</span><span>Ergo 的权重、Bedrock 价格和 Artificial Analysis 分数可以并排看；同一天 DeepMind 把细胞响应预测做成可下载的 CellGemma，并且把虚拟筛选的结果送进了湿实验室。RSI 方向没有新的实验室限速声明，但 EnvOpt 把「数据面自我迭代」写成了可复现的失败分析——更强的数据 Agent 若不去对齐训练目标，成绩甚至会掉。视频侧不是新的生成模型，而是成片链路：Kling 接入 Dolby Vision，Runway 与 Pika 上线 Seed Audio 1.5。世界模型没有新的实验室旗舰（GR00T 2 已在 11 月中旬报道过），今天用一篇互相反馈的想象—规划论文补上这一栏。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">Shared Kiro Crew：团队共用同一套记忆、技能和日程，一个人的纠正会变成全员可用的技能；本机权限在此版本里仍是「全员同一套」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">EnvOpt：按可追溯的训练目标闭环改造可执行环境；Qwen3-4B / 8B / 30B-A3B 平均分别 +16.22、+7.40、+6.36 个百分点，而原样的 Codex 数据 Agent 没有稳定增益</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">CellGemma：DeepMind 开源基于 Gemma 4 E4B 的细胞响应预测模型；在 32 项评测上全部超过群体均值，并在甲状腺癌细胞系里验证了使 GPNMB 低表达肿瘤细胞对 CAR T 重新敏感的候选药物</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">RecWM：在同一步展开里让规划和想象互相修正；加入互反检查后，平均规划成功率从 70.9% 升到 79.1%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">Kling 与杜比合作，在 AI 视频工作流中接入 Dolby Vision；目前向 Premier、Ultra+ 和 Team 方案开放</a></li><li><a href="#s5-2">Runway 与 Pika 上线 Seed Audio 1.5：可为视频生成对话、音乐和音效，官方称单次最长 6 分钟、最多 6 个声音参考，并可分轨、覆盖 30 余种语言</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Claude Managed Agents for Amazon Bedrock 进入预览：AWS 运维 Agent 服务，工具和代码在你自己的账户里运行；官方称覆盖 14 个区域，不另收一层服务费</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Amazon 发布并开放权重的 Ergo：1.1T 总参数 / 55B 激活、1M 上下文的 MoE；Bedrock 定价每百万 token 输入 1 美元、输出 3 美元；独立评测 Intelligence Index 38，与 GPT-6.1 Terra（medium）持平</a></li><li><a href="#s7-2">NVIDIA 预告 Nemotron 4 Super：面向编码与企业知识工作 Agent，官方称吞吐最高约 5 倍，计划 2027 年初推出；同期宣布的 Nemotron 3.5 Decision 计划 12 月中旬发布</a></li><li><a href="#s7-3">OpenAI 扩大与 AWS 的合作：符合条件的客户已可在 Bedrock 上使用 Daybreak 的 GPT-6 Cyber / Sol / Luna；GPT-6.2 Cyber 向符合条件的客户提供 API、Codex 与 Bedrock 的早期访问</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div><ol class="toc-items"><li><a href="#s8-1">今天值得看的帖子</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">个人 Agent 的记忆如果只留在某一个人的会话里，团队就得反复教同一条规则。AWS 在 re:Invent 期间把原本面向个人的 Kiro Crew 做成了共享工作区：记忆、技能和日程归整个团队，一个人的纠正会写成大家都能用的技能。昨日简报只在 Quick Docs 一条里提到「与 Kiro 的衔接」，没有单独写 Shared Crew 本身，今天补上。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise" target="_blank" rel="noopener">Shared Kiro Crew：团队共用同一套记忆、技能和日程，一个人的纠正会变成全员可用的技能；本机权限在此版本里仍是「全员同一套」</a></h3>
+    <p class="item-meta">About Amazon 官方介绍 Kiro launches a shared, self-learning AI workspace to help teams ship software faster（标注 2026 年 11 月 30 日） · 原文 介绍文与博客约 8–10 分钟；文档里权限与计费约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">要解决的问题。</strong> <span class="tag tag-ok">官方</span>编码 Agent 已经能并行做代码审查、依赖更新和告警排查，但大多数仍只为一个人工作。你给自己的 Agent 讲过的超时重试规则，同事的 Agent 并不知道；交接班时，上一段调查还停在别人的会话里。团队只好把教训抄进 steering 文件，而副本不会随后来的纠正一起更新。</p><p><strong class="runin">做法。</strong> <span class="tag tag-ok">官方</span>共享 Crew 是一个持久、可自我改进的 Agent 工作区：同一套记忆、技能、日程、webhook、已连接的工具与权限、身份和推理预算。任何人都可以给它派活、纠正做法或审它交回的结果；每次请求、纠正和批准都记在具体的人身上。个人 Agent 和私人对话仍分开，不会流入共享 Crew。官方用支付客户端举例：Omar 发现固定次数重试会撑破调用方超时预算，要求只在超时后重试、每次先算剩余预算、并始终带同一幂等键；Crew 改完测试后，把这条纠正写成技能。一周后 Ines 要接账本服务客户端，不必再从空白开始。记忆来自过往工作和互动（例如团队偏好用某个库）；技能是可被团队读、改或退役的文件，「团队而不是 Agent 对做法有最终决定权」。工作还可以在团队离开后继续：例如美国的开发者把依赖升级交给 Crew 过夜，测试失败时欧洲的同事可以接着处理。</p><p><strong class="runin">怎么开、有哪些限制。</strong> <span class="tag tag-ok">官方</span>需要 IAM Identity Center。你要准备一台（或至少一个操作系统账户）专供该 Crew 使用的机器，在控制台创建 Crew 和 API 密钥，在机器上安装 Kiro Crew 并添加队友；队友用桌面应用登录后打开共享 Crew。此版本没有按人划分的权限：被加入的人拥有对该机器上同一套文件、仓库、工具、凭证和设置的相同访问；只有机器所有者保留终端、已存密钥和谁能连上 Crew 等少量控制。每个 Crew 占用一个席位，队友在其中的用量记在该 Crew 上。MCP 工具必须打开，否则定时任务、子 Agent 和记忆等会缺失且不报错。官方提到 Delta Air Lines、Ericsson、Nissan、Siemens、SmugMug 等客户，以及「月活跃用户同比接近 9 倍」，这些是 Kiro 整体而不是 Shared Crew 上线当天的用量。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是把「项目记忆」从单人会话扩到团队共用工作区，和 Claude Projects 里「协调者 + 项目记忆」是同一类问题的另一面：一个偏个人并行线程，一个偏团队共享教训。真正要核对的，是纠正能否稳定变成可编辑的技能文件，以及「全员同一操作系统账户」在真实仓库里是否可接受。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得先读产品博客里的支付客户端例子和文档里的权限、席位、MCP 限制，约 8 分钟。介绍文里的客户名单可以略过。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise" target="_blank" rel="noopener">Kiro launches a shared, self-learning AI workspace to help teams ship software faster <span style="opacity:.65">(aboutamazon.com)</span></a>
+      <a class="src" href="https://kiro.dev/blog/crew-for-teams/" target="_blank" rel="noopener">Shared Kiro Crew: one AI agent workspace for your whole team <span style="opacity:.65">(kiro.dev)</span></a>
+      <a class="src" href="https://kiro.dev/docs/crew/shared-crews/" target="_blank" rel="noopener">Shared Kiro Crew <span style="opacity:.65">(kiro.dev)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">实验室没有新的限速声明。今天更值得看的，是一篇把「数据面 RSI」写成闭环、并诚实展示失败的论文：让强 Agent 根据模型行为去改训练环境，小模型可以一轮轮变好；但若只把同样强的 Agent 放开自己进化数据，平均成绩还会掉。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2611.41901" target="_blank" rel="noopener">EnvOpt：按可追溯的训练目标闭环改造可执行环境；Qwen3-4B / 8B / 30B-A3B 平均分别 +16.22、+7.40、+6.36 个百分点，而原样的 Codex 数据 Agent 没有稳定增益</a></h3>
+    <p class="item-meta">预印本 EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training（arXiv:2611.41901，2026 年 12 月 1 日提交批次） · 原文 摘要与第 1 节、主结果表约 15–20 分钟；全文更长</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>要训练「会用工具的 Agent」，训练数据往往不是一段静态文本，而是可执行环境：有状态、工具行为、任务和自动校验。数据中心式的 RSI（recursive self-improvement，递归自我改进）希望根据这一轮模型的表现，自动改下一轮该练什么。作者观察到，即便是能力很强的数据 Agent，也经常把这条链弄断。例如：轨迹里已经出现「用户只是要显示文件，模型却改写了文件内容」，Agent 在报告里记下了成绩下降，下一轮却去调整库存任务的采样，而不是针对「未经请求不得改文件」来造环境。又例如：某音频投递任务的 rollout 已经全部拿到满分，Agent 仍按同样难度再采样一批，新任务再次全部满分，训练信号消失。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>EnvOpt 把环境演化组织在可追溯的训练目标周围，对应三个常出问题的环节：用可追溯行为图汇总轨迹并保留指向原始案例的链接，避免只看到片面失败模式；用规划—实现— refinement 的迭代构造，把目标落实成逻辑一致、行为对齐的可执行环境；用按目标整理的上下文，把数据、训练动态和后续评测结果接到下一轮。数据 Agent 实例是配备 GPT-6 Astra（高推理力度）的 Codex；演化过程中还可使用 GPT-5.5 API 和四张 A100。被训练的是 Qwen3-4B-Instruct-2507、开启推理的 Qwen3-8B，以及 Qwen3-30B-A3B-Instruct。对照包括：什么都不训（None）、同样用 Codex 做数据 Agent 但不加 EnvOpt 约束（Codex-Vanilla）、用 Codex 一次性生成后不再改的固定环境做在线强化学习（Fixed-Env），以及从 AWM、EnvScaler 已发布数据中各采样 3,000 条任务的静态环境扩展。EnvOpt 自身的任务预算约为 960 条，大约是那两个静态方法的三分之一，但数据会随轮次更新。公开评测曲线覆盖第 0 到第 10 轮，第 0 轮是未训练基线。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在留出的私有测试集上，EnvOpt 相对未训练基线的平均分（τ²-Bench、BFCL-v4、AppWorld 三套的平均）为：4B 从 22.08 到 38.30（+16.22 个百分点），8B 从 28.63 到 36.03（+7.40），30B-A3B 从 32.18 到 38.54（+6.36）。Codex-Vanilla 的平均分反而分别 −1.74、−7.03、−1.16 个百分点。作者还测量了 Codex + GPT-6 Astra 直接分析原始轨迹时的覆盖率：在来自三套基准的 1,860 条轨迹上，任务模式覆盖平均 78.1%，失败机制覆盖平均 58.8%。</p><p><strong class="runin">局限。</strong> 被改进的是中小规模 Qwen 模型，造数据的是更强的 Codex / GPT-6 Astra，所以这不是「模型完全靠自己改进自己」，而是人设计的数据 Agent 闭环在改另一套权重。实验限于带自动校验的工具使用任务，作者自己把更长的演化周期、更广的任务域和人类偏好反馈列为后续工作。个别对照在单套基准上可以超过 EnvOpt（例如 30B 的 Fixed-Env 在 AppWorld 上为 34.52，高于 EnvOpt 的 31.35），平均分仍是 EnvOpt 更高。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这篇的价值主要在问题定义和失败案例，而不在又提出一个环境生成器。它把「让 Agent 去造训练数据」从听起来必然进步，改写成必须对齐「行为→目标→可执行环境→反馈」这条链；否则更强的数据 Agent 也会改错地方，甚至把模型练差。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要、三个失败例子和 Table 1，约 15 分钟。若你正在做 harness / 数据面迭代，再读方法三部分如何把目标追溯回去。不必把 +16.22 记成前沿模型的自我进化幅度。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2611.41901" target="_blank" rel="noopener">EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">领域模型里，今天有一条带湿实验验证的开放权重发布，而不是只有排行榜分数。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma：DeepMind 开源基于 Gemma 4 E4B 的细胞响应预测模型；在 32 项评测上全部超过群体均值，并在甲状腺癌细胞系里验证了使 GPNMB 低表达肿瘤细胞对 CAR T 重新敏感的候选药物</a></h3>
+    <p class="item-meta">Google DeepMind 官方博客 CellGemma: Predicting cell responses to help accelerate cancer research（标注 2026 年 12 月 1 日） · 原文 博客约 8–10 分钟；模型卡里的设定和分项表约 10–15 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>给细胞用药或做基因扰动，很少只改变一个靶点，而会在多条通路上引发连锁反应，并且取决于细胞类型。研究者常常只能凭经验在实验室试自己熟悉的基因或药物，绝大多数组合不会被测到。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>CellGemma 建在 Gemma 4 E4B 上：总参数 80 亿（含 embedding），有效参数 45 亿，42 层，上下文 16K，词表约 28.2 万，并为大约 2 万个人类蛋白编码基因各设一个独立 token，避免把基因名切成碎片。它先在 scBaseCount、HCA、CellxGene 等非扰动单细胞数据上做细胞类型注释等预训练，再在 10 个公开扰动数据集上微调，覆盖小分子、单基因与组合 CRISPR、细胞因子和临床研究。关键设计是：不预测完整表达谱，而预测相对「均值平移」（mean-shift，各扰动共享的那部分反应）的残差，只输出上调或下调的基因排序（<code>+GENE</code> / <code>-GENE</code>）；再用按数据集配备的轻量 ExpressionDecoder，把排序和基线表达映射成连续表达量和对数折变。官方称，相对去年 270 亿参数的模型，它体积约为六分之一，却比简单统计平均值多捕获近 50% 的「真实生物学信号」，并且是他们研究中唯一在全部 32 项评测（含未见扰动、未见药物机制、未见供体、未见细胞系、未见组合）上都超过群体均值的模型。模型卡给出 Pearson Δ 分项，例如 Tahoe「未见扰动」为 0.56±0.02，对照均值平移 0.26±0.02；EmeraldBay「未见机制」为 0.34±0.02，对照 0.08±0.01。</p><p><strong class="runin">实验室验证。</strong> <span class="tag tag-ok">官方</span>他们与学术合作者提出一个肿瘤学问题：能否提高抗原 GPNMB 在低表达或几乎不表达该抗原的肿瘤细胞表面的水平，从而使针对 GPNMB 的 CAR T 细胞重新有效。CellGemma 做了超过 100 万次虚拟模拟，覆盖近 2 万个人类基因的全基因组筛选和 1.5 万种药物的化学筛选，并优先给出候选药物。研究者在 GPNMB 低或检测不到的甲状腺癌细胞系中测试这些药物：其中几种提高了肿瘤细胞表面的 GPNMB 蛋白表达；先用这些药物预处理再与人源 GPNMB CAR T 共培养，可以清除肿瘤细胞，而单用 CAR T 不能。官方称之为实验室概念验证，并配了 48 小时活细胞荧光成像对照。权重按 Apache 2.0 发布，可在 Hugging Face、Colab 和 Google AI Studio 使用。博客链到预印本《Predicting Transcriptional Responses to Diverse Perturbations with CellGemma》。</p><p><strong class="runin">局限。</strong> 湿实验写的是「几种」优先药物和甲状腺癌细胞系上的概念验证，博客没有给出被测细胞系数、成功比例或体内数据，不能读成已经可进入临床的疗法。32 项评测和「多捕获近 50% 信号」是官方自报；ExpressionDecoder 按数据集配备，换到全新实验体系时还要看能否迁移。模型是非对话式的文本模型，输入需要基线细胞的高表达基因列表和均值平移预测，不是通用生物医学聊天机器人。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>值得看的是「先预测相对均值的残差，再把优先结果送进实验室」，而不是又一个 45 亿参数的生物学大模型。若你并不做扰动筛选，读博客里的实验设计和模型卡设定就够，不必把 32 项全表抄下来。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方博客里方法三点和实验室那一节，约 8 分钟。要核对分项分数再打开模型卡。预印本留给真正做这条线的人。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">CellGemma: Predicting cell responses to help accelerate cancer research <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://gemma.ai/models/cellgemma/model-card/" target="_blank" rel="noopener">模型卡 <span style="opacity:.65">(gemma.ai)</span></a>
+      <a class="src" href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener">google/cellgemma-e4b <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://x.com/GoogleDeepMind/status/2127810443485851867" target="_blank" rel="noopener">Google DeepMind <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/GoogleResearch/status/2127838105776554461" target="_blank" rel="noopener">Google Research <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">实验室没有新的具身旗舰。NVIDIA 在华盛顿 GTC 的新闻稿里再次提到 GR00T 2，但该模型已在 11 月中旬的简报里单独写过，今天不重复。补一条今天 arXiv 批次里、把「规划」和「想象」写成可互相改写的世界模型论文。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2611.41827" target="_blank" rel="noopener">RecWM：在同一步展开里让规划和想象互相修正；加入互反检查后，平均规划成功率从 70.9% 升到 79.1%</a></h3>
+    <p class="item-meta">预印本 Reciprocal World Models: Mutual Refinement of Planning and Imagination（arXiv:2611.41827 · 原文 摘要约 5–8 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>世界模型靠预测「采取某个动作之后会看到什么」来支持决策。常见的生成方式是先定动作、再展开观察；动作一旦写下，后续想象里出现的新视觉证据就不能回头改这个决定。作者举的是序贯「动作然后观察」式生成，而不是已经在机器人本体上部署的闭环控制。</p><p><strong class="runin">方法与数字。</strong> <span class="tag tag-ok">论文</span>Reciprocal World Model（RecWM）用带掩码的离散扩散，联合生成推理、动作和观察。训练分两段：先分别学会「给定动作预测观察」和「从视觉上下文推断动作」，再学习联合生成。推理时用 Reciprocal Decoding（RecD）：在修改过的掩码下重新评估已提交的动作和视觉 token，把得不到支持的预测再掩掉并重新生成。实验是指令引导的世界建模，任务为网格游戏和第一人称导航。作者称，在联合解码上加上互反检查后，平均规划成功率从 70.9% 升到 79.1%，末帧 DreamSim（越低表示生成帧与目标越接近）从 0.155 降到 0.130；逐步的配对分析显示，被触发的修正总体上改善了动作与观察的一致性。</p><p><strong class="runin">局限。</strong> 这是仿真与游戏式环境，不是真机或开放世界视频。70.9%→79.1% 是作者自己的平均规划成功率，对照是「同一套联合解码、去掉互反检查」，不是对外部旗舰世界模型的横向比较。DreamSim 的绝对数值需要结合他们的任务图像来理解，单独记两个小数意义有限。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>方法清楚：允许展开过程中的视觉证据改写已经写下的动作。贡献是解码时的互反修正，而不是新的大规模世界模型。对关心「想象是否能反过来约束规划」的人，读摘要即可；不必当成可下载的通用世界模型。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和 Reciprocal Decoding 那一段即可，约 8 分钟。没有真机或长视频需求的，可以停在摘要。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2611.41827" target="_blank" rel="noopener">Reciprocal World Models: Mutual Refinement of Planning and Imagination <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/F1y1113/RecWM" target="_blank" rel="noopener">F1y1113/RecWM <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">今天没有新的旗舰视频生成模型，更新落在成片两端：画面的 HDR 呈现，以及给已有镜头配对话、音乐和音效。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://www.newsfilecorp.com/release/326668" target="_blank" rel="noopener">Kling 与杜比合作，在 AI 视频工作流中接入 Dolby Vision；目前向 Premier、Ultra+ 和 Team 方案开放</a></h3>
+    <p class="item-meta">Kling AI 新闻稿 Kling AI Integrates Dolby Vision for AI Video Creation（Newsfile / Media OutReach，标注 2026 年 12 月 1 日 11:46 ET） · 原文 新闻稿约 4–6 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Kling AI 宣布把 Dolby Vision 接入其 AI 视频创作工作流，并称这是 Dolby Vision 首次出现在 AI 视频生成平台中。创作者可以在流程里直接为完成的视频选择 Dolby Vision，新闻稿用来形容效果的是更亮的高光、更深的黑色、更丰富的颜色和更清楚的细节。Kling 产品与运营负责人 Wayne Wen 和 Dolby Laboratories 娱乐业务高级副总裁的表态，重心都是「在内容被做出来的地方」提供这种呈现，而不是宣布新的生成模型。官方帖写明：该功能现已向 Kling AI 的 Premier、Ultra+ 和 Team 方案开放。有用户指出在 X 上看到的演示偏 SDR 时，官方回复该帖使用了为 X 优化的 SDR 版本，原始导出支持 Dolby Vision HDR。</p><p><strong class="runin">局限。</strong> 这是成片的 HDR 呈现，不是新的生成模型，也没有公布分辨率、码率、色彩精度或与其他平台的对比分数。「首次接入 AI 视频生成平台」是新闻稿的表述，这里没有做全市场核对。免费或低档方案是否可用，官方帖没有写。Kling 博客目录页在核对本期时尚未列出一篇可点开的对应博文，条款与适用范围以新闻稿和官方帖为准。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对已经在用 Kling 出片、并且需要投到支持 Dolby Vision 的屏幕上的人，这是可立刻核对的产品开关；对还在解决多镜头一致性或运动质量的人，它不改变生成模型本身的能力。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读新闻稿开头和官方帖里的方案范围即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.newsfilecorp.com/release/326668" target="_blank" rel="noopener">Kling AI Integrates Dolby Vision for AI Video Creation <span style="opacity:.65">(newsfilecorp.com)</span></a>
+      <a class="src" href="https://x.com/Kling_ai/status/2127780287748722777" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/Kling_ai/status/2127798506748334341" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://x.com/runwayml/status/2127909636233888212" target="_blank" rel="noopener">Runway 与 Pika 上线 Seed Audio 1.5：可为视频生成对话、音乐和音效，官方称单次最长 6 分钟、最多 6 个声音参考，并可分轨、覆盖 30 余种语言</a></h3>
+    <p class="item-meta">Runway 官方账号宣布帖 这里（2026 年 12 月 2 日 07:36 Asia/Shanghai） · 原文 两条官方帖各约 1–2 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Runway 称 Seed Audio 1.5 已在其平台上线，可用视频和声音参考为场景生成语音、音乐和音效，把对白翻译到 30 种语言，并把声轨拆成可编辑的人声与音乐分轨。Pika 的宣布列出同一产品的要点：为任意视频生成对白、音乐和音效；单次最长 6 分钟；6 个声音参考；可分离分轨；30 余种语言。两边都提供了产品内试用链接。本期没有找到 Seed 官方单独发布的技术报告，功能边界以这两条官方帖为准。</p><p><strong class="runin">局限。</strong> 这是平台上新的音频模型接入，不是 Runway 或 Pika 自研的新视频模型。官方帖没有给出音质分数、唇形同步指标、价格或适用套餐。6 分钟、6 个参考和 30 余种语言是产品说明，不是独立评测。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>若你的瓶颈已经从「出画面」变成「给画面配稳定的对白和音效」，这两条官方帖足够决定要不要去产品里试一条；不要把它们写成新的视频生成模型发布。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 直接看两条官方帖即可，不必另找长文。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/runwayml/status/2127909636233888212" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/pika_labs/status/2127927494141473048" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">产品上，Anthropic 把「由官方运维、工具仍在你账户里跑」的 Claude Agent 放进了 Bedrock 预览，适合已经在 AWS 里做长程任务、并希望沿用现有身份和审计的人。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener">Claude Managed Agents for Amazon Bedrock 进入预览：AWS 运维 Agent 服务，工具和代码在你自己的账户里运行；官方称覆盖 14 个区域，不另收一层服务费</a></h3>
+    <p class="item-meta">AWS 产品公告 Claude Managed Agents for Amazon Bedrock is now available in preview（标注 2026 年 12 月 1 日） · 原文 公告约 4–6 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Claude Managed Agents 是由 AWS 运维的托管服务，用来在客户已有的 AWS 环境里运行 Claude Agent。公告写：Anthropic 构建并针对 Claude 做了调优，使工具调用、上下文处理和重试「与模型行为相匹配」。你可以构建会规划、写代码并运行、调用工具、完成长多步任务的自主 Agent；与 Agent 相关的输入输出数据留在 AWS 内，访问由已有的 AWS 身份和权限管理。工具和代码在你自己的 AWS 账户中运行，静态加密；每个 Agent 和会话的访问用 IAM 控制，活动可用 CloudTrail 和 CloudWatch 审计。举例包括现代化遗留系统、处理安全事件、跑研究实验或收集审计证据。该预览在北美、南美、欧洲和亚太的 14 个 AWS 区域提供。官方称对 Managed Agents 本身不另收费，只支付 Agent 用到的 Claude 模型和 AWS 资源。它被标明为 Anthropic 提供的第三方内容，使用条款与在 Bedrock 上使用 Anthropic 模型相同。入口是 Bedrock 控制台或 Anthropic SDK。</p><p><strong class="runin">局限。</strong> 这是预览，不是通用可用性声明。公告没有列出支持的具体 Claude 型号、会话时长上限、并发限制或与在 Anthropic 原厂 Agent 产品中的功能差异。14 个区域的完整名单要到文档里核对。「不另收费」仍取决于模型和所耗 AWS 资源的账单。媒体和部分转述还提到「Claude 可经 AWS AI Factories 在客户自己的数据中心运行」；我核到了 AI Factories 的基础设施说明，但没有找到列明 Claude 型号、隔离条款和开通步骤的对等官方公告，故不作为本条事实。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对已经把身份、日志和工具放在 AWS 里的团队，这是一条可核对的「模型在 Bedrock、工具在我的账户」路径。它并不自动解决记忆、技能或跨会话上下文，那些仍要自己接。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读这则公告即可，约 5 分钟；若打算试用，再按公告去文档里核对区域和限制。</p>
+    <p class="item-sources">
+      <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener">Claude Managed Agents for Amazon Bedrock is now available in preview <span style="opacity:.65">(aws.amazon.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">今天的权重和评测都围绕同一件事：美国云厂商把可下载的编码模型放到了独立榜上。NVIDIA 同期预告了明年才出的 Nemotron 4 Super；OpenAI 则把网络安全模型更深地接到了 Bedrock。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Amazon 发布并开放权重的 Ergo：1.1T 总参数 / 55B 激活、1M 上下文的 MoE；Bedrock 定价每百万 token 输入 1 美元、输出 3 美元；独立评测 Intelligence Index 38，与 GPT-6.1 Terra（medium）持平</a></h3>
+    <p class="item-meta">Amazon Frontier Model Research 官方介绍 Introducing Amazon Ergo（标注 2026 年 12 月 1 日） · 原文 官方介绍与基准表约 12–15 分钟；Artificial Analysis 模型页和宣布帖约 6–8 分钟；许可证关键条款约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">模型是什么。</strong> <span class="tag tag-ok">官方</span>Ergo 是面向软件工程和 Agent 工作流的开源权重模型，混合专家 Transformer，总参数 1.1 万亿，每个 token 激活 550 亿，上下文 100 万 token，最大输出 12.8 万 token。Amazon Bedrock 上官方标称输出速度超过每秒 400 token，定价为每百万输入 token 1 美元、缓存输入 0.03 美元、输出 3 美元；Turbo 模式标称每秒 2,200 token，限量预览，价格待公布。官方称 Bedrock 上零数据保留、提示和输出不用于训练，并在 Nitro 上运行、运维人员零访问。自有硬件方面，SGLang 与 vLLM 宣布首日支持。权重分三种精度：MXFP4（默认，626 GB）、MXFP8（1.17 TB）、BF16（2.22 TB）。许可证是 Amazon Ergo Open-Weights License，不是 Apache：允许使用、微调、分发和出售副本，但若许可证人或其关联公司经营「把模型以 API 或托管端点提供给第三方」的 Model as a Service 业务，且任意连续 12 个月合计总收入超过 2,000 万美元，须另签书面协议后才能把该模型（含定制版）作为这项业务的一部分提供；内部使用、研究，以及把模型作为自有产品功能的组成部分，不受这一条限制。另有可接受使用政策，并禁止试图还原训练数据。</p><p><strong class="runin">官方自报基准。</strong> <span class="tag tag-ok">官方</span>Amazon 称，在其报告的七项编码基准上，Ergo 在美国开源权重模型中全部第一；在全部开源权重对照里，七项中四项第一。需要把「自家运行」和「独立榜」分开。自家运行的例子：DeepSWE pass@1 为 74.2（对照里 Kimi K3.1 Pro 为 77.9，故这项不是开源权重第一）；FrontierSWE v2 为 31.5；Terminal-Bench 4.0 pass@1 为 46.2（Kimi K3.1 Pro 为 63.3）；内部 FMR-Bench 的 AI SWE pass@1 为 65.4，在开源权重对照中最高，但仍低于闭源的 Opus 5.5（85.3）和 GPT-6 Astra（80.8）。标注为独立公开榜的 AutomationBench-AA，官方表里 Ergo 为 70.0，Kimi K3.1 Pro 为 73.3。官方还称，在 FMR-Bench 的 AI SWE 上，Ergo 平均每任务 14.3 分钟、1.41 美元，比 Kimi K3.1 Pro 的 21.7 分钟、1.58 美元更快约 50%、成本约低 10%。模型卡写明了本版限制：只处理文本，不能读图；始终会做推理，简单任务也会多花输出 token；首轮准确率落后最强闭源模型，长程 Agent 工作建议让它自己测试和验证；科学与通识类基准相对更弱。安全评估按 Amazon Frontier Model Safety Framework 进行，详细报告尚未发布。</p><p><strong class="runin">独立评测。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 在 Intelligence Index v5.0.2 上给 Ergo 打 38 分，称其为新的领先美国开源权重模型，领先 Inkling 2 Small（31）和 Muse Spark Open（xhigh，25）7 分，与专有的 GPT-6.1 Terra（medium，38）持平。编码方面，Terminal-Bench 4.1 任务为 49%（Inkling 2 Small 为 14%），FrontierCode 2.0.1 为 29%（Inkling 2 Small 为 25%）；AA-Briefcase Elo 为 1633（Inkling 2 Small 为 1527）；AutomationBench 为 69% 部分得分、40% 严格全过。通识方面偏弱：AA-Omniscience v1.1 为 19 分，准确率 34%，幻觉率 23%，作答率 50%。每个 Index 任务约用 13.9 万输出 token（含推理），略少于 Inkling 2 Small 的 15.0 万，但远高于同为 Index 38 分的 GPT-6.1 Terra（medium，约 1.1 万）。宣布帖写每任务成本 1.64 美元，模型页写 1.65 美元，以模型页为准。模型页还给出首 token 18.55 秒、输出速度每秒 164 token（这是他们的测量口径，不要和官方 Bedrock「超过每秒 400 token」直接混用），以及每百万缓存写入 1.25 美元。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>Ergo 值得看，正是因为官方数字和独立榜可以并排核对：编码和工作流是强项，通识和幻觉是短板，同样 38 分比 GPT-6.1 Terra 贵得多的输出 token。许可证允许自用和微调，但不等于可以无限制地拿去开模型 API。「美国开源权重第一」成立的范围是 AA 的 Index 和官方声明的部分编码项，不是所有公开基准上对 Kimi 的全面领先。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 先看 Artificial Analysis 宣布帖和模型页，约 6 分钟，再按需翻官方介绍里带 † 的独立榜和模型卡限制。真要部署，再读许可证第 3 条和可接受使用政策。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Introducing Amazon Ergo <span style="opacity:.65">(aboutamazon.com)</span></a>
+      <a class="src" href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener">Amazon Ergo <span style="opacity:.65">(aws.amazon.com)</span></a>
+      <a class="src" href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Amazon-FMR/Ergo <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" target="_blank" rel="noopener">Amazon Ergo Open-Weights License <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/models/amazon-ergo" target="_blank" rel="noopener">Artificial Analysis：Amazon Ergo <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2127880592868229498" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/awscloud/status/2127853202699661765" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">NVIDIA 预告 Nemotron 4 Super：面向编码与企业知识工作 Agent，官方称吞吐最高约 5 倍，计划 2027 年初推出；同期宣布的 Nemotron 3.5 Decision 计划 12 月中旬发布</a></h3>
+    <p class="item-meta">NVIDIA 新闻稿 NVIDIA Open Models Advance Frontier for Enterprises and Industries（标注 2026 年 12 月 1 日，华盛顿 GTC） · 原文 新闻稿前半关于 Nemotron 的部分约 6–8 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>NVIDIA 宣布新的 Nemotron 4 开源模型家族，首个亮相的是面向长程编码和知识工作 Agent 的 Nemotron 4 Super，计划 2027 年初推出。新闻稿称其采用新架构，在编码、数学和多语言基准上「最高可达 5 倍」的吞吐，并写「同类中最高效率」「前沿精度」这类概括性表述，没有在这篇稿里给出可核对的基准表或参数量。Nemotron 4 由 Nemotron Coalition 的数据、轨迹、训练环境和领域知识共同建设，稿中点名的伙伴包括 Baseten、H Company、Mistral、NAVER、Nous Research 和 Perplexity。同期宣布的还有可后训练的决策模型 Nemotron 3.5 Decision，用于加快 Agent 决策并降低计算消耗；多方报道和文档线索将其发布时间写在 12 月中旬，本期没有核到可下载的权重页。新闻稿还打包提到 Model Risk Bench、面向表格预测的 Kumo、医疗的 CodonFM 5B、机器人的 GR00T 2 和物理 AI 的 Alpamayo 2 Edge。其中 GR00T 2 已在 11 月中旬简报中写过，这里不展开；其余几项在这篇稿里同样缺少可独立核对的主数字，故不单列。</p><p><strong class="runin">局限。</strong> Super 还没有权重、API 或独立评测，「5 倍吞吐」没有写清对照模型和基准明细，不能当成已经可试用的模型。Decision 的具体体量、基准和许可证要以发布当天的模型卡为准。新闻稿后半是覆盖多个行业的产品打包，容易把「计划推出」读成「今天可下」。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和当天可下载、可在独立榜上核对的 Ergo 不同，这条目前是路线图。把它记在 2027 年初和 12 月中旬两个日期上即可，不必提前采用稿中的效率形容词。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 扫新闻稿开头的要点和官方帖即可，约 4 分钟。等 Super 或 Decision 真正给出模型卡再深入。</p>
+    <p class="item-sources">
+      <a class="src" href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank" rel="noopener">NVIDIA Open Models Advance Frontier for Enterprises and Industries <span style="opacity:.65">(nvidianews.nvidia.com)</span></a>
+      <a class="src" href="https://x.com/NVIDIAAI/status/2127873158245998930" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-3">
+    <h3 class="item-title"><a href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">OpenAI 扩大与 AWS 的合作：符合条件的客户已可在 Bedrock 上使用 Daybreak 的 GPT-6 Cyber / Sol / Luna；GPT-6.2 Cyber 向符合条件的客户提供 API、Codex 与 Bedrock 的早期访问</a></h3>
+    <p class="item-meta">OpenAI 官方说明 OpenAI and AWS expand partnership at re:Invent（标注 2026 年 12 月 1 日） · 原文 OpenAI 说明约 5–7 分钟；AWS 公告更短</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>OpenAI 称，在 Bedrock 上运行不到 6 个月，其模型用量增长快于该平台上的其他提供方。今天的新进展分两层。第一层已经可用：符合条件且获 Daybreak 批准的 AWS 客户，可在 Bedrock 上使用 Daybreak Red 的 GPT-6 Cyber，以及 Daybreak Blue 的 GPT-6 Sol 与 GPT-6 Luna，用于查找可利用缺陷和测试防御。AWS 公告写，GPT-6 Cyber 是面向高级安全任务的 GPT-6 Astra 变体，在 ExploitGym（衡量模型能否利用指定漏洞）上为 48.5%，相对 GPT-5.6 Cyber 的 32.1% 提高约 51% 的相对幅度；这些是 AWS 公告中的数字。第二层是新产品：OpenAI 官方帖宣布 GPT-6.2 Cyber，称其具有「前所未有的网络安全能力」和更高效的 token 使用，符合条件的客户可通过 OpenAI API、Codex 和 Amazon Bedrock 获得早期访问；并写明这是建立在上述 Daybreak 模型「今天已可使用」之上。OpenAI 说明正文曾写 GPT-6.2 Cyber「即将登陆 Bedrock」，官方帖把早期访问写得更具体，两者一并记下，不以帖子覆盖说明里尚未展开的评测细节。配套措施包括：向关键服务行业中符合条件的 AWS 客户提供由 OpenAI 出资、总额最高 2,500 万美元的 AWS 积分，每户最高 5 万美元，用于 Bedrock 上符合条件的 Daybreak 模型，积分于 2027 年 3 月 31 日到期；以及双方联合的前线工程支持。文中举例，摩根大通计划在 Bedrock 上把 OpenAI 网络安全模型用于红队和渗透测试，最终是否改动仍由银行安全团队决定。</p><p><strong class="runin">局限。</strong> Daybreak 和 GPT-6.2 Cyber 都不是向所有 Bedrock 用户默认开放，需要资格与审批。「前所未有」是官方营销用语，本期没有看到 GPT-6.2 Cyber 的独立评测或可与 48.5% 对照的官方分数，不要把 GPT-6 Cyber 的 ExploitGym 数字记到 6.2 头上。积分有行业和金额限制，会到期。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对已经在 AWS 里做安全运营的人，这是一条可申请的产品路径；对一般编码或 Agent 工作，它不是今天最值得切换的模型。把「今天可用的 GPT-6 Cyber」和「早期访问的 GPT-6.2 Cyber」分开记。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读 OpenAI 说明和官方帖各一遍即可，约 6 分钟。只有打算申请积分或 Daybreak 资格时，再点公告和申请页。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">OpenAI and AWS expand partnership at re:Invent <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/" target="_blank" rel="noopener">Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol &amp; GPT-6 Luna from OpenAI are now available on Amazon Bedrock <span style="opacity:.65">(aws.amazon.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2127923202923860274" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/gdb/status/2127922680372633952" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+
+  <article class="item" id="s8-1">
+    <h3 class="item-title">今天值得看的帖子</h3>
+    <div class="item-body"><p><strong>Artificial Analysis 官方（独立评测机构）</strong> · <a href="https://x.com/ArtificialAnlys/status/2127880592868229498" target="_blank" rel="noopener">宣布 Ergo 为新的领先美国开源权重模型：Intelligence Index 38，并给出 Terminal-Bench 4.1、FrontierCode、Omniscience 等分项</a></p><p>12 月 2 日 05:40（Asia/Shanghai），点赞约 1,093，转发约 101。点评：<span class="tag tag-tip">第三方</span>这是今天核对 Ergo 时最值得点开的帖。Index 38 与 GPT-6.1 Terra（medium）持平，但每任务约 13.9 万输出 token，对后者约 1.1 万；Omniscience 19 分和 23% 幻觉率，说明它不是通才第一。分项不要和 Amazon 自报的 Terminal-Bench 4.0、AutomationBench-AA 70.0 混用，见第 7 节。</p><p><strong>Nathan Lambert（Interconnects 作者，开源模型训练与评测）</strong> · <a href="https://x.com/natolambert/status/2127927365929972024" target="_blank" rel="noopener">认为美国开源权重最合理的路径是云厂商为了云业务而放出强模型，并称 Ergo 是一个「愉快的意外」</a></p><p>12 月 2 日 08:46（Asia/Shanghai），点赞约 107。点评：<span class="tag tag-guess">评论</span>这不是评测，而是对「谁会持续放出可商用的美国开源权重」的判断。和许可证里对大规模模型即服务的额外协议一起看，比只看「开源」二字完整。</p><p><strong>Greg Brockman（OpenAI 总裁）</strong> · <a href="https://x.com/gdb/status/2127922680372633952" target="_blank" rel="noopener">为与 AWS 扩大合作的公告背书，并复述「在 Bedrock 上不到 6 个月，用量增长快于其他提供方」</a></p><p>12 月 2 日 08:27（Asia/Shanghai），点赞约 335。点评：<span class="tag tag-ok">官方</span>数字来自 OpenAI 自己的说明，没有公开分母或对照口径。把它当合作公告的入口即可，产品细节以第 7 节的官方说明为准。</p><p><strong>François Chollet（Keras / ARC-AGI）</strong> · <a href="https://x.com/fchollet/status/2127878358855999952" target="_blank" rel="noopener">讨论：若系统缺乏认知自主、问题设置的理解仍主要在人手里，那么解决问题的是人，系统是工具</a></p><p>12 月 2 日 05:31（Asia/Shanghai），点赞约 265，转发约 20。点评：<span class="tag tag-guess">评论</span>他把 AlphaFold 式系统和「懒得手解数独于是写脚本」放在同一条标准下：目标、为何要做、前提条件若仍由人设定，就不应把功劳全部记在系统上。和今天 EnvOpt 里「更强的数据 Agent 仍可能改错训练目标」可以并读，但原帖本身不涉及那篇论文。</p><p><strong>Google DeepMind 官方</strong> · <a href="https://x.com/GoogleDeepMind/status/2127810443485851867" target="_blank" rel="noopener">宣布开源 CellGemma，用于预测人体细胞对药物的反应</a></p><p>12 月 2 日 01:01（Asia/Shanghai），点赞约 12,359，转发约 1,481。点评：<span class="tag tag-ok">官方</span>这是当天互动最高的实验室发布帖之一。实验室验证和模型设定以博客、模型卡为准，见第 3 节，不要只根据配图理解成已经可治疗的药物发现。</p><p><strong>Kling AI 官方</strong> · <a href="https://x.com/Kling_ai/status/2127798506748334341" target="_blank" rel="noopener">宣布与杜比合作，将 Dolby Vision 接入 AI 视频工作流</a></p><p>12 月 2 日 00:14（Asia/Shanghai），点赞约 680。点评：<span class="tag tag-ok">官方</span>演示视频是为 X 优化的版本；方案范围以<a href="https://x.com/Kling_ai/status/2127780287748722777" target="_blank" rel="noopener">另一条说明帖</a>为准，见第 5 节。</p></div>
+  </article>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>补写 Shared Kiro Crew：团队共享记忆与技能，但此版本全员同一操作系统账户、无按人权限</td></tr>
+      <tr><td>RSI</td><td>EnvOpt：可追溯目标的环境闭环让 Qwen3-4B/8B/30B-A3B 平均 +16.22/+7.40/+6.36 个百分点；原样 Codex 数据 Agent 平均成绩下降</td></tr>
+      <tr><td>能力进展</td><td>CellGemma（Gemma 4 E4B，有效 45 亿参数）开源；32 项官方评测全过群体均值，并有甲状腺癌细胞系上的 CAR T 概念验证</td></tr>
+      <tr><td>世界 / 具身</td><td>RecWM 让同一步里的规划与想象互相改写，自报平均规划成功率 70.9%→79.1%；无新的实验室具身旗舰</td></tr>
+      <tr><td>视频生成</td><td>Kling 接入 Dolby Vision（Premier / Ultra+ / Team）；Runway 与 Pika 上线 Seed Audio 1.5</td></tr>
+      <tr><td>用法</td><td>Claude Managed Agents 在 Bedrock 预览：工具在客户账户运行，14 个区域，不另收一层服务费</td></tr>
+      <tr><td>评测落地</td><td>Ergo 开源权重可下，AA Intelligence Index 38，与 GPT-6.1 Terra（medium）持平；Nemotron 4 Super 要到 2027 年初；GPT-6.2 Cyber 为有资格客户的早期访问</td></tr>
+      <tr><td>X 热点</td><td>AA 的 Ergo 分项帖；Lambert 对美国开源权重路径的判断；Chollet 谈「工具 vs 认知自主」；CellGemma 与 Kling 的官方发布帖</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 今天优先并读 Ergo 的 Artificial Analysis 宣布帖和官方介绍里带 † 的行，不要只记「美国开源权重第一」。关心 Agent 记忆如何从个人变成团队的，补读 Kiro 产品博客里的例子和权限限制。做数据面或 harness 迭代的，读 EnvOpt 的三个失败例子比记 +16.22 更有用。生命科学方向读 CellGemma 博客的实验室一节即可。做视频的人，Kling 的 Dolby Vision 和 Seed Audio 1.5 都是成片工具，不是新的画面生成模型。Nemotron 4 Super 和「Claude 上客户机房」这类说法，分别属于未发布路线图和尚未核到对等官方公告，先不要当成已经可买可装。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-02 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
