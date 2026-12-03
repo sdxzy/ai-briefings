@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-03</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="OpenAI 把主动性个人助手 dots 扩到 ChatGPT Plus 以及欧洲经济区、英国和瑞士，企业席位默认打开；Google 发布 Gemini 4 Live（官方称首包音频延迟 0.39 秒、Tau Voice v2 高思考档 79.6%）与覆盖 70 余种语言的 Live Translate。Jeff Dean 等人的 Discovery Loop 宣布 12 亿美元种子轮，官方称已跑过 5,000 轮自动改进回路。Berkeley 团队上线 FrontierCS 2：在 48 项「删掉论文贡献、还要全面超过作者代码」的任务上，Claude Opus 5.5 通过 28 项。OpenAI 与 SpaceX 达成新协议，模型重新进入 Grok Build（原 Cursor）。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-03</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-03">截至 2026 年 12 月 3 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 3 日上午（CST）</strong>，覆盖 12 月 2 日约 09:16 上一期发布之后的约 24 小时。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、预印本或实验室博客、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 8 条正文、8 个板块。AIGC 视频生成在过去 24 小时没有足够硬的新模型或工具发布，该栏只保留说明、不单列条目；Kling 的 Dolby Vision 与 Seed Audio 1.5 已在昨日简报写过。主线是「个人 Agent 从少数人可用变成付费档的默认能力」</span><span>dots 进入 Plus 和欧洲，同一天 Gemini 把实时语音的首包延迟压到官方所称的 0.39 秒。RSI 方向没有新的可复现训练论文当主角，但 Jeff Dean、Sanjay Ghemawat、Oriol Vinyals 和 Quoc Le 的 Discovery Loop 用一轮 12 亿美元的种子融资，把「自动跑实验、再根据观察改系统」写成了公司主业，并给出「已跑过 5,000 轮」的自报进度。评测上，FrontierCS 2 把及格线设成「在每一项指标、每一组留出负载上都超过论文作者的代码」。开发工具一侧，OpenAI 与 SpaceX 达成新协议，模型回到已更名为 Grok Build 的原 Cursor。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">OpenAI 将 dots 扩到 ChatGPT Plus 以及欧洲经济区、英国和瑞士；企业席位默认打开，企业试用免费到 2027 年 1 月 13 日</a></li><li><a href="#s1-2">DC-Bench：现有记忆方法在「下一步动作是否真的用上了那段关键信息」上，成对正确率最高只到 27.9%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">Discovery Loop 宣布 12 亿美元种子轮：官方称已运行超过 5,000 轮自动改进回路，并自报人均效率「至少 10 倍」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">Gemini 4 Live 官方称首包音频延迟 0.39 秒、高思考档 Tau Voice v2 为 79.6%；Live Translate 覆盖 70 余种语言，起始等待接近减半</a></li><li><a href="#s3-2">FrontierCS 2：在 48 项「删掉论文贡献、还须在每项指标和每组留出负载上超过作者代码」的任务里，Claude Opus 5.5 通过 28 项</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">FastCWM：按 17 帧分块同步代码世界模型与流式渲染；官方自报交互编辑延迟 3.73 秒，任务成功率为 83.1%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">AWS AI Factories 开始通过 Bedrock 在客户自有数据中心提供 Anthropic Claude 与 OpenAI 模型</a></li><li><a href="#s7-2">OpenAI 与 SpaceX 达成新协议：OpenAI 模型（含 Astra）将在 Grok Build（原 Cursor）中继续提供</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div><ol class="toc-items"><li><a href="#s8-1">今天值得看的帖子</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">dots 不再只属于 Pro 和部分商务席位。官方今天把它写进 Plus，并首次向欧洲经济区、英国和瑞士开放；企业工作区默认打开。和「会不会记住你刚才说的偏好」平行的，是一篇把记忆评测标准收紧的论文：能把昨天选的颜色背出来，不等于下一步会用对这个颜色。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">OpenAI 将 dots 扩到 ChatGPT Plus 以及欧洲经济区、英国和瑞士；企业席位默认打开，企业试用免费到 2027 年 1 月 13 日</a></h3>
+    <p class="item-meta">OpenAI 官方博客 Bringing dots to more people in ChatGPT（标注 2026 年 12 月 2 日） · 原文 官方博客约 8–10 分钟；宣布帖和产品演示视频可先看 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>dots 是 OpenAI 在 2026 年 9 月推出的主动性个人助手：可以承接持续任务，按你的方式做事，并在你开口之前找机会帮忙。今天起，它在全球纳入 ChatGPT Plus、Pro、Business Standard 和 Business Premium，并在 Enterprise 工作区默认打开。官方博客写明，可用性同时扩到欧洲经济区（EEA）、英国和瑞士；官方宣布帖在这份名单上还加了冰岛、挪威和列支敦士登，并以「Rolling out now in ChatGPT」表示正在推送。Sottiaux 补充：欧洲现在可以用，Plus 用户也可以用，而且「包含在方案里」。</p><p><strong class="runin">新增能力与使用边界。</strong> <span class="tag tag-ok">官方</span>博客称，自 9 月上线以来，驱动 dots 的模型家族有所扩展，跟随指令和记住工作习惯的表现更好，也更清楚何时继续做、何时先问你：已经给过的许可少问一遍，重要操作仍会先确认。新的使用方式包括：经你批准后，用个人 1Password 保险库或 ChatGPT 密码管理器代为登录；在美国向 Plus 和 Pro 用户提供的 ChatGPT Wallet 里完成下单（与 American Express、Chase、Mastercard、Visa 合作），每笔交易需你审核，钱包不把真实卡号提供给 dot 或商家。你可在 ChatGPT 或 Slack 里找到它；符合条件的 Pro 用户还可通过 ChatGPT、Apple CarPlay 通话，或用 iMessage / RCS 发短信。官方说「很快」会有独立邮箱地址，会议中的实时笔记和提醒则仍是「正在做」。应用内可查看它在 ChatGPT、Slack 和短信里进行中的任务，以及后台正在盯着的事项，并可删除不再需要的任务。Plus、Pro 和商务用户同时收到更新后的移动端：常用功能可钉在底栏，新的 More 页用于发现其他能力。已连接的邮箱和日历来自 Google、Microsoft 或 iCloud，文件可加 Google Drive；也可调用 Health、Finances 等插件。官方举例包括发现网费异常并找更便宜的套餐、发现近期购买降价后按价保政策发起退款、跨网站盯公寓，以及在工作里连夜找销售线索、在发布前排查风险。</p><p><strong class="runin">计费与覆盖范围。</strong> <span class="tag tag-ok">官方</span>dots 包含在 Plus、Pro 和 Business 方案中，并有「暂时扩大的用量」（temporarily extended usage）。若 dot 要在 Codex 或 ChatGPT Work 里启动或管理任务，例如分析你电脑上的文件，这部分仍计入该方案原有用量限额。企业团队可试用至 2027 年 1 月 13 日，不另收费；官方写明，这是为了让团队先评估用在哪里、需要哪些控制，再决定如何部署，计费从 1 月 14 日开始。脚注强调：由 dot 发起的 ChatGPT Work 和 Codex 线程，仍按现有用量和费率计算。博客没有写免费用户是否会获得 dots。<span class="tag tag-tip">第三方</span>Business Insider 报道称，OpenAI 在这次 dots 发布的记者会上由发言人证实，ChatGPT 付费用户（含消费和商务方案）已超过 1 亿；该数字未出现在官方博客正文，这里按媒体引述记下，不以官网未写的口径去做交叉换算。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是个人 Agent 从「高价或商务试点」进入更常见付费档的一天，产品形态也比纯聊天更接近「在后台盯一件事、重要步骤再问你」。要核对的不是演示里的找房和退款故事，而是：暂时扩大的用量何时收回、Wallet 目前只在美国 Plus/Pro、独立邮箱和会议助手仍未上线，以及企业免费窗在 1 月 14 日之后怎么计费。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方博客里「What's new in dots」和文末计费/脚注，约 8 分钟。客户证言和插件目录可以略过。官方宣布帖可作为入口。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">Bringing dots to more people in ChatGPT <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/thsottiaux/status/2128180097371021400" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/sama/status/2128248766792618217" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">DC-Bench：现有记忆方法在「下一步动作是否真的用上了那段关键信息」上，成对正确率最高只到 27.9%</a></h3>
+    <p class="item-meta">预印本 DC-Bench: Does Agent Memory Keep What Decisions Depend On?（arXiv:2612.01503） · 原文 摘要与第 5 节主要发现约 15–20 分钟；全文更长</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>多步 Agent 常常要用到当前观察里已经看不见的早先信息。作者把这类信息叫做决策关键信息（decision-critical）：在任务和当前观察都不变时，只要把那段早先信息改掉，正确的下一步就会变。例如购物流程里，刚才选定的颜色或是否已用过折扣，会决定现在该不该再选、该不该结账。现有记忆评测往往只问「这段信息还能不能找回来」，或只看任务最终成不成，并不系统检查：被测试的那段信息，是不是真的会改变正确动作。</p><p><strong class="runin">方法与数据。</strong> <span class="tag tag-ok">论文</span>DC-Bench 含 800 对轨迹，覆盖网页、桌面、移动和工具使用等 8 个领域。每一对只在早先信息上局部不同，任务和当前观察相同，但要求的下一步不同。评测分两级：L1 用固定的阅读器测信息是否可恢复；L2 用固定的策略测同一份记忆是否能支持选对动作。成对正确率要求两条轨迹都对，只对其中一条的默认答案不得分。作者评估了 12 种已有方法，包括按规则保留历史、上下文内记忆和外部记忆，并给出一种无需训练、在上下文里记账的 DC-Ledger：它选择要记下的字段时，会先推理「这个字段取不同值时，正确动作会不会变」。</p><p><strong class="runin">关键数字与局限。</strong> <span class="tag tag-ok">论文</span>已有方法最好的成对正确率是 L1 57.5%、L2 27.9%。DC-Ledger 为 L1 64.6%、L2 37.5%，在两级上都高于被评估的已有方法。即便阅读器已经把两条轨迹的 L1 都答对，全历史条件下仍有 52.8% 的配对至少走错一步，DC-Ledger 下这一比例为 59.4%。作者还指出：ACON 与 Magentic-One 的 L1 接近（53.9% 与 54.2%），L2 却是 23.1% 与 27.9%，说明「找回信息」不能代替「用来做对决定」。局限也写得清楚：L1 和 L2 用的不是同一套模型和提示，因此不能把动作错误直接归因于记忆丢失；这是对已有方法的评测，DC-Ledger 也仍是训练免费的上下文方法，不是新的记忆训练配方。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这篇的价值主要在问题定义和成对评测设计，而不在提出一种很强的新记忆模块。若你在做个人 Agent 或上下文压缩，优先看它如何构造「改一个早先字段、下一步就必须变」的配对，以及 L1 高、L2 仍低这一差距。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要、成对设计说明和第 5 节的两条发现，约 15 分钟。不必把 12 种基线的逐项表格当作今天必须消化的内容。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">DC-Bench: Does Agent Memory Keep What Decisions Depend On? <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://dc-bench-memory.github.io/" target="_blank" rel="noopener">dc-bench-memory.github.io <span style="opacity:.65">(dc-bench-memory.github.io)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">过去 24 小时没有新的、可对照复现的训练论文成为主角。更值得记下的是一家把「自动实验回路」当成公司本身的新实验室：它给出了融资、团队规模和自报的回路次数，但还没有可对外核对的模型卡或公开基准。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://www.discoveryloop.com/blog/our-seed-round/" target="_blank" rel="noopener">Discovery Loop 宣布 12 亿美元种子轮：官方称已运行超过 5,000 轮自动改进回路，并自报人均效率「至少 10 倍」</a></h3>
+    <p class="item-meta">Discovery Loop 官方博客 Our Seed Round（Jeff Dean，标注 2026 年 12 月 2 日） · 原文 官方博客约 6–8 分钟；介绍页的使命与创始人背景可另花 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Jeff Dean、Sanjay Ghemawat、Oriol Vinyals 和 Quoc Le 于 2026 年 8 月创办 Discovery Loop，定位为公益公司（Public Benefit Corporation），目标是建造能解决机器学习、科学和工程中重要问题的 AI 系统。今天，Dean 宣布完成超额认购的 12 亿美元种子轮，由 Radical Ventures 与 Khosla Ventures 领投，Lightspeed、Kleiner Perkins、Doerr Capital 和 Alphabet 参与；此外还有 200 多名个人投资者，博客点名包括 Geoffrey Hinton、Yann LeCun、John Hennessy、Jennifer Doudna、Fei-Fei Li、Raquel Urtasun 和 Vint Cerf。Dean 在 X 上把故事入口指向《金融时报》，并概括为「很好的投资人、很好的团队，以及很多回路」。<span class="tag tag-tip">第三方</span>Axios 还写到，Alphabet 同时与该公司签了长期云和算力合作；官方博客确认 Alphabet 是本轮投资方，但没有在同一段里展开算力合同条款，合同细节以 Axios 的报道为准，不写成官方博客原文。</p><p><strong class="runin">他们要自动做什么。</strong> <span class="tag tag-ok">官方</span>介绍页把科学发现的瓶颈写成：提出实验、实现并运行、查看结果、再迭代，这一圈仍然大量靠人按顺序做。公司要自动完成整圈实验回路，先从机器学习研究与工程做起，自己当第一个客户，再把可度量结果的学习回路扩到其他科学和工程领域。博客称，启动后 24 小时内收到数千份申请，在还没有办公室之前做了 400 多场面对面面试（多在咖啡馆），目前创始团队 43 人。他们先自建了可扩展的版本控制系统、分布式文件系统、集群调度系统，以及面向协作的编码 harness，从而控制实验和代码改动如何产生、在哪里运行，并「根据观察自动改进系统」。官方随后给出两项自报进度：按「各种指标」，人均效率「至少是我们在别处见过的 10 倍」；已经运行超过 5,000 轮自动改进回路，Agent 在改进模型、基础设施和未来方向的子问题。博客还说，已开始向一小群表示感兴趣的公司分享早期结果，「开始把回路闭上」。对外可售产品形态、估值和公开基准都没有给出。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是今天与递归自我改进（自动实验回路）最直接相关的一条，但要把「融资与团队」和「已经自动发现了什么」分开。5,000 轮和 10 倍都是公司自报，没有公开分母、对照实验或第三方复核；「开始分享早期结果」也不等于已经有可买的科研 Agent。把它记成一家以自动实验回路为主业、资金和创始团队都极强的新实验室即可，等待第一份可核对的技术报告。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方博客全文，约 7 分钟。介绍页可用来理解他们如何定义「实验回路」，不必把创始人履历逐条摘进笔记。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.discoveryloop.com/blog/our-seed-round/" target="_blank" rel="noopener">Our Seed Round <span style="opacity:.65">(discoveryloop.com)</span></a>
+      <a class="src" href="https://www.discoveryloop.com/" target="_blank" rel="noopener">Discovery Loop <span style="opacity:.65">(discoveryloop.com)</span></a>
+      <a class="src" href="https://x.com/JeffDean/status/2128189859361952102" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">今天的能力进展一条在实时语音，一条在「科研级编码 Agent」评测。前者是 Google 可调用的新模型；后者是 Berkeley 把及格线设得比平均分更严的一套新基准。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Gemini 4 Live 官方称首包音频延迟 0.39 秒、高思考档 Tau Voice v2 为 79.6%；Live Translate 覆盖 70 余种语言，起始等待接近减半</a></h3>
+    <p class="item-meta">Google 官方博客 Introducing Gemini 4 Live and Gemini 4 Live Translate（标注 2026 年 12 月 2 日） · 原文 官方博客约 8–10 分钟；文档用于核对调用方式</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Google 发布两个新的 Gemini 音频模型，建立在 Gemini 3.8 Live 与 Gemini 3.5 Live Translate 之上。Gemini 4 Live 面向实时对话：官方称相对 3.8 Live，首包音频时间（time to first audio）缩短到 3 倍以上，至 0.39 秒（上一代「超过 1 秒」）。开发者可按轮次调节思考档：简单轮次保持更快响应，更难的任务再提高思考强度；需要多步工具调用时，模型会先回应用户，并在后台并行完成工作。在高思考档，官方称其处于所评估模型的速度与推理质量 Pareto 前沿，Tau Voice v2 为 79.6%，高于 3.8 Live 的 65.1%。Gemini 4 Live Translate 面向实时口译：官方称起始等待接近减半，从「超过 3 秒」降到「不到 2 秒」，覆盖 70 余种语言，并加入自动回声抑制。Sundar 的宣布帖还写到，复杂语对如英语到印地语能使用更自然的日常措辞；DeepMind 说明帖称之为口语印地语上的明显提升。</p><p><strong class="runin">开发者能力与落地范围。</strong> <span class="tag tag-ok">官方</span>两个模型都为 Google AI Studio 和 Gemini Live API 提供 2,000 多种预设音色。品牌音色复制向 Gemini API 的 Tier 3 项目开放，并配有口头同意验证和安全护栏。主动视频（proactive video）可分析实时摄像头或屏幕画面，在场景变化时主动开口：在 AI Studio 以开关提供，在 Live API 中为预览。文档给出的模型代号是 <code>gemini-4-live</code>，并写明 Designed voices 不受支持。博客称 Gemini 4 Live 已在 Antigravity 和 Gemini 应用中可用，并正在推送到 Search；在 Antigravity 里，它为桌面应用和 CLI 提供原生语音，用于头脑风暴、启动多文件任务和免手调试。Live Translate 正在推送到 Google 翻译应用（Android 和 iOS）以及 Google Meet。Gemini for business 的 API，以及符合条件的 Workspace 用户在 Meet 中的语音翻译，官方写的是「即将推出」。智能眼镜：Sundar 称 12 月 10 日到来，博客写明现已可预购、12 月 10 日上架。</p><p><strong class="runin">局限。</strong> Tau Voice v2、0.39 秒和翻译延迟都是官方自报；翻译质量对比写的是在 FLORAS、ACL 60/60、MCIF 等来源的 1,500 段、12 个语对上的自动评测，并自称处于质量与延迟的 Pareto 前沿，但本期没有看到对等的独立语音榜。主动视频在 API 里仍是预览，定制音色仅 Tier 3，企业 API 尚未正式上线。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对做语音 Agent 或在 Antigravity 里用语音赶活的人，这是今天最具体的模型升级：延迟和可选思考档是可核对的产品能力。不要把 79.6% 直接读成「已经接近人类口译」，它是官方指定基准上的自报分数。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方博客的两项能力说明和文末「谁今天能用」清单，约 8 分钟。若要调用，再对照文档里的模型代号、思考档和 proactive video 开关。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Introducing Gemini 4 Live and Gemini 4 Live Translate <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://aistudio.google.com/docs/models/gemini-4-live" target="_blank" rel="noopener">Gemini 4 Live <span style="opacity:.65">(aistudio.google.com)</span></a>
+      <a class="src" href="https://x.com/sundarpichai/status/2128176058906399018" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/GoogleDeepMind/status/2128176062198661539" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/OfficialLoganK/status/2128177250336166383" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s3-2">
+    <h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" target="_blank" rel="noopener">FrontierCS 2：在 48 项「删掉论文贡献、还须在每项指标和每组留出负载上超过作者代码」的任务里，Claude Opus 5.5 通过 28 项</a></h3>
+    <p class="item-meta">Berkeley BAIR 博客 Delete the Paper, Beat the Authors: Introducing FrontierCS 2（Hanchen Li 与 FrontierCS 团队，标注 2026 年 12 月 2 日） · 原文 BAIR 博客约 10–12 分钟；排行榜和任务页可按需点开</p>
+    <div class="item-body"><p><strong class="runin">要解决的问题。</strong> <span class="tag tag-ok">论文</span><span class="tag tag-ok">官方</span><span class="tag-q">博客</span>许多计算机科学研究的日常工作，并不是从空白题面写出一个程序，而更像二年级博士生的一周：接手已发表系统的仓库，替换其中一个组件，复跑论文里的负载，看能不能超过原文数字。作者认为，既有开放题基准往往只给题面、结束时评一个程序；进入真实环境的基准又常以单元测试、排行榜或评分细则为尺，而不直接对照作者发布的代码。FrontierCS 2 把尺子换成「这篇论文作者自己的实现，跑在论文自己的负载上」。</p><p><strong class="runin">方法，用一个例子说。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">博客</span>每个任务始于一篇已发表论文及其公开仓库。作者找到实现该论文贡献的代码并删掉，依赖保持不动；被删代码成为私有的人类参考实现。Agent 看不到参考分数和评测器原始输出，沙箱除评测驱动外无外网，避免直接把原文实现下载回来。每次运行有 5 小时墙钟时间，可随时提交补丁并获得开发集分数；结束时必须自己指定一份最终补丁，只有这份会在留出的隐藏负载上计分，开发集上最好的那次不会被代为提交。及格标准是：最终补丁必须在每一项指标、每一组留出负载上都超过人类参考，而不是平均分更高就过。博客以 SVG-EAR（ECCV 2026 的视频扩散稀疏注意力方法）为例：从 Sparse VideoGen 仓库中去掉 error-aware attention 类和三个相关例程后，Agent 只能改原来存放这些函数的文件；要通过，延迟不得超过参考实现的 0.96 倍，且 PSNR、SSIM、LPIPS 都落在规定带宽内，而且对每一段留出视频都成立。博客还举 KV Compaction：Claude Opus 5.5 总分最高且整体高于人类参考，但在 24 篇文章里有 2 篇准确率未过参考线，该次运行仍判失败。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">博客</span>公开任务 48 项，覆盖 13 个计算机科学领域。排行榜现包括 20 个模型，各与自身 harness（如 Claude Code、Codex CLI）配对，每项任务跑一次。Claude Opus 5.5 在 Claude Code 中通过 28 / 48（58%）；Gemini 4 Carbon 与 Gemini 4 Argon 各 26；Claude Sonnet 5.5 为 24；GPT-6 Astra 为 22。后 8 名以外，没有模型通过超过 11 项。博客写明，在论文的 12-agent 评估里，48 项中有 16 项没有任何一次运行通过。作者强调 harness 是被测量对象的一部分：同一模型换一套 harness，就算另一个 Agent。跑完全部 48 项大约花费 1,000 美元 API、300 美元 GPU 时间和 100 美元 CPU 时间；Gemini 4 Carbon 没有公开定价，其成本按 Gemini 4 Argon 的价格估算。预印本编号是 2610.29932，今天的新闻点是 BAIR 博客与公开排行榜，而不是把 10 月的预印本当成新论文重写一遍。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这套基准的贡献，首先是把「平均分超过作者」和「每一项都超过作者、可以过关」拆开。看今天的能力进展时，28 / 48 比任何单次平均分都更值得记下；同时也要记住，还有三分之一的任务在论文评估里无人通过，而且结果绑定了具体 harness。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读 BAIR 博客全文，约 10 分钟，重点看及格规则和 SVG-EAR、KV Compaction 两个例子。只有打算自己跑任务或对某个领域做对照时，再进项目页和预印本。</p>
+    <p class="item-sources">
+      <a class="src" href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" target="_blank" rel="noopener">Delete the Paper, Beat the Authors: Introducing FrontierCS 2 <span style="opacity:.65">(bair.berkeley.edu)</span></a>
+      <a class="src" href="https://frontier-cs.org/" target="_blank" rel="noopener">frontier-cs.org <span style="opacity:.65">(frontier-cs.org)</span></a>
+      <a class="src" href="https://arxiv.org/abs/2610.29932" target="_blank" rel="noopener">FrontierCS 2: A Benchmark for Computer Science R&amp;D <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">实验室没有新的具身旗舰模型发布。今天用一篇把「可执行的 3D 状态补丁」和「分块流式渲染」对齐的世界模型论文，补上这一栏：它要解决的是，改一个指令往往要整段重渲、而代码策略又看不到自己渲染出来的画面。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.01144" target="_blank" rel="noopener">FastCWM：按 17 帧分块同步代码世界模型与流式渲染；官方自报交互编辑延迟 3.73 秒，任务成功率为 83.1%</a></h3>
+    <p class="item-meta">预印本 FastCWM: Streaming Code World Models That Learn from Their Own Renders（arXiv:2612.01144） · 原文 摘要与方法概述约 12–15 分钟；全文更长</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>代码世界模型用可执行的场景程序约束物理结构，再用视频扩散渲染画面。现有管线往往先编译整段脚本，再离线渲染：用户如果在中途改一条指令，通常要等数分钟，并且前缀画面也得重算；同时，代码策略在符号空间做决定，渲染误差只在下游出现，模型很难从自己生成的画面里学习。作者把它概括为两个瓶颈：粒度不匹配导致无法即改即看，开环解耦导致无法把视觉错误归到某一步代码补丁上。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>FastCWM 在每个 17 帧的因果分块上对齐两件事：代码 Agent 针对显式 3D 代理发出紧凑的状态转移补丁 Δc_t；四步流式渲染器在滑动的 KV 缓存上生成对应视频，从而使编辑从缓存状态分叉，而不重渲已经生成的前缀。分块一一对齐后，离线训练还可以做「渲染在环」学习：物理和视觉校验器把错误定位到单个补丁，从缓存状态重采样后缀，再把修复蒸馏回单次前向的策略。作者在自建的 FastCWM-Bench 上评估，覆盖五个刚体与关节域，并含留出划分。文末称计划发布权重和源代码，本期页面中未见现成仓库链接。</p><p><strong class="runin">关键数字与局限。</strong> <span class="tag tag-ok">论文</span>在五张 H100 上，每个分块耗时 1.85 秒，对应 0.71 秒的内容，即 0.38 倍实时播放节奏。交互编辑延迟为 3.73 秒（冷启动 4.3 秒），任务成功率为 83.1%。这些数字来自作者自己的基准和硬件设置，不是第三方世界模型榜。局限也很直接：0.38 倍实时意味着播放仍慢于真实时间；成功率和延迟都绑定 17 帧分块、四步渲染和五张 H100 的设定；权重和代码仍是「计划发布」。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>方法并不故作复杂，真正有用的是把「代码补丁」和「可缓存的分块渲染」做成同一时钟，从而让中途改指令不必推倒重来，也让渲染误差有机会回到策略。适合作为世界模型与可控视频交接处的一篇技术报告来看，不必当成已经可下载的交互模拟器。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 若你在做世界模型、白膜预演或「改一句指令就重渲」的管线，值得读摘要和分块对齐示意图，约 15 分钟。若只关心产品级视频生成模型，可以先跳过。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.01144" target="_blank" rel="noopener">FastCWM: Streaming Code World Models That Learn from Their Own Renders <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">过去 24 小时没有足够硬的新视频生成模型、工具或官方作品发布。昨日简报已经写过的 Kling Dolby Vision 接入和 Runway / Pika 的 Seed Audio 1.5，今天不再重复。和第 4 节 FastCWM 相关的流式渲染，属于世界模型技术报告，不是面向创作者的成片工具。</p>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">今天没有单独的新技巧长文。和用法最相关的，已写在第 1 节的 dots 计费边界，以及第 3 节 Gemini 4 Live 在 Antigravity 桌面应用与 CLI 里的原生语音。OpenAI 还宣布了面向销售和运营流程的 Salesforce 插件增强，可把工作委派给 ChatGPT 和 dots，但仍落在既有 Salesforce 权限和审批里；细节见官方说明帖 <a href="https://x.com/OpenAI/status/2128235894683648028" target="_blank" rel="noopener">这里</a>，不单列一条。</p>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">一条是把 Claude 和 OpenAI 模型送进客户自己的数据中心；另一条是编码工具：在 SpaceX 收购 Cursor 并更名为 Grok Build 之后，OpenAI 与 SpaceX 达成新协议，模型重新可用。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener">AWS AI Factories 开始通过 Bedrock 在客户自有数据中心提供 Anthropic Claude 与 OpenAI 模型</a></h3>
+    <p class="item-meta">AWS 产品公告 AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers（标注 2026 年 12 月 2 日） · 原文 AWS 公告约 3 分钟；About Amazon 介绍约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>AWS 称，AI Factories 现在可通过 Amazon Bedrock 提供 Anthropic 的 Claude 模型以及 OpenAI 的模型，推理在客户自己的数据中心内运行。AI Factories 是由 AWS 在客户机房内部署并运维的专用、全托管 AI 基础设施：客户提供场地和电力，AWS 提供并管理加速器（公告写明包括 AWS Trainium 与 NVIDIA GPU）、网络和配套云服务。目标场景是对安全、监管和数据主权要求严格的工作负载。OpenAI 官方帖写：基础设施由 AWS 建设并运维，推理留在客户的安全边界内，团队可继续使用与 AWS 区域中相同的 Bedrock API。Brockman 的说明是「现在支持我们模型的本地部署，与 AWS 合作」。</p><p><strong>能用哪些模型、安全承诺写了什么。</strong> <span class="tag tag-ok">官方</span>About Amazon 介绍写明，客户可在 AI Factories 的 Bedrock 上使用 Claude Opus、Sonnet、Haiku 和 Fable；也可把已有的 Claude Code、Claude Cowork 和对话体验配置为经由 Bedrock 推理，并让推理落在客户的 Factory 中。AWS 公告称，Nitro 系统为 Trainium 和 NVIDIA GPU 提供零运维人员访问（zero operator access），限制的设计目标是防止包括 AWS 运维人员和模型提供方在内的任何人访问敏感客户数据。介绍文还写：模型提供方不能访问客户内容，AWS 和模型提供方都不会用这些内容训练模型。Anthropic 同步发了「在自有数据中心通过 AI Factories 使用 Claude」的说明。模型可用性随地理区域而异。介绍文举例，土耳其的 Akbank、巴西的法律科技公司 Forlex 和巴西国家控股能源公司 Petrobras 正在把或探索把 Claude 以这种方式引入自有数据中心；这些是意向与探索陈述，不是已经完成迁移的审计结果。昨日简报写过的 Claude Managed Agents for Amazon Bedrock 预览，是同一组合作里的另一项服务：Agent 由 Bedrock 托管，工具和代码跑在客户自己的 AWS 账户中，不在本条重复展开。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对受主权和合规约束、又希望继续用 Bedrock API 的团队，这是可认真看合同的一天。对个人开发者或普通云上编码工作，它几乎不改变今天的工具选择。需要单独核对的是：你所在地区是否真的有对应模型，以及「零运维人员访问」在合同和认证材料里如何落地，而不是只停留在公告用语。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读 AWS 公告和 OpenAI 官方帖即可，约 5 分钟。若你所在机构真的在评估机房内部署，再读 About Amazon 介绍和 Anthropic 说明里的安全与模型范围。</p>
+    <p class="item-sources">
+      <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener">AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers <span style="opacity:.65">(aws.amazon.com)</span></a>
+      <a class="src" href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" target="_blank" rel="noopener">AWS and Anthropic extend partnership to help even more organizations expand their use of AI <span style="opacity:.65">(aboutamazon.com)</span></a>
+      <a class="src" href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories" target="_blank" rel="noopener">Run Claude on premises via AWS AI Factories <span style="opacity:.65">(claude.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2128193948124619259" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/gdb/status/2128227206942146744" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener">OpenAI 与 SpaceX 达成新协议：OpenAI 模型（含 Astra）将在 Grok Build（原 Cursor）中继续提供</a></h3>
+    <p class="item-meta">OpenAI 官方说明（2026 年 12 月 2 日更新）Our decision on Cursor following its acquisition by SpaceX · 原文 OpenAI 说明全文约 4–5 分钟（含 8 月原文和两次更新）</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>OpenAI 在 8 月 28 日的说明中写：在 Cursor 被 SpaceX 收购后，公司已通知 SpaceX，打算终止向 Cursor 提供 OpenAI 模型的合同，拟议关闭日期为 2026 年 11 月 12 日，并给出合同允许的最长通知期。说明给出的理由是：基于「与埃隆·马斯克相关公司违反合同」的经验，OpenAI「无法确信 SpaceX 会在我们的服务条款范围内使用我们的技术」；文中并提到，在 Twitter（现为 SpaceX 的一部分）被收购后合同条款被违反，以及马斯克在宣誓证词中承认 xAI（说明称其「现在也是 SpaceX 的一部分」）违反过 OpenAI 的服务条款。11 月 12 日的更新写：已暂时延长 Cursor 对模型的访问，并称会适时再公布。今天的更新则是：OpenAI 已与 SpaceX 达成新协议，使 OpenAI 模型继续在 Grok Build（原 Cursor）中可用，并将把 Astra 模型的访问扩大到更多开发者和企业；协议「对模型及其输出如何被使用设置了更强的保护」，并与 OpenAI 对自身安全措施的改进和持续投入一并实施。官方帖的表述是：「OpenAI 与 SpaceX 的团队经过努力达成新协议，把包括 Astra 在内的 OpenAI 模型带给 @Build（原 Cursor）」，并称双方在技术上取得了重要进展，从而能让这些模型继续出现在开发者日常使用的工具里。Grok Build 官方账号写：OpenAI 模型现在将在 Grok Build 中可用，包括整个 GPT-6 家族（点名 Astra 与 Sol 6.2），并称将继续支持多种第三方模型，供用户选择。</p><p><strong class="runin">局限。</strong> 这是一份高层次的协议声明，本期没有看到新的定价、速率限制、具体上线时间表或模型清单附录。8 月说明里关于服务条款和合同争议的陈述是 OpenAI 单方叙述；新协议如何落实「更强的保护」，也还没有可核对的合同文本。Grok Build 帖中的「整个 GPT-6 家族」与 OpenAI 更新中「扩大 Astra 访问」不是同一句话，记录时应并存，不以其中一句覆盖另一句尚未展开的范围。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对每天在原 Cursor 里使用 OpenAI 模型的人，这是今天最需要记下的工具新闻：8 月的停供风险，被 12 月 2 日的新协议替换成「继续可用，并扩大 Astra」。品牌已改为 Grok Build，但 OpenAI 和 @build 都把「原 Cursor」写进了同一条消息。其余收购金额、内部整合细节，若没有当事方公告，不在本条展开。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得把 OpenAI 说明里 8 月原文和 12 月 2 日更新各读一遍，再看两条官方帖，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener">Our decision on Cursor following its acquisition by SpaceX <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2128275305320399293" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/build/status/2128274521883054094" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+
+  <article class="item" id="s8-1">
+    <h3 class="item-title">今天值得看的帖子</h3>
+    <div class="item-body"><p><strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener">宣布 dots 现已包含在全球 Plus、Pro、Business 和 Enterprise 方案中，并点名欧洲经济区、英国、冰岛、挪威、瑞士和列支敦士登</a></p><p>12 月 2 日 22:39（Asia/Shanghai），点赞约 13,926，转发约 1,197。点评：<span class="tag tag-ok">官方</span>这是今天互动最高的产品发布帖之一，也是第 1 节的入口。地区名单比博客正文多了冰岛、挪威和列支敦士登；计费、Wallet 适用范围和「暂时扩大的用量」仍以博客为准。</p><p><strong>Thibault Sottiaux（OpenAI，ChatGPT / Codex）</strong> · <a href="https://x.com/thsottiaux/status/2128180097371021400" target="_blank" rel="noopener">确认欧洲和 Plus 用户都已获得 dots，且包含在方案中，并建议「给它一件难事（或不那么难的事）去做」</a></p><p>12 月 3 日 01:30（Asia/Shanghai），点赞约 5,959。点评：<span class="tag tag-ok">官方</span>这是对「Plus 是否另收费」最直白的一线说明。具体用量边界仍见第 1 节博客脚注，尤其是 dot 发起的 Work / Codex 线程仍计入原方案额度。</p><p><strong>Sundar Pichai（Google CEO）</strong> · <a href="https://x.com/sundarpichai/status/2128176058906399018" target="_blank" rel="noopener">宣布 Gemini 4 Live 与 Live Translate：官方称 4 Live 首包音频 0.39 秒、高思考档 Tau Voice v2 79.6%，Translate 覆盖 70 余种语言且起始等待接近减半</a></p><p>12 月 3 日 01:14（Asia/Shanghai），点赞约 8,874，转发约 685。点评：<span class="tag tag-ok">官方</span>数字与第 3 节博客一致，适合作为语音模型更新的入口。落地范围和「谁今天能用」看 DeepMind 的<a href="https://x.com/GoogleDeepMind/status/2128176062198661539" target="_blank" rel="noopener">说明帖</a>和官方博客，不要只停在这两张配图。</p><p><strong>Logan Kilpatrick（Google AI Studio / Gemini API）</strong> · <a href="https://x.com/OfficialLoganK/status/2128177250336166383" target="_blank" rel="noopener">宣布 Gemini 4 Live 与 Live Translate 已在 Gemini API 可用，并列举 2,000 种预设音色、定制音色、主动视频等能力</a></p><p>12 月 3 日 01:19（Asia/Shanghai），点赞约 3,484。点评：<span class="tag tag-ok">官方</span>这是给开发者的可用性确认。定制音色和主动视频的档位、预览状态以文档和博客为准，见第 3 节。</p><p><strong>Jeff Dean（Discovery Loop 联合创始人兼 CEO）</strong> · <a href="https://x.com/JeffDean/status/2128189859361952102" target="_blank" rel="noopener">指向《金融时报》对 12 亿美元种子轮的报道，并概括为「很好的投资人、很好的团队，以及很多回路」</a></p><p>12 月 3 日 02:09（Asia/Shanghai），点赞约 733。点评：<span class="tag tag-ok">官方</span>融资数字和自报回路次数以公司博客为准，见第 2 节。这条帖子适合当入口，不必付费墙里的报道才能核对官方要点。</p><p><strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2128193948124619259" target="_blank" rel="noopener">宣布客户可通过 AWS AI Factories 和 Bedrock，在自有数据中心运行 OpenAI 模型</a></p><p>12 月 3 日 02:25（Asia/Shanghai），点赞约 2,857。点评：<span class="tag tag-ok">官方</span>和 Greg Brockman 的<a href="https://x.com/gdb/status/2128227206942146744" target="_blank" rel="noopener">说明帖</a>一起，构成第 6 节 OpenAI 侧的一手入口。Claude 的模型范围和客户举例以 AWS / Anthropic 文为准，不要从这条 OpenAI 帖推断 Claude 的名单。</p><p><strong>Grok Build 官方（原 Cursor）</strong> · <a href="https://x.com/build/status/2128274521883054094" target="_blank" rel="noopener">宣布 OpenAI 模型将在 Grok Build 中可用，并写明包括整个 GPT-6 家族（Astra、Sol 6.2）</a></p><p>12 月 3 日 07:46（Asia/Shanghai），点赞约 3,862。点评：<span class="tag tag-ok">官方</span>这是工具侧最直接的可用性声明，应与 13 分钟后 OpenAI 的<a href="https://x.com/OpenAI/status/2128275305320399293" target="_blank" rel="noopener">宣布帖</a>和第 6 节的 12 月 2 日更新对照着看。「整个 GPT-6 家族」是 Build 的表述，OpenAI 更新强调的是继续可用并扩大 Astra 访问。</p></div>
+  </article>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>dots 进入全球 Plus / 商务方案并默认打开 Enterprise；欧洲同步开放；企业试用免费到 2027-01-13。DC-Bench 显示：已有记忆方法的决策使用成对正确率最高 27.9%</td></tr>
+      <tr><td>RSI</td><td>Discovery Loop 宣布 12 亿美元种子轮，官方自报已跑过 5,000 轮自动改进回路、人均效率「至少 10 倍」；尚无公开基准</td></tr>
+      <tr><td>能力进展</td><td>Gemini 4 Live 官方称首包音频 0.39 秒、Tau Voice v2 高思考档 79.6%；FrontierCS 2 上 Claude Opus 5.5 通过 28 / 48</td></tr>
+      <tr><td>世界 / 具身</td><td>无新的实验室具身旗舰；FastCWM 自报交互编辑延迟 3.73 秒、任务成功率 83.1%，权重和代码仍为计划发布</td></tr>
+      <tr><td>视频生成</td><td>过去 24 小时无足够硬的新模型或工具发布（昨日的 Kling Dolby Vision 与 Seed Audio 1.5 不重复）</td></tr>
+      <tr><td>用法</td><td>无单独长文；dots 的用量边界和 Gemini 4 Live 在 Antigravity 中的原生语音见第 1、3 节</td></tr>
+      <tr><td>评测落地</td><td>AWS AI Factories 把 Claude 与 OpenAI 模型送进客户机房；OpenAI 与 SpaceX 达成新协议，模型回到 Grok Build（原 Cursor）</td></tr>
+      <tr><td>X 热点</td><td>dots 与 Gemini 4 Live 的官方发布帖；Dean 的种子轮入口；Build / OpenAI 关于模型回归的宣布帖</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 今天优先读 OpenAI 的 dots 博客文末计费和脚注，以及 Google 博客里「谁今天能用」的清单，不要只记住「Plus 也能用」和「0.39 秒」。关心 RSI 的人，读 Discovery Loop 官方博客即可，把 5,000 轮和 10 倍当作自报进度而不是已核实的能力。做编码 Agent 评测或选型的，读 FrontierCS 2 博客里的及格规则和两个失败/成功例子，比只记 58% 有用。仍在原 Cursor / Grok Build 里用 OpenAI 模型的人，把 OpenAI 12 月 2 日更新和 @build 宣布帖各看一遍。机房内部署只与有主权或合规约束的团队直接相关。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-03 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
