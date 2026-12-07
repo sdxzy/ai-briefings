@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-07</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="OpenAI 与 Anthropic 发表联合声明，称在测试未发布模型时分别发现了一些现有互联网密码学中的数学弱点，并把自身系统迁移提前到 2027 年上半年；声明写明不构成对公众的即时威胁，也不影响 NIST 后量子标准。OpenAI 的 math 仓库新增六篇手稿，声称构造出光滑同伦四维球面，从而否定光滑四维庞加莱猜想，独立数学核查尚未完成。Google Antigravity 称周活用户达到 500 万，并为远程 Agent 补上 /swarm 等能力。Inherent 的论文把「任务变好」和「更会改自己」分开测量，发现进化后的编辑器并不稳定地更会改。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-07</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-07">截至 2026 年 12 月 7 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 7 日上午（CST）</strong>，覆盖 12 月 4 日约 09:12 上一期发布之后的周末（含周五下午之后的更新）。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、预印本或实验室博客、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>今天共 8 条正文、8 个板块（其中世界模型 / 具身和 AIGC 视频生成仅作说明、不下条目）。世界模型 / 具身和 AIGC 视频生成在周末没有足够硬的新模型或工具发布，这两栏只保留说明、不单列条目。主线有两条。一条是未发布模型的研究能力进入公共讨论。密码学上，两家实验室只公布了「发现了既有数学弱点」和迁移时间表，不公布方法与发现时点；数学上，OpenAI 放出了手稿和一份 Lean 形式化，但仓库的合并说明写明准备该拉取请求时并未运行 Lean 与 Comparator，独立数学家的核查也才刚刚开始。另一条是 Agent 的用法与评测。Antigravity 把远程 Agent 补到接近本地能力，并公布了周活数字；Inherent 则提醒，验证集分数上升，并不等于系统变得更会改进自己。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">E2Mem：先按语义边界切分对话，再用强化学习构造记忆；官方摘要称在 LongMemEval 上获得 2.7 倍上下文压缩，准确率仍比对照高 4.1 至 47.0 个百分点</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">Waiting for Gödel：自我改写 harness 能提高验证集分数，但进化后的编辑器并不稳定地比初始编辑器更会改；主要变化是每次编辑用的 token 变少</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">OpenAI 放出六篇手稿，声称构造出无穷多个奇异四维球面，从而否定光滑四维庞加莱猜想；独立数学核查尚未完成</a></li><li><a href="#s3-2">DeepMind 开放 Formal Papers：用 Lean 4 大规模形式化数学与计算机科学论文，并明确要求把内容当作可能有错的实验性产物</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Freehand：只给模型约 200 字运行说明、一个 bash 和可自行编辑的上下文；官方称在 11 组前沿设定上平均比官方 harness 高 5.1 分、成本低 49%</a></li><li><a href="#s6-2">Antigravity：官方称周活用户达到 500 万，并为远程 Agent 补上 /swarm、浏览器使用和定时任务；同期 Gemini 4 Neon 的 API 累计 token 超过 100 万亿</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">OpenAI 与 Anthropic：未发布模型分别发现一些现有互联网密码学中的数学弱点；两家把自身系统迁移提前到 2027 年上半年</a></li><li><a href="#s7-2">Copilot Fusion（max）在 Artificial Analysis Coding Agent Index 上为 60 分，官方称每任务 API 成本 4.13 美元，比所比较的两个对照高 2 分、成本明显更低</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">周末和记忆直接相关、能核对摘要数字的，是港科大团队的一篇预印本：它不把记忆单元切成固定长度或轮次，而是先按语义边界分段，再用强化学习让 Agent 自己决定如何写入。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.05645" target="_blank" rel="noopener">E2Mem：先按语义边界切分对话，再用强化学习构造记忆；官方摘要称在 LongMemEval 上获得 2.7 倍上下文压缩，准确率仍比对照高 4.1 至 47.0 个百分点</a></h3>
+    <p class="item-meta">预印本 E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries（arXiv:2612.05645），香港科技大学 · 原文 摘要约 5 分钟；方法与实验需 20 分钟以上</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>现有基于强化学习的记忆 Agent，往往按预先规定的结构，把对话切成单句或固定长度块。一次「下周去京都、只坐轮椅能进的酒店」可能被切到两块里：后面问「帮我订酒店」时，系统也许只找回了城市，把无障碍要求丢在另一块。作者认为，这种切法会切断跨轮次的语义依赖，既造成重复条目，也让因果和约束对不上。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>E2Mem 把基本记忆单元改成按语义边界划分的片段。边界检测用的是相邻轮次嵌入的余弦相似度，低于动态选定的阈值就切一刀；作者刻意不用大模型做主题分割，以控制成本，并把边界误差交给后续的推理与强化学习去消化。每个片段先经过「先思考再记忆」：写出语义摘要、标签，以及整理后的记忆条目，再与已有记忆做相似匹配，避免只是追加。最后用强化学习训练记忆精炼策略。</p><p><strong class="runin">关键数字与局限。</strong> <span class="tag tag-ok">论文</span>在 LongMemEval 上，摘要称上下文压缩比为 2.7 倍，同时准确率比强基线高 4.1% 到 47.0%。这组增益区间很宽，摘要没有按子任务或基线逐项列出，也没有在摘要里写清对照名单和多次试验的方差。评测目前主要落在这一项记忆基准上，语义边界本身仍是启发式切分，不是从数据里学出来的。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>问题定义清楚：记忆失败有时不是「没存」，而是「切错了地方」。方法本身并不复杂，核心是更合理的分段加上已有的 RL 记忆流程，不必做深挖。引用 2.7 倍或那组百分点时，需要回到正文表格，不要只停留在摘要的区间数字。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要，约 5 分钟。若要引用分项增益，再打开实验表格。方法不必深挖。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.05645" target="_blank" rel="noopener">E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">实验室已经把模型用于下一代系统的研发。 Inherent Laboratories 要问的不是「自我改过之后，任务分数有没有涨」，而是「改完之后，它是不是变得更会改」。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.06167" target="_blank" rel="noopener">Waiting for Gödel：自我改写 harness 能提高验证集分数，但进化后的编辑器并不稳定地比初始编辑器更会改；主要变化是每次编辑用的 token 变少</a></h3>
+    <p class="item-meta">预印本 Waiting for Gödel: Do Self-Improving Agents Improve at Improving?（arXiv:2612.06167） · 原文 项目页约 8–10 分钟；论文方法与附录更长</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>一个 Agent 改了自己的提示词、工具和流程（也就是 harness），然后在编程基准上得分更高。这只能说明它更会做这些题，不能说明它更会提出下一步改进。作者把递归自我改进（RSI）写成一种反馈：一次改进还要让系统变得更擅长产生后续改进。只看基准分数的加速既可能掩盖更好的改进者（题目头寸变窄时），也可能在改进机会本身变化时制造出假加速。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>他们把同一个 Agent 拆成两个角色：做修改的编辑器（editor），和被修改的目标（target）。比较初始 Agent 与自我进化后的 Agent 时，让两者在相同预算、相同目标上当编辑器，把两者带来的收益之差叫做编辑器优势（editor advantage），用来把「更会做题」和「更会改进」分开。实验覆盖五个模型——Claude Opus 5.5、Claude Sonnet 5.5、Kimi K3.1 Pro、Kimi K3、GLM 5.3 Flash——和三项基准：Terminal-Bench 2.0、ARC-AGI-3（ARC-Interactive 社区语料）以及 Polyglot。权重保持固定，自我修改只发生在 harness 上。Claude 系列只当编辑器，其产生的 Agent 一律用 GLM 5.3 Flash 做任务模型，以便和 GLM 自己的编辑器对照。</p><p><strong class="runin">关键结果与局限。</strong> <span class="tag tag-ok">论文</span>自我修改是有效的：所有受测模型最终都能得到验证集任务表现更好的 Agent。但进化后的编辑器并不稳定地比初始编辑器更能改同一批目标，即使在选择时显式奖励编辑器优势也是如此。它们确实更省：每次编辑用的 token 更少。作者还复现了先前 Hyperagents 中「进化编辑器优于固定编辑器」的差距，但只要在固定编辑器的起始提示里加一句、写明评估日志在哪里，这一差距就会明显收窄。局限同样清楚：这是 harness 自我修改，不是改权重；编辑器优势是在受控、可对照的目标上测的，不能直接外推到实验室里的模型训练闭环。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这篇的价值首先是测量方法：以后再看到「自我迭代让分数涨了」，应先问涨的是任务分，还是改进能力本身。它和「更强的基座模型决定改什么、进化后的 harness 主要把已有步骤走得更省」这一观察是对齐的，也和下面 Freehand 的方向可以对照着看。不要把「尚未测到稳定的编辑器优势」读成「自我改进不存在」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读项目页和摘要，约 10 分钟。若要引用编辑器优势的具体图，再打开论文图示与附录设定。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.06167" target="_blank" rel="noopener">Waiting for Gödel: Do Self-Improving Agents Improve at Improving? <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://inherentlabs.ai/research/waiting-for-godel" target="_blank" rel="noopener">inherentlabs.ai/research/waiting-for-godel <span style="opacity:.65">(inherentlabs.ai)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">周末最受关注的能力进展在数学，而不是新的通用对话模型。一边是 OpenAI 声称用模型构造出光滑的奇异四维球面；一边是 DeepMind 放出大规模、可检索的 Lean 形式化文集。两者都还不能当成已经闭环的「机器证明了人类数学」。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI 放出六篇手稿，声称构造出无穷多个奇异四维球面，从而否定光滑四维庞加莱猜想；独立数学核查尚未完成</a></h3>
+    <p class="item-meta">OpenAI 数学仓库变更记录 history.md（条目日期 2026 年 12 月 4 日） · 原文 变更记录与拉取请求说明约 8 分钟；手稿和 Lean 目标说明更长；《自然》报道约 8–10 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">仓库</span>OpenAI 在 <code>openai/math</code> 仓库新增结果家族 381，总题为 *Exotic four-spheres and the smooth Poincaré conjecture*，含六篇手稿及一份配套 Lean 证明。变更记录的写法是：六篇手稿给出两条构造奇异四维球面的路径，一条用 Khovanov 同调，一条用非阿贝尔单极子，并还讨论光滑打结、Yamabe 不变量和连通和；配套的 Lean 证明要确立的是：存在一个光滑四维流形，它与标准四维球面同胚，但不正则同胚（not diffeomorphic）。主导手稿的说明写得更具体：这些例子被用于否定光滑四维庞加莱猜想。拉取请求在 12 月 5 日 01:03（UTC）创建并很快合并。</p><p><strong class="runin">需要先分清的概念。</strong> 三维庞加莱猜想已由 Grigori Perelman 在 2000 年代初证明，也是千禧年大奖问题中的那一道。这里说的是光滑范畴里的四维情形：一个空间可以和标准四维球面在连续变形的意义下是同一个，却不能在保持光滑结构的前提下变成它。这类对象常被叫做奇异球面（exotic sphere）。把这条消息写成「庞加莱猜想被 AI 证伪」或「最后一个千禧年问题被解决」，都不准确。</p><p><strong class="runin">核查到哪一步。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">拉取请求</span>形式化覆盖范围写明：新的 Comparator 目标是四维光滑庞加莱猜想的否定；精确 Yamabe 不变量、无穷多个例子，以及其余手稿中的主张，都落在这一目标之外。同一页还写：准备该拉取请求时检查了文件清单并模拟了合并，<strong>并未运行 Lean 和 Comparator</strong>。<span class="tag tag-tip">第三方</span><span class="tag-q">《自然》</span>报道的标题使用了较强措辞，但正文写明结果「尚待独立验证」。汉堡大学的 Paul Wedrich 说，他的理解是存在两种被提出的证明，其中一种构造看起来已通过翻译到 Lean 得到核验。斯坦福大学的 Ciprian Manolescu 表示兴奋，部分是因为证明里有新想法，也因为它用到了他自己的一些工作。《自然》还称，Anthropic 的数学家 Levent Alpöge 得到了类似结果，但选择不在网上发布；这一条目前只有该报道，未见 Alpöge 或 Anthropic 的对照说明。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>如果最终成立，这会是今年最重要的机器数学结果之一；就今天能核对的材料而言，它仍是「实验室放出了手稿和一份声称覆盖核心否定的 Lean 证明」，不是已经完成的社区核验。先读仓库自己的范围声明和「准备 PR 时未跑 Lean」这句，再决定要不要往下读手稿。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得先读 <code>history.md</code>、PR #7 的范围与核查说明，以及《自然》报道里数学家的即时反应，约 15 分钟。在独立核查出来之前，不必把六篇手稿当作已确认定理来精读。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">history.md <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://github.com/openai/math/pull/7" target="_blank" rel="noopener">Add six manuscripts on exotic four-spheres and the accompanying Lean formalization <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md" target="_blank" rel="noopener">Exotic four-spheres detected by Khovanov homology <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://www.nature.com/articles/d41586-026-03994-0" target="_blank" rel="noopener">OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI <span style="opacity:.65">(nature.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s3-2">
+    <h3 class="item-title"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">DeepMind 开放 Formal Papers：用 Lean 4 大规模形式化数学与计算机科学论文，并明确要求把内容当作可能有错的实验性产物</a></h3>
+    <p class="item-meta">GitHub 仓库 google-deepmind/formal-papers 中的 README · 原文 README 的警告与组织说明约 8–10 分钟；检索站适合抽样打开一两篇看对应关系</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">README</span>Google DeepMind 开放了 Formal Papers：一套用 Lean 4 做的、经机器检查的数学与计算机科学论文形式化文集，底座是共享库 PaperLib。形式化一篇论文常常要补 Mathlib 等上游库里还没有的背景理论；项目把这些由 AI 生成的形式化和 PaperLib 公开，以减少重复劳动。PaperLib 建立在 Mathlib、TauCeti、cslib 和 cslib-frontier 之上，覆盖更宽、整理程度更低。当一篇论文用到某个著名定理、而补全其证明需要大量缺失理论时，PaperLib 会把它标成 megatheorem：用私有 Lean 公理支撑的带标签声明，依赖关系可用 <code>lake exe axioms</code> 等工具追踪。</p><p><strong class="runin">官方自己写下的界限。</strong> <span class="tag tag-ok">官方</span>README 以「Expect Mistakes」为小节标题，写明形式化、文档和每篇笔记都由 AI 系统自主生成，<strong>预期会有错误</strong>。Lean 4 内核会检查证明（且不用 <code>sorry</code>），但定义和定理表述仍可能误述、简化、特殊化，或偏离原论文的意思；megatheorem 本身是未证明的形式陈述，其表述错误不会被证明检查抓住，却可能影响下游。各篇 README 里记录的「与原文不一致」经常来自默认约定、隐含定义域或翻译失误，<strong>不应被读成对原论文错误的指控</strong>。项目还说，若一篇工作有多个版本，他们不一定形式化了最新版。请把全部内容当作实验性研究产物，在依赖之前自行核对定义、命题和公理依赖。仓库同时写明，这套材料不是官方支持的 Google 产品这一层意思，需要读者自己按 README 的警告来使用。</p><p><strong class="runin">数量不要写成单一官方数字。</strong> 官方 README 和检索站首页没有在我们所核对的页面上给出一个固定总数。<span class="tag tag-tip">第三方</span><span class="tag-q">Joho no Todai</span>该文写：检索站在 2026 年 12 月 6 日 00:16（UTC）的一份快照中列出 24,504 篇；此前对按年代划分的仓库目录计数出现过约 27,939 等不同数字，随后有目录被移除，不同计数的口径和时间并不相同。同一篇报道转述的分类是：约 74% 的条目带有「命题表述存在差异」的笔记。这些数字都是第三方在特定时刻的清点，不是 DeepMind 的官方总量声明。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是基础设施，不是「AI 审出了两万篇论文的错误」。真正能用的部分，是可检索、可追踪公理依赖的形式化草稿；真正要防的，是把 Lean 通过等同于「与原论文含义一致」。若只想了解这件事的边界，读 README 的警告一节就够。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读官方 README 的「Expect Mistakes」和快速开始，约 10 分钟。想看质量，在检索站抽样打开一两篇对照原文，不必按总数去通读。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">google-deepmind/formal-papers <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://raw.githubusercontent.com/google-deepmind/formal-papers/main/README.md" target="_blank" rel="noopener">README <span style="opacity:.65">(raw.githubusercontent.com)</span></a>
+      <a class="src" href="https://google-deepmind.github.io/formal-papers/" target="_blank" rel="noopener">Formal Papers <span style="opacity:.65">(google-deepmind.github.io)</span></a>
+      <a class="src" href="https://joho-todai.com/en/google-deepmind-formal-papers-search/" target="_blank" rel="noopener">Joho no Todai 的 12 月 6 日报道 <span style="opacity:.65">(joho-todai.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">周末没有新的实验室具身旗舰或可核对的新世界模型权重发布。NVIDIA 面向机器人的 Alpamayo 2 Edge 技术博客标注日期为 12 月 3 日，落在上一期窗口之前，这里不补写成今日新闻。Google Research 在 NeurIPS 2026（悉尼）展台预告了 3D 视觉与 Genie 世界模型演示，见<a href="https://x.com/GoogleResearch/status/2129697401351131246" target="_blank" rel="noopener">这条</a>，目前只是会议展示，不是新模型发布。</p>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">周末关注名单上的视频与空间智能账号，没有足够硬的新模型或工具发布。Luma 发了与潘通年度色相关的宣传片，Kling 在推活动向的试镜征集，World Labs 展示了用 Atlas 从单张图做空间外扩并导出高斯溅射与碰撞网格的例子；这些都更接近作品或功能演示，不是新的生成模型发布。ByteDance Seedance 3.0 仍只有此前的时间表传闻，未见官方特性或日期，本期不写。</p>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">周末和用法最相关的，一是微软研究院把「少替模型做决定」的 harness 写成可复现实验并开源；二是 Google Antigravity 把远程云端 Agent 补到接近本地能力，并给了可核对的官方使用数字。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener">Freehand：只给模型约 200 字运行说明、一个 bash 和可自行编辑的上下文；官方称在 11 组前沿设定上平均比官方 harness 高 5.1 分、成本低 49%</a></h3>
+    <p class="item-meta">项目页 Freehand: The Bitter Lesson Comes to Agent Harnesses · 原文 项目页与摘要约 10–12 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">论文</span><span class="tag-q">/ 官方项目页</span>Freehand 的规则只有一句：给模型一个 shell、一份它自己的记忆，以及一个计量 token、费用和时间的计量表，其余决策都留给模型。运行时提示大约 200 字，只描述运行环境，不规定工作流、行为准则或中途提醒；工具界面是单一的 bash，超时由模型自己设；对话历史是一个模型可以编辑的文件，没有到达固定阈值就触发的压缩。作者把主流 harness 的预设——还没看到题目就先规定怎么做、用什么工具、何时裁剪记忆——比作对弱模型是拐杖、对前沿模型是笼子。</p><p><strong class="runin">关键数字与使用边界。</strong> <span class="tag tag-ok">论文</span>在五个领域、三个前沿模型家族的 11 组设定里，官方称 Freehand 的分数高于每个模型的官方 harness（Codex、Claude Code、Gemini CLI），平均高 5.1 分，成本低 49%，并且平均更快：在对照重跑中，其他 harness 要多花 17% 到 62% 的时间。它也优于 OpenCode、Pi、DeepSeek Harness，以及仍然固定工作流和超时的纯 bash harness。顺序在更弱的模型上会反过来：项目页写，在 Terminal-Bench 4 上，三个较低档模型的官方 harness 仍领先 Freehand 5.1 到 6.7 分；三个前沿模型上则是 Freehand 领先 2.5 到 7.6 分。这些都是作者自报，评测用的是标价 API 成本。仓库文档还写明：默认没有沙箱，也没有执行前确认，模型指令会以用户权限运行；不信任的代码应放在容器或虚拟机里。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>它和上一节 Gödel 文形成对称：一边说进化 harness 未必让模型更会改，一边说把预设拿掉之后，强模型自己做的决策往往更好。两者都在提醒「把流程写死」和「把改进能力写进 harness」不是同一件事。数字目前只有作者评测，真正要迁移之前，应在自己的保留集上做一次对照，并先解决沙箱问题。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读项目页的摘要、数字和四则案例，约 12 分钟。若只想了解结论，看摘要即可。仓库的安全说明在试用前必读。</p>
+    <p class="item-sources">
+      <a class="src" href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener">Freehand: The Bitter Lesson Comes to Agent Harnesses <span style="opacity:.65">(microsoft.github.io)</span></a>
+      <a class="src" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv:2612.02442 <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">microsoft/FreeHand <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://x.com/_mohansolo/status/2129020812846125450" target="_blank" rel="noopener">Antigravity：官方称周活用户达到 500 万，并为远程 Agent 补上 /swarm、浏览器使用和定时任务；同期 Gemini 4 Neon 的 API 累计 token 超过 100 万亿</a></h3>
+    <p class="item-meta">Antigravity 负责人 Varun Mohan 的宣布帖 远程 Agent 能力更新（2026 年 12 月 5 日 09:11，Asia/Shanghai）、周活 500 万与额度重置（12 月 6 日 06:05）、上下文占用与额度可视化（12 月 7 日 04:16） · 原文 三条官方帖约 5 分钟；若要核对手动开关和功能名，再看 9to5 报道约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Varun Mohan 在周五夜间到周六写：一次较大的周末更新「补上了本地 Agent 与远程 Agent 之间的差距」，远程 Agent 现在也具备浏览器使用、定时任务和 <code>/swarm</code> 等能力。随后他又宣布 Antigravity「刚刚达到 500 万周活用户」，并「为所有人重置 Gemini 额度」。12 月 7 日上午他又补充一个被多次要求的设置项：可在设置中打开上下文窗口占用和额度的可视化，并写明更大的上下文窗口并不必然带来更好的质量，却可能单纯增加额度消耗。</p><p><strong class="runin">同期用量数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">Pichai</span>Sundar Pichai 在 12 月 5 日写：Gemini 4 Neon 发布约两周以来，「在我们的 API 上累计 token 已超过 100 万亿，达到这一量级比以往任何模型快 50%」；Antigravity 日活「增长超过 60%，仍在增加」。自 Gemini 4 发布以来，Google AI Ultra 付费订阅「增加一倍以上」，Gemini 应用使用量「处于历史高位」。这些都是公司自报的累计与相对变化，没有在帖中给出绝对订阅数或日活基数。</p><p><strong class="runin">功能分项。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">9to5Google</span>报道把这次远程更新的分项写得更细，包括：<code>/swarm</code> 用于在共享板上拉起一组并行的云端 Agent，把编码、测试和验证分到隔离的 worker；交互式终端；文件级 diff、暂存、写提交说明并直接推送到 GitHub；按仓库或项目生效的启动脚本；上传自定义 Skills；云沙箱内置浏览器；80 余个新插件；把密钥作为网络密钥注入而不是放进沙箱；以及按小时、天或周运行的后台定时任务。这些名称以报道为准，官方帖本身只点了浏览器使用、定时任务和 <code>/swarm</code>。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对已经在用 Antigravity 的人，这条的硬信息是远程侧补齐了协作和定时运行，以及可以看见上下文和额度。500 万周活和 100 万亿 token 说明增长很快，但不能单独用来判断质量；额度重置是一次性运营动作，不改变模型本身。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看三条官方帖即可，约 5 分钟。若要对照功能开关，再打开 9to5 报道。不必为这些用量数字去翻产品文档。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/_mohansolo/status/2129020812846125450" target="_blank" rel="noopener">远程 Agent 能力更新 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/_mohansolo/status/2129336314948681895" target="_blank" rel="noopener">周活 500 万与额度重置 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/_mohansolo/status/2129671417801441444" target="_blank" rel="noopener">上下文占用与额度可视化 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/sundarpichai/status/2129009868380279120" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://9to5google.com/2026/12/05/google-antigravity-5-million-users/" target="_blank" rel="noopener">9to5Google <span style="opacity:.65">(9to5google.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">周末没有新的旗舰对话模型。产品和安全上的硬信息，是 OpenAI 与 Anthropic 就未发布模型发现的密码学弱点发表联合声明；评测上，Artificial Analysis 给出了 Copilot Fusion 的一组可核对分数与成本。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener">OpenAI 与 Anthropic：未发布模型分别发现一些现有互联网密码学中的数学弱点；两家把自身系统迁移提前到 2027 年上半年</a></h3>
+    <p class="item-meta">OpenAI 官方声明 Joint statement from OpenAI and Anthropic on recent advances in cryptography（2026 年 12 月 5 日） · 原文 联合声明约 5 分钟；Chrome 博客约 4 分钟。这与 12 月 4 日简报写过的、12 月 2 日多家公司支持转向 NIST 后量子标准的行业声明不是同一篇，不要合并理解。</p>
+    <div class="item-body"><p><strong class="runin">声明说了什么。</strong> <span class="tag tag-ok">官方</span>两家写：近几个月在测试未发布模型时，双方研究人员分别发现了「保护互联网的某些密码学」中的弱点；弱点存在于底层数学中，并且一直存在。声明强调：这些发现<strong>不影响 NIST 的后量子标准</strong>，也<strong>不构成对公众的即时威胁</strong>；它们与 Anthropic 近期关于格密码的论文无关。发现已迅速报告给美国政府，并持续密切合作，包括就披露内容与时间进行协商；政府在 12 月 2 日的公告中提及了这些发现。两家支持政府加快转向后量子密码学的呼吁，并写明新标准依赖不同的数学原理，因而不共享这些弱点。</p><p><strong class="runin">他们打算怎么做。</strong> <span class="tag tag-ok">官方</span>OpenAI 与 Anthropic 正把自身系统的迁移从「数年之后」大幅提前到 <strong>2027 年上半年</strong>，关键系统会更早完成。他们会在发布前测试模型的密码学能力，以便防守方有时间行动；同时已限制对这些发现的访问，收紧了最强模型周围的安全措施，并且<strong>不公布方法或确切发现时间</strong>。两家还在加强面向商业与内部模型的防护，以避免模型被用来开发针对广泛使用密码学的新攻击。声明引用图灵奖得主 Shafi Goldwasser 当周的文章：放缓正当研究，并不能阻止对手做出类似发现。</p><p><strong>不要把 Chrome 的截止日期写成这项发现的官方结果。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">Chrome，12 月 3 日</span>Chrome 安全团队宣布：自 2027 年 3 月 15 日起，Chrome 打算停止信任使用 ECDSA P-256（secp256r1）密钥的证书颁发机构（CA）密钥。证书链通向这类 CA 的网站需要更换由「不使用 ECDSA P-256 密钥的 CA」签发的新证书，最好符合 CNSA 1.0；逾期后，用户访问时会看到整页中间警告。博客还鼓励网站把服务器自身密钥迁离 ECDSA P-256，并采用混合 ML-KEM 密钥协商（X25519MLKEM768）。这篇博客讨论的是后量子迁移与证书体系，<strong>正文没有点名本次模型发现或这两家实验室</strong>。二者时间接近，但因果关系不能从现有官方文本里直接写出。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是周末最重要的安全向声明，但它故意写得很克制：公开的是「存在既有数学弱点」和迁移时间表，不是可复核的攻击细节。对大多数读者，眼下能做的是把后量子迁移议程提前，而不是假设银行账户或常见网站「已经被解开」。把它和 12 月 2 日那份多公司倡议区分开：前者是政策倡议，这一份才谈到未发布模型的具体发现。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读两家声明全文，约 5 分钟。若负责网站证书，再读 Chrome 博客里的截止日期和检查建议。不要在细节公布前寻找所谓的攻击复现。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener">Joint statement from OpenAI and Anthropic on recent advances in cryptography <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Joint statement from Anthropic and OpenAI on recent advances in cryptography <span style="opacity:.65">(anthropic.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2129265016436334731" target="_blank" rel="noopener">OpenAI <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/AnthropicAI/status/2129264898932899987" target="_blank" rel="noopener">Anthropic <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Keeping HTTPS Connections Safe in Chrome <span style="opacity:.65">(blog.google)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://artificialanalysis.ai/agents/coding-agents/copilot-cli" target="_blank" rel="noopener">Copilot Fusion（max）在 Artificial Analysis Coding Agent Index 上为 60 分，官方称每任务 API 成本 4.13 美元，比所比较的两个对照高 2 分、成本明显更低</a></h3>
+    <p class="item-meta">Artificial Analysis 产品页 GitHub Copilot: Coding Agent Index Score, Performance &amp; Price · 原文 产品页图表较多，核对手写数字约 8 分钟；宣布帖约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">评测结果。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">Artificial Analysis</span>产品页写：GitHub Copilot 搭配 Copilot Fusion（max）在 Artificial Analysis Coding Agent Index 上得到 60 分；该指数由 FrontierCode-AA 2.0、Terminal-Bench 4.1 和 SWE-Atlas-QnA-AA 三项组成。平均每任务 Agent 墙钟时间为 29.8 分钟，按当前按 token 计价的 API 成本平均为每任务 4.13 美元。页上还提醒：指数便于快速比较，但相近的总分仍可能在仓库任务、终端任务和按量表打分上各有长短；这里的成本是评测所用的按量 API 成本，不是消费者订阅价，也不包含基础设施与人工监督。</p><p><strong class="runin">对照口径。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">AA 宣布帖</span>AA 写：Copilot Fusion 落在「Coding Agent Index 对每任务成本」的帕累托前沿上；每任务 4.13 美元，约为 Claude Code（max，Claude Opus 5.5，12.61 美元）的三分之一，不到 Devin Fusion（8.75 美元）的一半，同时分数比这两者都高 2 分。帖中这句是相对这两个对照而言；不要把它读成「对所有 harness 都是第一，且成本最低」——产品页另写，就该指数的中位成本 2.14 美元而言，4.13 美元仍偏贵，优势主要在分数和速度。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是周末少数带独立榜分数和成本对照的编码 Agent 更新。若你在比较 Copilot、Claude Code 和 Devin，值得看分项而不是只记 60 分；若你主要用订阅制，4.13 美元这条只能当评测口径，不能直接换算成你的账单。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看 AA 宣布帖和产品页上的指数说明、成本口径，约 8 分钟。不必为这一条去翻 GitHub 的产品发布稿。</p>
+    <p class="item-sources">
+      <a class="src" href="https://artificialanalysis.ai/agents/coding-agents/copilot-cli" target="_blank" rel="noopener">GitHub Copilot: Coding Agent Index Score, Performance &amp; Price <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2128897427465707825" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">周末最值得看的帖子，大多是上面各条的官方宣布；这里只保留原帖、身份和一两句点评，避免再展开一次。<strong>Anthropic 官方</strong> · <a href="https://x.com/AnthropicAI/status/2129264898932899987" target="_blank" rel="noopener">与 OpenAI 发表关于密码学新进展的联合声明</a>12 月 6 日 01:21（Asia/Shanghai），点赞约 23,461。点评：<span class="tag tag-ok">官方</span>与 OpenAI 同文同时发出，互动高于 OpenAI 的宣布帖。正文边界见第 7 节；不要和 12 月 2 日那份多公司后量子倡议混为一谈。<strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2129265016436334731" target="_blank" rel="noopener">同一份联合声明的宣布帖</a>12 月 6 日 01:21（Asia/Shanghai），点赞约 12,649。点评：<span class="tag tag-ok">官方</span>链接到 OpenAI 官网声明页。两帖应对照着看，内容一致。<strong>Sundar Pichai（Google CEO）</strong> · <a href="https://x.com/sundarpichai/status/2129009868380279120" target="_blank" rel="noopener">Gemini 4 Neon 在 API 上累计超过 100 万亿 token，达到该量级比以往模型快 50%；Antigravity 日活增长超过 60%</a>12 月 5 日 08:28（Asia/Shanghai），点赞约 37,045。点评：<span class="tag tag-ok">官方</span>这是周末最早也是互动最高的用量帖，随后才有 500 万周活和额度重置。数字是公司自报的累计与相对变化。<strong>Varun Mohan（Antigravity 负责人）</strong> · <a href="https://x.com/_mohansolo/status/2129336314948681895" target="_blank" rel="noopener">宣布周活达到 500 万，并为所有人重置 Gemini 额度</a>12 月 6 日 06:05（Asia/Shanghai），点赞约 24,257。点评：<span class="tag tag-ok">官方</span>增长数字和运营动作写在同一帖里。远程 Agent 的 <code>/swarm</code> 等能力见<a href="https://x.com/_mohansolo/status/2129020812846125450" target="_blank" rel="noopener">前一条</a>；额度可视化见<a href="https://x.com/_mohansolo/status/2129671417801441444" target="_blank" rel="noopener">这条</a>。<strong>Artificial Analysis 官方</strong> · <a href="https://x.com/ArtificialAnlys/status/2128897427465707825" target="_blank" rel="noopener">Copilot Fusion 在指数—成本图上处于帕累托前沿，每任务 4.13 美元，比两个对照高 2 分</a>12 月 5 日 01:01（Asia/Shanghai），点赞约 64。点评：<span class="tag tag-tip">第三方</span>互动不高，但带独立评测数字，适合和官方宣传对照。分项与成本口径见第 7 节。<strong>Shawn Wang / swyx（Latent Space）</strong> · <a href="https://x.com/swyx/status/2129719320594812968" target="_blank" rel="noopener">《The Case for AI Systems Engineering》：批评「软件已经解决 / 品味才是瓶颈 / 再发一个最强模型」这类说法不够严肃</a>12 月 7 日 07:27（Asia/Shanghai），点赞约 60。点评：<span class="tag tag-guess">评论</span>这是一篇行业观察，不是评测或产品发布。若你这周已经看了很多模型分数，可以用它换一个「系统工程还缺什么」的角度；不必当作对某一家实验室的点名反驳。<strong>David Ha / hardmaru（Sakana AI CEO）</strong> · <a href="https://x.com/hardmaru/status/2129726889338278395" target="_blank" rel="noopener">已抵达悉尼 NeurIPS，欢迎讨论 AI Scientists、模型编排与递归自我改进的集体智能</a>12 月 7 日 07:57（Asia/Shanghai），点赞约 105。点评：<span class="tag tag-guess">评论</span>不是论文或产品宣布，但和今天第 2 节的 RSI 测量问题处于同一讨论场。当作会议现场信号即可。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>E2Mem 用语义边界分段再做 RL 记忆构造，摘要称 LongMemEval 上 2.7 倍压缩、准确率高 4.1–47.0 个百分点，分项需核对正文</td></tr>
+      <tr><td>RSI</td><td>Waiting for Gödel：harness 自我修改能提高验证集分数，但进化后的编辑器并不稳定地更会改，主要是更省 token</td></tr>
+      <tr><td>能力进展</td><td>OpenAI 声称用奇异四维球面否定光滑四维庞加莱猜想，独立核查未完成；DeepMind 开放 Lean 形式化文集 Formal Papers，官方要求当实验产物使用</td></tr>
+      <tr><td>世界 / 具身</td><td>周末无新的实验室旗舰；Alpamayo 2 Edge 技术博客为 12 月 3 日，不补写</td></tr>
+      <tr><td>视频生成</td><td>周末无足够硬的新视频模型或工具发布</td></tr>
+      <tr><td>用法</td><td>Freehand 在作者评测中于 11 组前沿设定上平均高 5.1 分、成本低 49%；Antigravity 为远程 Agent 补上 /swarm 等能力</td></tr>
+      <tr><td>评测落地</td><td>两家实验室将自身密码系统迁移提前到 2027 年上半年；Neon 自报 API 累计超 100 万亿 token；Copilot Fusion（max）在 AA 指数上为 60 分、每任务 4.13 美元</td></tr>
+      <tr><td>X 热点</td><td>密码学联合声明与 Neon / Antigravity 用量帖互动最高；AA 的 Copilot 对照帖信息密度更高</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 今天优先读 OpenAI / Anthropic 联合声明全文，弄清「既有数学弱点、不影响 NIST 后量子标准、不构成即时威胁、方法不公布」这几条边界，不要和 12 月 2 日的行业倡议混在一起。关心机器数学的人，先读 <code>openai/math</code> 的 <code>history.md</code> 和 PR #7 的范围声明，再决定是否看《自然》报道；在独立核查出来之前，不要把手稿当成已确认定理。做 Agent 的人，把 Gödel 文的「编辑器优势」和 Freehand 的「少替模型做决定」放在一起看，比单独追 500 万周活更有用。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-07 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
