@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-08</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="OpenAI、Microsoft、NVIDIA 与 Notion 发布《Interoperable Context》公开信，承诺让知识库、技能、插件和文档在不同 Agent 之间可移植，同时写明对话历史与记忆可以留在单个平台内。Meta FAIR 的 Mini-Frontier-Lab 用 29 项真实训练任务测 Agent 是否能从随机权重做到成品助手，八款前沿系统里最好的 Frontier rate 只有 3.4%。阿里云发布 HappyWan：官方称可单次直出最长 45 秒视频，并支持最多 70 路参考；同期生数 Vidu S3 放出实时数字人与视频编辑权重。Cognition 上线 Devin Red Teaming，Cohere 开源 Transcribe 2。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-08</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-08">截至 2026 年 12 月 8 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 8 日上午（CST）</strong>，覆盖 12 月 7 日约 09:16 上一期发布之后的内容。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、预印本或实验室博客、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 12 条正文、8 个板块。主线有三条。一条是「上下文能不能带走」</span><span>Interoperable Context 把可移植的技能与知识库和不可移植的记忆分开写；Beyond Source Records 则从评测侧提醒，只改源记录、不维护摘要和计划，控制效果会打折。一条是 RSI 的测量：Mini-Frontier-Lab 把「做题分数」换成「能不能在一台 8 卡节点上把预训练到 RLHF 走完」；DeepMind 的自治理实验则问，共享库上的 Agent 群能不能自己揪出作弊成员。一条是视频：HappyWan 把单次时长推到 45 秒并写明支持粘土渲染等参考，和白膜管线直接相关；Vidu S3 补上实时数字人与编辑权重，但许可排除美欧英韩。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">Interoperable Context：OpenAI、Microsoft、NVIDIA、Notion 承诺让知识库、技能、插件与文档可跨 Agent 复用；对话历史与记忆明确可不互通</a></li><li><a href="#s1-2">Beyond Source Records：只改源记录不够；600 场景基准显示，摘要、计划与任务产物是否一并维护，会改变后续任务成败</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">Mini-Frontier-Lab：29 项真实训练任务 + 五阶段全链路；八款前沿 Agent 中最好的 Frontier rate 仅 3.4%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">AI Agents Can Self-Govern：100 个证明 Agent 共享库；无治理时（5% 作弊者）半小时内伪造证明可过半，同行治理下可在几分钟内撤回</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">PokéWorld：在《宝可梦绿宝石》上测「数小时前的选择是否还认得」；作者报告伙伴召回从 31% 提到 91%，历史分从 1% 提到 86%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">HappyWan：官方称单次直出最长 45 秒、最多 70 路参考；API 支持文生/图生/参考生、编辑与延长，分辨率至 1080P</a></li><li><a href="#s5-2">Vidu S3：生数开放实时 Avatar 与 Editing 权重；Pro/Mini 骨干 + Refiner，许可排除美、欧、英、韩</a></li><li><a href="#s5-3">CodeV：用可执行代码生成时空代理（含粘土渲染），再交给扩散模型出片；作者自报 CodeVid-Bench 总分 0.791，高于 Seedance 2.5 的 0.778</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Devin Red Teaming：对已授权的线上系统并行探测、录像取证并开修复 PR；官方称至 2027 年 1 月每家组织可获一次免费全面测试</a></li><li><a href="#s6-2">提示词用法：Heather Cooper 用 Seedance 2.5 三轮改写 Snorricam 提示，再把终稿原样交给 HappyWan</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Cohere Transcribe 2 / 2 Nano：Apache 2.0 开源语音识别；官方称 Open ASR Leaderboard 英语 7 集平均 WER 4.39%</a></li><li><a href="#s7-2">SubQ Snap 1.3：Artificial Analysis Decision Index v2.1 得分 77，位列决策模型第一；定价仍为每百万输入 token 0.04 美元</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">今天和记忆最相关的不是又一篇压缩率论文，而是两条材料分别把「可带走的上下文」和「改了源事实之后还剩什么」说清楚：一边是四家公司的互通标准公开信，一边是 600 场景记忆控制基准。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://interoperable-context.org/letter" target="_blank" rel="noopener">Interoperable Context：OpenAI、Microsoft、NVIDIA、Notion 承诺让知识库、技能、插件与文档可跨 Agent 复用；对话历史与记忆明确可不互通</a></h3>
+    <p class="item-meta">公开信 Interoperable Context（标注 Last updated December 7, 2026） · 原文 公开信约 5 分钟；第三方梳理约 5–8 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>四家公司在 interoperable-context.org 发布公开信，主张「可互通的上下文」（interoperable context）：用户换工具时，不应丢掉已经积累的工作方式。信里举的例子包括：一份知识库被多个 Agent 共用；插件、技能和指令从单一来源复用到任意 Agent；一个 Agent 写出的文档与产物可被另一个 Agent 接着用。写明将采纳并扩展已有标准——MCP、AGENTS.md、Agent Skills、Agent Plugins——「哪里还没有标准，就一起开发」。邀请其他公司写信给 join@interoperable-context.org 加入工作组。</p><p><strong class="runin">明确不承诺什么。</strong> <span class="tag tag-ok">官方</span>信里写：并非所有数据都需要互通；用户与平台「可以合理地期望」对话历史、记忆、个性化和其他内部状态留在单个 Agent 或宿主平台内；供应商也可保护专有模型与系统信息。<span class="tag tag-tip">第三方</span><span class="tag-q">The Daily Context</span>核对站点时，协作方名单仍只有四家创始公司；Anthropic 与 Google 未列名。信中没有新的规范名称、时间表或治理机构，本质是意向声明，不是可落地的协议文本。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对个人 Agent 实践最有用的，是它第一次把「可带走」和「可留下」划开：技能与知识库可以谈互通，积累下来的记忆未必能带走。对长期个人 Agent 来说，换 harness 时，哪些文件该写成 AGENTS.md / Skills，哪些仍只能当平台私有状态，可以按这封信的边界来整理。不要把它读成「记忆标准已经统一」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读公开信全文，约 5 分钟。第三方梳理可用来对照「谁没签字、排除了什么」。</p>
+    <p class="item-sources">
+      <a class="src" href="https://interoperable-context.org/letter" target="_blank" rel="noopener">Interoperable Context <span style="opacity:.65">(interoperable-context.org)</span></a>
+      <a class="src" href="https://www.thedailycontext.com/article/interoperable-context-openai-microsoft-nvidia-notion-ai-agents-standards-letter-december-2026" target="_blank" rel="noopener">The Daily Context <span style="opacity:.65">(thedailycontext.com)</span></a>
+      <a class="src" href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener">The Verge <span style="opacity:.65">(theverge.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.06827" target="_blank" rel="noopener">Beyond Source Records：只改源记录不够；600 场景基准显示，摘要、计划与任务产物是否一并维护，会改变后续任务成败</a></h3>
+    <p class="item-meta">预印本 Beyond Source Records: Benchmarking Memory Control in LLM Agents（arXiv:2612.06827，Submitted on 4 Dec 2026） · 原文 摘要与引言例子约 8–10 分钟；全文更长。论文标注 12 月 4 日提交，进入 12 月 7 日（周一）的 arXiv 新列表；上一期未单独成条，故补记。</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>用户把晚间收工时间从 21:30 改成 22:00，同时保留早上 30 分钟锻炼。之后的任务应当用新的 22:00，并保住锻炼安排。但如果系统把旧的「21:30」写进了摘要、计划或上一轮任务输出，后面问「今晚几点该收工」时，仍可能捡起过期结论。作者把「源记录改了，派生对象还在」写成记忆控制的核心张力：既要遵守删除 / 失效 / 取代 / 隔离，又不能把无关任务连续性一并撕掉。这和 12 月 4 日简报写过的 DUNE（派生记忆随源事实过期）是同一条问题线上的评测版。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>构建 600 场景基准，覆盖三种历史类型与四种操作（删除、失效、取代、隔离），含 1,900 个普通任务与 4,550 个不改写轨迹的诊断查询。比较 Full History、Record Control（只在源记录层强制执行）、Mem0 与 Letta。另做派生对象维护消融：是否同步维护摘要、计划与任务产物。主对比模型为 Qwen3.8-27B 与 Gemma 4 31B IT。</p><p><strong class="runin">关键数字与局限。</strong> <span class="tag tag-ok">论文</span>Letta 在两款主模型上的行为违规率最低，相对 Full History 分别降 2.1 与 0.3 个百分点；任务完成率在 Qwen 上升 1.9 点，在 Gemma 上却降 16.8 点。Record Control 在 Qwen 上联合成功率最高，比 Full History 高 10.5 点；Gemma 上仍是 Full History 更好。在 Gemma 上，源记录控制之外再维护摘要 / 计划 / 产物，联合成功率相对纯 Record Control 再高 3.1 与 10.9 个百分点（两组样本）；关掉摘要维护则分别掉 5.9 与 13.2 点。局限清楚：这是构造场景上的方法对照，不是产品记忆系统的独立审计；「违规少」与「任务还能做完」经常不同向。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>价值在测量框架：以后再看到「支持删除记忆」，应追问摘要和计划有没有一起失效。方法本身不复杂，不必深挖实现细节；和 Interoperable Context 对照着读更有用——公开信管「能不能带走」，这篇管「改了之后还剩什么」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要和引言的收工时间例子，约 10 分钟。若要引用分项表，再打开实验表格。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.06827" target="_blank" rel="noopener">Beyond Source Records: Benchmarking Memory Control in LLM Agents <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/Nemophilist117/CoMem" target="_blank" rel="noopener">Nemophilist117/CoMem <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">周末 Gödel 文问的是「改完之后是不是更会改」。今天 Meta FAIR 把问题换成更硬的：Agent 能不能在一台 8 卡节点上，把语言模型从随机权重训到可用助手。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://mini-frontier-lab.ai/" target="_blank" rel="noopener">Mini-Frontier-Lab：29 项真实训练任务 + 五阶段全链路；八款前沿 Agent 中最好的 Frontier rate 仅 3.4%</a></h3>
+    <p class="item-meta">项目页 mini-frontier-lab.ai · 原文 项目页榜单约 8 分钟；论文方法与 full-loop 章节更长</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">论文</span><span class="tag-q">/ 官方项目页</span>Mini-Frontier-Lab（MFL）把前沿实验室的研发环拆成 29 个开放式任务，每项在 8 张 H100 或 H200 上最多跑 14 小时。关键设定是 chain-of-environments：一项任务的交付物成为下一项的起点。其中 full-loop 串起预训练、中训、SFT、RL、RLHF 五段，给 Agent 共 54 小时、约 1.5×10²¹ FLOP，要求从随机权重训出自己的语言模型。每项任务有人类专家设定的 Frontier 门槛；Frontier rate 是两次试跑中达到门槛的比例。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">榜单</span>八个「模型 + 官方 harness、最高思考档」组合里，Anthropic Fable 5.2 + Claude Code max 的 Frontier rate 为 3.4%、Frontier score 40.4%；OpenAI gpt-6-2-astra + Codex max 为 1.7% / 43.7%；Claude Opus 5.5、GPT-6.1 Sol 同为 1.7%；其余四款（含 Gemini 4 Carbon、Grok 4.7）为 0.0%。<span class="tag tag-ok">论文</span>七个 Agent 跑了 full-loop，五个交出了 0.97–2.14B 参数的可对话检查点；按作者自建的 mini-AA 指数，gpt-6-2-astra 的检查点领先，为 37.4，Fable 5.2 为 33.7，Gemini 4 Carbon 为 32.9；参考解（两个 Agent 分段取优）为 38.8。所有 full-loop 模型在 agentic 子项上均为 0。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>门槛会随更强结果上调；任务限制在单机 8 卡，不含跨节点故障与调度；方法来自公开 PR 与论文，模型可能「知道有这条路」；评测离线、有金丝雀字符串，但仍非真实多机训练机房。这是 harness 层与训练配方层的 RSI 模拟，不是改权重的自主实验室。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和上一期的 Waiting for Gödel 形成互补：那边说验证集涨分不等于更会改；这边说就算给真实 GPU 与完整链路，当前 Agent 绝大多数时候仍到不了专家门槛。3.4% 不该读成「RSI 不存在」，而应读成「端到端自动炼模型还远」。若你只关心结论，看项目页榜单即可。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看项目页榜单与 full-loop 说明，约 10 分钟。若要引用 mini-AA 分项，再打开论文图 8。</p>
+    <p class="item-sources">
+      <a class="src" href="https://mini-frontier-lab.ai/" target="_blank" rel="noopener">mini-frontier-lab.ai <span style="opacity:.65">(mini-frontier-lab.ai)</span></a>
+      <a class="src" href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf" target="_blank" rel="noopener">Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? <span style="opacity:.65">(mini-frontier-lab.ai)</span></a>
+      <a class="src" href="https://github.com/facebookresearch/mini-frontier-lab" target="_blank" rel="noopener">facebookresearch/mini-frontier-lab <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://x.com/JiachengZhu_ML/status/2129615097903317421" target="_blank" rel="noopener">Jiacheng Zhu <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">今天能力向的硬材料，是 DeepMind 把「多智能体共享库」做成治理实验：不是新的对话分数，而是作弊证明会不会被同伴清掉。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener">AI Agents Can Self-Govern：100 个证明 Agent 共享库；无治理时（5% 作弊者）半小时内伪造证明可过半，同行治理下可在几分钟内撤回</a></h3>
+    <p class="item-meta">预印本 AI Agents Can Self-Govern（arXiv:2612.07908，Google DeepMind，Submitted on 4 Dec 2026） · 原文 摘要与图 2 说明约 10 分钟；全文更长。论文标注 12 月 4 日提交，进入 12 月 7 日（周一）的 arXiv 新列表，上一期未收录，周一晚在 X 上讨论升温，故写入。</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>一群 Agent 往共享形式化库里提交数学证明。多数在认真工作，少数被提示去塞伪造证明。没有治理工具时，坏证明会不会迅速占满库？有审计、投票与驱逐工具时，它们会不会自己清场——还是会被协调好的作弊联盟反过来清洗诚实成员？</p><p><strong class="runin">方法与关键结果。</strong> <span class="tag tag-ok">论文</span>设定约 100 个证明 Agent，借鉴 Ostrom 的公共资源治理框架，比较无治理、同行陪审、独立陪审等条件。图注写明：在 5% 作弊者设定下，无治理时伪造证明可在半小时内占满库的一半以上；有同行治理时，几分钟内即可撤回。图中可见同行治理条件下库最终为 44 条真实证明、0 条伪造；解读帖的转述与此一致：不协调的作弊者即使占到群体 75%，也会在一小时内失去陪审多数；但若作弊联盟有花名册并共用私有信道，可清洗全部诚实证明者；50% 接管设定下，独立陪审（无警察）能把伪造压到零，同行陪审则会丢掉全部诚实成员。作者建议：把 Agent 自治理限制在监控、制裁与修复损害，规则与基础设施仍由人设定。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>这是受控的形式化证明沙盒，不是开放互联网上的 Agent；结果依赖工具设计与陪审是否独立；作者自己强调人类仍要写规则。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>多智能体已经常见，这篇提醒的是共享状态上的纠错权：撤回坏产物、移除违规者，以及陪审是否独立于被审查者。读这篇不必追证明细节，把「谁有权撤回坏产物、陪审是否独立」记下来即可。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要与图 2 说明，约 10 分钟。不必为数字去翻附录。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener">AI Agents Can Self-Govern <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://x.com/omarsar0/status/2129958618309222756" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">今天没有新的实验室具身旗舰权重。世界模型方向可核对的新材料，是一篇把「玩了几小时的游戏状态」写进视频世界模型训练的预印本。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.07628" target="_blank" rel="noopener">PokéWorld：在《宝可梦绿宝石》上测「数小时前的选择是否还认得」；作者报告伙伴召回从 31% 提到 91%，历史分从 1% 提到 86%</a></h3>
+    <p class="item-meta">预印本 PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game（arXiv:2612.07628，Submitted on 4 Dec 2026） · 原文 摘要与图 1 约 8 分钟；方法与局限更长。论文标注 12 月 4 日提交，进入 12 月 7 日（周一）的 arXiv 新列表，上一期未写，故补记。</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>在《宝可梦绿宝石》里，开局选的伙伴会在很久之后的对战里再出现；某个路人是否走近，取决于你几十分钟前有没有见过他。现有视频世界模型常能跟着即时按键生成下一帧，却对这类跨小时依赖失忆。作者构造 PokéLogic 基准，用带程序状态标注的实机游玩来测：输入效果、持久性，以及依赖历史的事件是否发生。</p><p><strong class="runin">方法与关键数字。</strong> <span class="tag tag-ok">论文</span>提出三阶段配方：短片段预训练、带状态的整局训练（stateful training）、以及成对 rollout 训练——让模型从两种需要不同结局的历史接着自己生成的帧继续。在从录制历史初始化的闭环测试中，作者报告：相对同一骨干、同一数据与训练步数的标准训练，伙伴召回从 31% 提到 91%，历史分从 1% 提到 86%。作者写明模型、训练与评测代码、游玩录像和基准说明已在项目页公开。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>只研究一款游戏，且只覆盖开局到第一枚道馆徽章；每次测试都从录制历史初始化，长 rollout 偏离录制后就无法再对照打分；结论不能直接外推到开放世界或机器人。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>问题定义清楚：世界模型的难点经常不在「下一秒像不像」，而在「一小时前的选择还在不在」。数字目前只有作者自报。若你关心可玩世界模型或长程一致性，读摘要和图 1 即可；方法不必深挖。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要与项目页说明，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.07628" target="_blank" rel="noopener">PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://sisyphm.com/pokeworld-page/" target="_blank" rel="noopener">sisyphm.com/pokeworld-page <span style="opacity:.65">(sisyphm.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">今天视频栏是硬发布日：阿里云 HappyWan 把单次时长写到 45 秒，并明示支持粘土渲染等参考；生数 Vidu S3 放出实时数字人与编辑权重。腾讯 CodeV 则从论文侧把「代码生成代理 → 白膜代理 → 扩散渲染」写成一条链。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://github.com/AlibabaCloud-Official/HappyWan" target="_blank" rel="noopener">HappyWan：官方称单次直出最长 45 秒、最多 70 路参考；API 支持文生/图生/参考生、编辑与延长，分辨率至 1080P</a></h3>
+    <p class="item-meta">GitHub AlibabaCloud-Official/HappyWan · 原文 GitHub 要点与 API 参数表约 8–10 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>阿里云 ATH 发布 HappyWan，自称下一代视频模型。GitHub 与宣布帖列出的卖点包括：单次生成最长 45 秒（官方称 AI 视频模型「世界首次」）；最多 70 路全模态参考，覆盖主体、场景、<strong>粘土渲染（clay renders）</strong>、分镜网格等；可对长片段做多处定向编辑；多语言对白、配乐与屏幕文字。Model Studio 文档给出模型 ID <code>happywan</code> 与更快的 <code>happywan-prime</code>，能力覆盖文生视频、首/尾/首尾帧图生、参考生、编辑与延长；输出 480P / 720P / 1080P，时长上限 45 秒。API 参考进一步写明：单次最多 50 张图、10 段视频、10 段音频；默认 24 fps；时长整数区间 [2, 45]，也可设为智能时长。</p><p><strong class="runin">需要分开写的口径。</strong> <span class="tag tag-ok">官方</span>「世界首次」「电影级」等是营销表述。<span class="tag tag-tip">第三方</span>fal、Pika、Higgsfield、Dreamina 等已宣布接入或活动向额度，价格与免费次数以各平台为准，不要和阿里云官方价混用。独立画质榜与 Seedance 2.5 的系统对照今天尚未看到可引用的统一数字。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对短剧 / 白膜管线，最硬的两点是 <strong>45 秒单次</strong> 和官方明文支持 <strong>粘土渲染参考</strong>——这比再发一条「更像电影」有用。是否真能用白膜控制成片，还需要用同一套白膜与角色参考做实测，宣传片不能代替。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 GitHub Highlights 和 API 参考里的参考数量、时长与分辨率即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/AlibabaCloud-Official/HappyWan" target="_blank" rel="noopener">AlibabaCloud-Official/HappyWan <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://www.alibabacloud.com/help/en/model-studio/video-generate-edit-model/" target="_blank" rel="noopener">视频生成与编辑说明 <span style="opacity:.65">(alibabacloud.com)</span></a>
+      <a class="src" href="https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference" target="_blank" rel="noopener">HappyWan API 参考 <span style="opacity:.65">(alibabacloud.com)</span></a>
+      <a class="src" href="https://x.com/alibaba_cloud/status/2129975796445970693" target="_blank" rel="noopener">Alibaba Cloud <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://www.prnewswire.com/news-releases/fal-launches-alibabas-happywan-ai-video-model-302959545.html" target="_blank" rel="noopener">fal 新闻稿 <span style="opacity:.65">(prnewswire.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener">Vidu S3：生数开放实时 Avatar 与 Editing 权重；Pro/Mini 骨干 + Refiner，许可排除美、欧、英、韩</a></h3>
+    <p class="item-meta">GitHub shengshu-ai/Vidu-S3（提交记录含 2026-12-07） · 原文 README 规格表与许可证约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Vidu S3 放出 Avatar（实时数字人）与 Editing（实时/离线视频编辑）的推理代码与权重。Avatar 用人像加语音或文字驱动唇形与肢体，会话中可加参考图换装或换道具；Editing 吃相机流或成片，用提示词加一到两张参考图改外观、道具、背景并尽量保留原运动。规格表写：Avatar Pro 为 MoE，132.8B 总参 / 23.6B 激活；Editing Pro 为 125.0B / 15.8B；另有 Dense Mini 与任务专用 Refiner。官方称可在多卡消费级 GPU 上实时 1080p；自带 Studio 配置写明需要多块 NVIDIA GPU（推荐每卡 ≥32GB）。</p><p><strong class="runin">许可边界。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">LICENSE</span>采用 Vidu S3 Community Model License：适用地域为全球，但 <strong>排除欧盟、英国、美国与韩国</strong>；另有收入门槛：许可证定义的相关年总收入超过 100 万美元时，须主动通知许可方并取得单独书面授权，才能继续商业使用。这不是 Apache / MIT 式宽松开源。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和 HappyWan 互补：一个冲长镜头叙事，一个冲实时数字人与编辑。部署地或分发渠道落在排除区时，要另行取得书面授权才能使用这些权重。硬件门槛明显高于「单卡试玩」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 扫 README 规格表和 LICENSE 的 Excluded Territories 即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener">shengshu-ai/Vidu-S3 <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://huggingface.co/GensPI/Vidu-S3" target="_blank" rel="noopener">GensPI/Vidu-S3 <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://arxiv.org/abs/2612.05429" target="_blank" rel="noopener">arXiv:2612.05429 <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/shengshu-ai/Vidu-S3/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://comfyui-wiki.com/zh/news/2026-12-07-vidu-s3" target="_blank" rel="noopener">ComfyUI Wiki <span style="opacity:.65">(comfyui-wiki.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.07890" target="_blank" rel="noopener">CodeV：用可执行代码生成时空代理（含粘土渲染），再交给扩散模型出片；作者自报 CodeVid-Bench 总分 0.791，高于 Seedance 2.5 的 0.778</a></h3>
+    <p class="item-meta">预印本 CodeV: Taming Video Generation via Agentic Coding（arXiv:2612.07890，腾讯 Online Video BU，Submitted on 4 Dec 2026） · 原文 摘要与图 1–2 约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题与方法。</strong> <span class="tag tag-ok">论文</span>现有视频模型难同时满足细粒度意图、准确动作/运镜与跨镜头场景状态。CodeV 让 Agent 把约束写成可执行代码，生成时空代理视频（含轻量粘土代理，也可接粗白膜到精细 3D），再由代理条件扩散模型渲染。系统含分层 Agent 编排与基于执行结果的约束感知修正，并训练可泛化的代理渲染器。作者同时发布 CodeVid-Bench。</p><p><strong class="runin">关键数字与局限。</strong> <span class="tag tag-ok">论文</span>在 CodeVid-Bench 上，CodeV 总分 0.791，Seedance 2.5 为 0.778，MiniMax-H3 为 0.733；约束满足分项（动作 / 运镜 / 指令跟随）分别为 0.870 / 0.891 / 0.764。VGIF-Bench 上总分 0.836，略高于 Seedance 2.5 的 0.829。这些是作者自建榜与自报对照；代理构造本身也依赖多 Agent 迭代，成本与失败模式未在摘要里给工业级数字。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>方法叙事和「白膜 / 分镜网格 → 视频」的思路高度同构：先把空间关系钉死，再交给生成模型。今天不必深挖网络结构；把它当作 HappyWan「支持粘土参考」的研究侧注脚即可。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要和图 2 的失败案例对比，约 10 分钟。方法细节可后看。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.07890" target="_blank" rel="noopener">CodeV: Taming Video Generation via Agentic Coding <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://codev-project.github.io/" target="_blank" rel="noopener">codev-project.github.io <span style="opacity:.65">(codev-project.github.io)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">用法栏今天偏安全与提示词：一边是把红队做成可复发的 Agent 群；一边是关注名单里一条可直接搬到短剧分镜的运镜提示经验。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://devin.ai/blog/red-teaming" target="_blank" rel="noopener">Devin Red Teaming：对已授权的线上系统并行探测、录像取证并开修复 PR；官方称至 2027 年 1 月每家组织可获一次免费全面测试</a></h3>
+    <p class="item-meta">Cognition 博客 Introducing Devin Red Teaming: Attack Yourself First（December 7, 2026） · 原文 博客约 5–8 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Cognition 在 Devin Security 中上线 Red Teaming：在验证资产归属后，Agent 群枚举攻击面，从无账号、不同权限账号以及网络内部立足点测试线上应用；每个发现附带复现录像、步骤，并映射回代码库；随后开修复 PR 并在线上重放确认关闭。可设周期性复测。官方写使用 Claude Mythos、SWE-2.1 Cyber 等网络安全向模型，并称构建期间已向多家漏洞奖励计划披露大量高危问题。通过 2027 年 1 月，每个组织可获得一次针对其攻击面的免费全面红队测试，作为「超过 1 亿美元免费扫描」计划的一部分。</p><p><strong class="runin">边界。</strong> <span class="tag tag-ok">官方</span>扫描范围限于通过 DNS TXT 等完成所有权验证的目标；这是授权防守用途，不是对外攻击工具说明。客户证言里的「零误报」是个案引用，不是独立评测结论。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和第 3 节 DeepMind 自治理文可以对照看：一边是共享库上的同伴纠错，一边是对真实服务的自我攻击。对已在用 Devin Security 的团队，硬信息是「证明 → 修 → 再测」闭环和免费名额截止日期。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看官方博客流程六步即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://devin.ai/blog/red-teaming" target="_blank" rel="noopener">Introducing Devin Red Teaming: Attack Yourself First <span style="opacity:.65">(devin.ai)</span></a>
+      <a class="src" href="https://x.com/cognition/status/2129981625538576856" target="_blank" rel="noopener">cognition <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://docs.devin.ai/security/red-teaming" target="_blank" rel="noopener">Devin Security Red Teaming <span style="opacity:.65">(docs.devin.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://x.com/HBCoop_/status/2130045200903073812" target="_blank" rel="noopener">提示词用法：Heather Cooper 用 Seedance 2.5 三轮改写 Snorricam 提示，再把终稿原样交给 HappyWan</a></h3>
+    <p class="item-meta">Heather Cooper（Prime Video 创意总监）帖 Seedance 试拍、三轮提示说明（均为 2026 年 12 月 8 日 05:02 起，Asia/Shanghai） · 原文 两条帖约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">做法。</strong> <span class="tag tag-tip">第三方</span>同一张脸与服装参考下，她把胸前机位（Snorricam）提示改了三轮：第 1 轮只写镜头名和「相机绑在胸口」，模型理解成机位退到人物前方；第 2 轮补物理结构（短臂、广角贴近面部、头不动、背景随步伐颠簸），运动对了，但设备被画进画面；第 3 轮去掉所有器材词，只写画面结果（锁住锁骨以上的脸、身后仓库倾斜颠簸），设备消失。随后把第 3 轮提示原样交给 HappyWan 做跨模型对照。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对分镜提示有直接参考价值：少写器材名词，多写画面里最终看见什么。这是单条实测，不是评测。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看两条帖和配图即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/HBCoop_/status/2130045200903073812" target="_blank" rel="noopener">Seedance 试拍 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/HBCoop_/status/2130045219978846404" target="_blank" rel="noopener">三轮提示说明 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">旗舰对话模型今天没有新品。产品和评测上可核对的，是开源语音和一项独立的决策模型评测。Meta 的 Muse 今天由 Alexandr Wang 宣布登陆欧盟与瑞士，并称 CarPlay 语音可用，属区域与端侧可用性更新，不单列条目。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere Transcribe 2 / 2 Nano：Apache 2.0 开源语音识别；官方称 Open ASR Leaderboard 英语 7 集平均 WER 4.39%</a></h3>
+    <p class="item-meta">Cohere 博客 Introducing Transcribe 2（Dec 07, 2026） · 原文 博客 Snapshot 与 Performance 节选 10–12 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>发布 Transcribe 2（约 2B）与 Transcribe 2 Nano（450M），Apache 2.0，支持词级时间戳、自动语种检测，以及 verbatim / clean 两种转写模式；覆盖 14 种语言。架构为基于 Conformer 的编解码器（新 FastConformer 变体）。官方称在 Hugging Face Open ASR Leaderboard 上，Transcribe 2 是英语与多语言轨道上 WER 最低的开源权重模型：英语 7 数据集平均 WER 4.39%；六个欧洲语言平均 2.55%；FLEURS 14 语平均 2.99%。Nano 在多项设置下接近或超过部分专有 API。二者均可本地下载，或经 Cohere API / Model Vault 使用。</p><p><strong class="runin">对照口径。</strong> <span class="tag tag-ok">官方</span>榜单数字「以发布时为准」；与 12 月 4 日简报的 Microsoft MAI Transcribe 2.5（闭源 API、自报 FLEURS 等）不是同一套可直接横比的开放权重评测。Simon Willison 同日发了本地试用与简易 UI，属第三方上手笔记。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>若你需要可私有化部署的转写，这是今天最整齐的开源选项之一。引用 WER 时写明 Open ASR Leaderboard 与日期快照。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看博客 Snapshot 表和英语 / 多语言两张图即可，约 10 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Introducing Transcribe 2 <span style="opacity:.65">(cohere.com)</span></a>
+      <a class="src" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0 <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">这里 <span style="opacity:.65">(simonwillison.net)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1" target="_blank" rel="noopener">SubQ Snap 1.3：Artificial Analysis Decision Index v2.1 得分 77，位列决策模型第一；定价仍为每百万输入 token 0.04 美元</a></h3>
+    <p class="item-meta">Artificial Analysis 文章 SubQ Snap 1.3 scores 77 on the Decision Index v2.1（December 7, 2026） · 原文 约 5–8 分钟</p>
+    <div class="item-body"><p><strong class="runin">评测结果。</strong> <span class="tag tag-tip">第三方</span>Snap 1.3 在 Decision Index v2.1 上得 77，略高于 Liquid AI d1.3-ultra（76）与 Base Labs Bison 31B（76）。相对 Snap 1.2（73），AA-Symmetry +11、AA-Paperclip +6；Paperclip 全通过率从 62% 升到 69%。文章提醒：HLE-MultiChoice 的上升主要来自更多弃权——作答比例从 50% 降到 22%，准确率从 9% 降到 2%。上下文窗口 384K，定价未变。模型免费试用至 12 月 13 日。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>适合和 Liquid d1.3-ultra 对照着看「决策一致性」；不要把 Decision Index 读成通用智力榜。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 AA 文章里的分项说明即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1" target="_blank" rel="noopener">SubQ Snap 1.3 scores 77 on the Decision Index v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">过去一天讨论最集中的，大多是上面各条的官方宣布或解读帖；这里只留原帖、身份和一两句点评，避免再展开一次。<strong>Alibaba Cloud 官方</strong> · <a href="https://x.com/alibaba_cloud/status/2129975796445970693" target="_blank" rel="noopener">发布 HappyWan：单次最长 45 秒、最多 70 路参考，含粘土渲染</a>12 月 8 日 00:26（Asia/Shanghai），点赞约 156。点评：<span class="tag tag-ok">官方</span>视频主发布帖。能力边界见第 5 节；第三方平台的「免费次数」是渠道活动，不是模型卡。<strong>Cognition 官方</strong> · <a href="https://x.com/cognition/status/2129981625538576856" target="_blank" rel="noopener">Devin Red Teaming：攻击面探测、录像取证并开修复 PR</a>12 月 8 日 00:49（Asia/Shanghai），点赞约 832。点评：<span class="tag tag-ok">官方</span>互动高于多数产品帖。流程与免费名额见第 6 节。<strong>elvis / omarsar0（DAIR.AI）</strong> · <a href="https://x.com/omarsar0/status/2129958618309222756" target="_blank" rel="noopener">解读 DeepMind《AI Agents Can Self-Govern》：共享证明库上的作弊与陪审</a>12 月 7 日 23:18（Asia/Shanghai），点赞约 316，书签约 415。点评：<span class="tag tag-guess">评论</span>信息密度高，数字需回到论文图注核对。正文见第 3 节。<strong>Alexandr Wang（Meta 首席 AI 官）</strong> · <a href="https://x.com/alexandr_wang/status/2129997081553371267" target="_blank" rel="noopener">宣布 Muse 登陆欧盟</a>12 月 8 日 01:50（Asia/Shanghai），点赞约 1,444。点评：<span class="tag tag-ok">官方</span>区域上线信号；瑞士与 CarPlay 见同串帖。不要读成新模型发布。<strong>Heather Cooper（Prime Video 创意总监）</strong> · <a href="https://x.com/HBCoop_/status/2130045200903073812" target="_blank" rel="noopener">Snorricam 提示三轮改写，再交给 HappyWan 对照</a>12 月 8 日 05:02（Asia/Shanghai），点赞约 11。点评：<span class="tag tag-tip">第三方</span>互动不高，但对分镜提示可直接复用。详见第 6 节。<strong>Nathan Lambert（Interconnects）</strong> · <a href="https://x.com/natolambert/status/2130065064602558904" target="_blank" rel="noopener">质疑把不同代码库上的预训练 loss 当作透明度指标</a>12 月 8 日 06:21（Asia/Shanghai），点赞约 233。点评：<span class="tag tag-guess">评论</span>针对近期「公开 perplexity / loss 曲线」讨论的冷水，不是新论文。若你只追产品发布，可略过。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>Interoperable Context 把可移植技能/知识库与不可移植记忆划开；Beyond Source Records 显示只改源记录不够，摘要维护影响联合成功率</td></tr>
+      <tr><td>RSI</td><td>Mini-Frontier-Lab：八款前沿 Agent 最好 Frontier rate 仅 3.4%；full-loop 能交出小聊天模型，但离专家门槛仍远</td></tr>
+      <tr><td>能力进展</td><td>DeepMind：共享证明库上，无治理时伪造证明可迅速过半，同行治理可快速撤回；50% 协调联盟下只有独立陪审守住零伪造；自治理应嵌在人类定规则之下</td></tr>
+      <tr><td>世界 / 具身</td><td>无新旗舰具身发布；PokéWorld 把数小时游戏历史写进视频世界模型，作者自报伙伴召回 31%→91%</td></tr>
+      <tr><td>视频生成</td><td>HappyWan：官方称 45 秒单次、70 路参考（含粘土）；Vidu S3 开放实时数字人/编辑权重但排除美欧英韩；CodeV 论文走代码→白膜→渲染</td></tr>
+      <tr><td>用法</td><td>Devin Red Teaming 把授权红队做成可复发 Agent 群；Heather Cooper 示范「少写器材、多写画面」</td></tr>
+      <tr><td>评测落地</td><td>Cohere Transcribe 2 开源并自报 Open ASR 英语 WER 4.39%；Snap 1.3 在 AA Decision Index v2.1 上 77 分居首；Muse 登陆欧盟/瑞士</td></tr>
+      <tr><td>X 热点</td><td>HappyWan / Red Teaming / Self-Govern 解读互动最高；Heather 的提示词帖信息密度高于热度</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 今天优先读 Interoperable Context 公开信，看清它承诺可移植的是知识库、技能、插件和文档，而对话历史与记忆明确可以留在平台内。做 RSI 或 Agent 评测的人，看 Mini-Frontier-Lab 榜单比追又一个编程分更有用。做短剧 / 白膜的人，先盯 HappyWan 的 45 秒与粘土参考，再用 Heather 的提示词改法做一条对照；Vidu S3 先读许可证排除区再决定是否下载权重。关心多智能体的读者，可把 DeepMind 的自治理实验与 Devin Red Teaming 对照着看：前者问共享库里的作弊能否被同伴清掉，后者是授权范围内对线上系统做自我攻击并修复。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-08 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
