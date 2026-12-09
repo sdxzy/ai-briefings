@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-09</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="LangChain 发布 42 分钟白皮书《Building Persistent Agents》，把 Grok Bot、Dots、Muse 这类常驻 Agent 归纳为「目标跨越单次运行、常驻在线、随时间变好、多人多入口」四个特征。RSI 侧，RSI4S-Bench 在 48 个科研项目上发现，让「改进者」自我修改并没有带来净增益；PwC 的实验则显示，简单改写技能比 Agent 式技能优化器更好，不加载技能的 Agent 甚至通过率最高。World Labs 公开 73 页 Atlas 技术报告，计划 2027 年初开放权重。视频侧，LynnReal-Omni 2.0 用 27B 导演 LLM 编写白盒 3D 代理并调用扩散模型，Heather Cooper 给出 HappyWan 45 秒 9 镜头的时间码与配音提示写法。Anthropic 发布 harness 反模式指南。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-09</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-09">截至 2026 年 12 月 9 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 9 日上午（CST）</strong>，覆盖 12 月 8 日约 09:16 上一期发布之后的内容。arXiv 当前最新的新论文列表是 12 月 8 日（周二）批次（本期制作时 12 月 9 日批次尚未上线）。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、预印本或实验室博客、公司官方账号发帖；X 用于选题与发帖人观点（关注名单优先），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体报道，<span class="tag tag-guess">推测</span><span class="tag tag-guess">评论</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 11 条正文、8 个板块。主线有三条。一条是「常驻 Agent 怎么设计」</span><span>LangChain 把个人与工作场景里的常驻 Agent 拆成四个特征和「设计 / 观察 / 治理」三个视角；LifeTrail 用 150 多位用户、最长三个月的真实生活记录出题，指出找对记录仍是主要瓶颈。一条是 RSI 的两条冷结论：RSI4S-Bench 显示让改进者自我修改没有净增益；技能优化实验显示，复杂的优化搜索不一定胜过一次简单改写。一条是视频与预演：LynnReal-Omni 2.0 的导演 LLM 会写白盒 3D 代理和分镜；Heather 的 45 秒实测则把时间码、音色参考和台词逐镜头写死。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent</a></div><ol class="toc-items"><li><a href="#s1-1">LangChain《Building Persistent Agents》：把 Grok Bot、Dots、Muse 归为「常驻 Agent」，从目标、常驻、记忆改进、多人多入口四个特征讲 harness、runtime 与治理</a></li><li><a href="#s1-2">LifeTrail：150 多位用户、最长三个月的多模态生活记录；所有记忆与检索方法都比「直接给标准证据」低至少 15 分，找对记录仍是主要瓶颈</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">RSI4S-Bench：48 个科研项目分三层测 RSI；允许 Meta Agent 修改自身（L4）相比不允许（L3）领先 162 组、落后 150 组，没有净增益</a></li><li><a href="#s2-2">Do Agents Need Optimized Skills?：四个 SkillsBench 任务、375 次运行；简单改写器的技能在留出测试上通过 93% 与 83%，三种 Agent 式优化器各 53%，不加载技能的 Agent 为 97%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">Wharton「Pre-Obsoleted Report 1」：六个月做「让 AI 做游戏」的脚手架，模型进步后大部分不再需要；技能式流水线仍能做出更特别的游戏，但模型常做出「看着比玩着好」的游戏</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">World Labs 公开 Atlas 技术报告（73 页）：把 3D 重建与生成统一为「视角合成」；14B 参数、原生 128 视图上下文；计划 2027 年初开放代码与权重</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">LynnReal-Omni 2.0：27B「导演 LLM」负责分镜、白盒 3D 代理编写和闭环调用扩散模型；作者自报 WorldDraft 总分 66.81 居 12 个系统之首，并导演一部 12 镜头、120 秒短片</a></li><li><a href="#s5-2">提示词用法：Heather Cooper 用 HappyWan 做一条 45 秒、9 个镜头的视频，给每个镜头写时间段，给每个说话人配一段音色参考并注明「取什么、不取什么」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Anthropic《Unhobbling agent harnesses》：列出九类束缚前沿模型的 harness 反模式；玩具客服基准上，「每步都复核」的审阅者让每单成本上升约 89%，强制委派给子 Agent 上升约 55%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Nano Banana 3：Google 发布图像生成与编辑模型，支持对象隔离、分层、透明背景、按 hex 改色与可编辑 SVG；Arena 多图编辑榜第 2，其中 3D 成像与建模类第 1</a></li><li><a href="#s7-2">Muse Ember 1.1：Meta 发布轻量模型，官方称每任务成本约为上一代一半；Artificial Analysis 智能指数 41，Arena 的 Agent 榜每任务中位成本 0.03 美元</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">今天个人 Agent 方向有两份材料：一份是 LangChain 给「常驻 Agent」下定义、讲怎么搭和怎么管的长文；一份是用真实生活记录评测个人助理记忆的基准。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">LangChain《Building Persistent Agents》：把 Grok Bot、Dots、Muse 归为「常驻 Agent」，从目标、常驻、记忆改进、多人多入口四个特征讲 harness、runtime 与治理</a></h3>
+    <p class="item-meta">LangChain 博客 Building Persistent Agents（作者 Sydney Runkle、Victor Moreira、Harrison Chase、Nathan Drezner，December 8, 2026，标注 42 min） · 原文 白皮书约 40 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>LangChain 发了一篇长文白皮书，提出「常驻 Agent」（persistent agents）这个类别，并举出早期例子：OpenClaw；消费级个人 Agent Meta Muse、Instinct；面向知识工作的云端常驻 Agent Claude Duet、OpenAI Dots、xAI 的 Grok Bot。四个特征：围绕一个跨越单次运行的目标工作；常驻在线，有事发生就醒来、接着上次继续；从过去的运行中学习、随时间变好；多人、多入口，直接嵌在团队已有的系统里。文章把行为分成三个视角：设计（harness 与 runtime）、观察（traces、evals）、治理（确定性执行的边界与权限）。</p><p><strong class="runin">记忆与改进。</strong> <span class="tag tag-ok">官方</span>文章认为记忆是常驻 Agent「随时间变好」的载体，学习信号分四类：专家写好的种子知识、对产出的反馈、事后才知道的结果、过程中发现的信息。举例：GTM Agent 会对比销售修改前后的邮件草稿，记下修改透露的个人风格，下次起草前先读这些笔记。存储本身不难（通常就是文件），难的是记忆变多后决定留什么、清理过期或互相矛盾的条目；一种做法是「dreaming」——定时的后台运行，读取近期 traces 并更新记忆，GTM Agent 每周压缩一次每位销售的风格笔记。记忆按范围分三层：用户级（个人偏好）、Agent 级（所有用户共享）、组织级（公司政策，通常只读）。</p><p><strong class="runin">harness 与运行时。</strong> <span class="tag tag-ok">官方</span>开源 harness Deep Agents 处理长目标上下文的办法有两个：接近上限时做摘要；把大的工具输入输出卸载到文件系统，按需读回。工具和技能用「渐进披露」：启动时只看到名称和描述，任务匹配时才读全文。运行时 LangSmith Agent Server 提供 cron 式调度（Agent 也可以给自己排后续运行）、队列优先级（交互式对话优先于后台任务）、持久执行和流式事件。OpenClaw 默认每 30 分钟一次心跳，每次读一份简短清单决定是否提醒用户，也可以改写这份清单。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是一篇厂商白皮书，后半部分在介绍自家产品，分类框架比产品介绍更有长期价值。和上一期 Interoperable Context 对照着看：那边谈的是上下文能不能跨平台带走，这边谈的是一个 Agent 长期在线时，记忆、调度和权限怎么组织。对个人 Agent 实践，最可借用的是记忆范围三层（用户 / Agent / 组织）和「dreaming」式后台整理。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读「What makes an agent persistent」和记忆两小节，约 15 分钟；运行时部分偏 LangSmith 产品说明。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.langchain.com/blog/building-persistent-agents" target="_blank" rel="noopener">Building Persistent Agents <span style="opacity:.65">(langchain.com)</span></a>
+      <a class="src" href="https://x.com/LangChain/status/2130360468778999901" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.09085" target="_blank" rel="noopener">LifeTrail：150 多位用户、最长三个月的多模态生活记录；所有记忆与检索方法都比「直接给标准证据」低至少 15 分，找对记录仍是主要瓶颈</a></h3>
+    <p class="item-meta">预印本 LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces（arXiv:2612.09085，Submitted on 5 Dec 2026，进入 12 月 8 日周二新列表） · 原文 摘要与图 1 约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>用户 8 月 10 日提出想要卡通风格的分镜，5 天后撤回了这个要求。两个月后，用户问「下次做视频之前要注意什么」，三个基于 RAG 检索的回答模型都选中了那条已撤回的要求。一条在写下时正确的记录，如果忽略了后来的变更，就会导致错误的个性化回答。这和前两期写过的 DUNE、Beyond Source Records（源事实改了、派生结论没跟着失效）是同一问题线，只是换成了真实生活记录。</p><p><strong class="runin">数据与方法。</strong> <span class="tag tag-ok">论文</span>收集 LifeAtlas：150 多位用户、最长三个月、18 万多条多模态生活记录（照片、音频转写、位置、与助理的对话）。在其上构建 LifeTrail：1,300 多道选择题，覆盖 16 项任务、四类能力（个性化、记忆、主动协助、多模态定位）。Agent 流水线把人工种子题扩写成有据可查的题目，每题都经过跨模型校验和人工复核；个性化与主动协助题由用户本人确认，用户认可其中 78.8%。另设更难的 LifeTrail-Hard，评测 22 个前沿模型在不同推理强度与工具预算下的表现。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>会整合历史的记忆系统表现最好，但所有设置都比「直接给标准证据」低至少 15 分，作者据此认为「找对相关记录」是个人 Agent 系统的主要瓶颈。Agentic RAG 相比重排后的多模态 RAG 提高了事实回忆，却降低了个性化和「更新后的事实」题的准确率。主动推断即使给了标准证据也难：两个开源模型低于 36.1% 的随机水平，只有 GPT-6 Luna（中等思考档）超过。LifeTrail-Hard 上最强模型 74%；提高推理强度比加大工具预算更有帮助。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-ok">论文</span>题目由 GPT-6.1 Sol 参与生成与筛选，作者认为这对它不利，因此把它排除在评测之外。<span class="tag tag-guess">评论</span>和 12 月 3 日的 DC-Bench 结论一致：难的不是存下来，而是在该用的时候取到对的那条，并且知道它后来被改过。适合做个人 Agent 记忆评测选型时参考。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要和图 1 的撤回例子，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.09085" target="_blank" rel="noopener">LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">今天 RSI 方向有两篇结论偏冷的论文：一篇在科研场景里测「改进者能不能改进自己」，一篇测「技能优化器是不是比简单改写强」。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.10785" target="_blank" rel="noopener">RSI4S-Bench：48 个科研项目分三层测 RSI；允许 Meta Agent 修改自身（L4）相比不允许（L3）领先 162 组、落后 150 组，没有净增益</a></h3>
+    <p class="item-meta">预印本 RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science（arXiv:2612.10785，Submitted on 7 Dec 2026，进入 12 月 8 日周二新列表） · 原文 摘要与图 1 约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>科研 Agent 能改进「科研方案」，但能不能改进「产生方案的程序」，包括改进者本身？已有基准要么固定 Agent 设计，要么只在机器学习、机器人场景研究 RSI。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>48 个科研项目，来自生命科学、化学、材料、环境与能源、医学与公共卫生五个领域，覆盖预测、重建、设计与实验交互。Agent 从有限数据出发，途中可以申请更多标注或实验，在共享预算下修改研究程序。两层角色：Task Agent 开发科研方法，Meta Agent 修改 Task Agent 的程序。评测三个自主层级：L3 是 Meta Agent 固定、只改 Task Agent；L4 是 Meta Agent 也能改写自己；L5 是把进化后的 Agent 连同研究笔记迁移到相关的新项目。评测 7 个 LLM（3 个闭源、4 个开源权重）。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>闭源前沿模型整体领先：Gemini-4-Argon 在五个领域中的四个领先，Qwen4-Max 在医学和 L5 领先。轨迹分析显示，Gemini-4-Argon 分阶段获取标注并构建新的科学表征，Deepseek-4.1-Flash 则持续打磨当前方法。核心结论：允许 Meta Agent 修改自身没有带来净增益——在 336 组「模型 × 项目」比较中，L4 领先 L3 162 组、落后 150 组、持平 24 组；只看有胜负的 312 组，L4 胜率 51.9%。强弱模型都一样，没有哪个模型显著获益。进化出的程序和研究笔记只在 42 组下游比较中的 22 组带来提升，Gemini-4-Argon 是六组中的一组。补充的科学有效性检查还显示，原生指标可能漏掉物理或化学上不成立的结果。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和 12 月 7 日的 Waiting for Gödel、12 月 8 日的 Mini-Frontier-Lab 形成同一条线：会做任务，不等于会改进「做任务的方法」。这篇的价值在于把「改进者自我修改」单独拆出来测，并给出接近五五开的结果。注意这是 48 个项目、7 个模型的受控设定，不能直接外推到实验室级 RSI。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要和图 1 的层级示意，约 10 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.10785" target="_blank" rel="noopener">RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/PKU-YuanGroup/RSI4S" target="_blank" rel="noopener">PKU-YuanGroup/RSI4S <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.08318" target="_blank" rel="noopener">Do Agents Need Optimized Skills?：四个 SkillsBench 任务、375 次运行；简单改写器的技能在留出测试上通过 93% 与 83%，三种 Agent 式优化器各 53%，不加载技能的 Agent 为 97%</a></h3>
+    <p class="item-meta">预印本 Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents（arXiv:2612.08318，PwC，Submitted on 4 Dec 2026，进入 12 月 8 日周二新列表） · 原文 摘要与结论约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>技能优化器用运行反馈迭代修改编程 Agent 加载的技能（指令或脚本）。通常认为多轮搜索式优化会胜过一次改写，但评测往往从一个本来就不错的初始技能出发，掩盖了「修改」本身的贡献。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>比较三种 Agent 式优化器（无引导搜索、教师引导的 OPSD、学习式编辑选择）与两个简单改写器（PromptChain、SkillOpt），再加一个不加载技能的 Agent，全部使用 GPT-5.5。在四个 SkillsBench 任务上共 375 次运行，其中三个任务有留出题。优化从空技能开始，或从一个被插入错误规则的技能开始；最终技能在优化器没见过的留出题上打分。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>两个简单改写器产出的技能在留出测试上分别通过 93%（28/30）与 83%（25/30），三种 Agent 式优化器各为 53%（16/30）。在插入错误规则的运行里，Agent 式优化器最多在 50% 的受影响运行中删掉了错误规则，改写器为 95%。不加载技能的 Agent 通过 97%（29/30）；GPT-5.5、GPT-6 Sol、GPT-6 Astra 不带技能就能在四个原始任务中的三个上全部通过，GPT-5.1 只通过 15%。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>提升空间小：强模型不带技能就能解出四个任务中的三个，所有方法在第四个任务上都没有超过 10 次中的 2 次通过。作者说明结论未必适用于「技能确实重要」的任务，并提到 SkillsBench 原论文报告，精选技能在完整基准上平均能提高通过率。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对「agent skills 自我改进」这个关注点，这篇提醒两件事：先测不带技能的基线，再谈优化；优化流程越复杂不一定越好。样本只有四个任务，不宜读成「技能没用」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和结论里的四条建议即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.08318" target="_blank" rel="noopener">Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">今天没有新的旗舰模型能力发布。能力侧值得看的是 Wharton 生成式 AI 实验室的一份「预先过时报告」：一套为补模型短板而设计的游戏开发脚手架，在六个月里被新模型追上。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://gail.wharton.upenn.edu/research-and-insights/pre-obsoleted-report-1/" target="_blank" rel="noopener">Wharton「Pre-Obsoleted Report 1」：六个月做「让 AI 做游戏」的脚手架，模型进步后大部分不再需要；技能式流水线仍能做出更特别的游戏，但模型常做出「看着比玩着好」的游戏</a></h3>
+    <p class="item-meta">报告 Pre-Obsoleted Report 1: Lessons from Six Months of Building Games with AI（Wharton Generative AI Labs，标注 December 07, 2026） · 原文 报告正文约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Wharton 生成式 AI 实验室从 2026 年初开始研究「让 AI Agent 自己做游戏」，假设之一是：按游戏工作室流程把开发拆成阶段、配专门指令和评估循环，能显著扩展 Agent 能独立完成的范围。他们做了一套开源 make-game 流水线，由一个编排式 coding agent 走六个阶段，每个阶段循环「构建、试玩、修改、签收」；编排者依次调用若干窄技能（例如做贴图木桶：先建 3D 几何，再展 UV，再让图像模型按 UV 贴图并检查）。</p><p><strong class="runin">什么有效，什么过期。</strong> <span class="tag tag-ok">官方</span>报告总结：一个编排者胜过模拟工作室——分开的策划、开发、美术、QA Agent 做的游戏在衔接处散架；他们自建的 Unity 桥接工具被 Unity 官方 CLI 取代；素材搜索工具被 AI 生成素材取代。新模型需要的指导少得多：只给一句提示，Anthropic 的 Fable 能做出平台跳跃、射击等常见类型并自行加入敌人、特效和打磨；GPT-6 Astra 能直接操作 Blender。流水线仍能做出更特别、更精致的游戏，例如围绕弹力绳的平台跳跃游戏。</p><p><strong class="runin">仍未解决的。</strong> <span class="tag tag-ok">官方</span>模型在游戏组装上进步了，但仍会漏掉人类玩家一眼能看出的问题：在平台跳跃游戏 EvenSong 里，模型为修一个爬绳障碍的 bug，关掉了玩家在绳上时的碰撞，结果玩家会穿过本该拾取的收集品。报告写道，多次运行中操作常常发硬、机制互相冲突，「游戏看着比玩着好」。时间线上，4 月到 8 月有三次主要发布，9 月 1 日到 10 月 13 日六周内有七次。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和下一节 Anthropic 的 harness 反模式指南是同一现象的两面：围绕当前模型弱点搭的结构，可能几周到几个月就过期。对技能设计，报告里「一个编排者 + 窄技能依次调用」与「分开的角色 Agent」的对比值得记一下。这是经验报告，不是受控实验。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看「What Worked, and What Expired」和「Outgrowing the Pipeline」两节，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://gail.wharton.upenn.edu/research-and-insights/pre-obsoleted-report-1/" target="_blank" rel="noopener">Pre-Obsoleted Report 1: Lessons from Six Months of Building Games with AI <span style="opacity:.65">(gail.wharton.upenn.edu)</span></a>
+      <a class="src" href="https://x.com/emollick/status/2130337565706420430" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">世界模型今天的主要材料是 World Labs 公开的 Atlas 技术报告，并承诺开放权重。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">World Labs 公开 Atlas 技术报告（73 页）：把 3D 重建与生成统一为「视角合成」；14B 参数、原生 128 视图上下文；计划 2027 年初开放代码与权重</a></h3>
+    <p class="item-meta">World Labs 博客 Atlas: Autoregressive View Synthesis from Reconstruction to Generation（December 8, 2026） · 原文 博客约 15 分钟；PDF 73 页</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Atlas 于 9 月发布、11 月通过网页应用和开发者 API 开放。今天公开的技术报告说明其内部机制。博客写明 World Labs 现已是 AMD 的一部分，计划 2027 年初开放代码和模型权重；目前没有公开仓库、具体日期或许可证。</p><p><strong class="runin">核心思路。</strong> <span class="tag tag-ok">官方</span>报告认为，3D 重建与 3D 生成一直被当作两个任务，其实是同一条光谱的两端：都要从描述一个世界的输入出发，产出彼此一致的视图，区别只在输入对输出约束的松紧——多视图稠密重建约束强，文本生成世界则有很多合理结果。因此 Atlas 用「带位姿的时空图像」表示世界，每张图像可以带相机、真实时间戳或两者；模型是逐帧自回归的扩散模型，每一帧都以前面所有帧（观测到的或生成的）为条件，因此能接受任意数量的输入视图。</p><p><strong class="runin">技术点与规模。</strong> <span class="tag tag-ok">官方</span>报告列出三项：自回归扩散；新的相机编码 RICE（基于光线而非投影矩阵，可处理鱼眼等非针孔相机）和「尺度锚点」（标注若干像素的深度，解决单视图的尺度歧义）；先用 2D 图像和视频预训练获得隐含 3D 理解，再用较小的深度数据后训练得到 Atlas-3D，额外预测深度图和高斯泼溅。最终模型 14B 参数，原生上下文为 128 个 1280×720 视图；分层 rollout 先生成关键帧并缓存，再并行生成中间片段，可生成超出 128 帧窗口、彼此一致的数千帧。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">报告 Limitations</span>长 rollout 上的自回归漂移不利于流式推理，分层采样和 self-gradient forcing 蒸馏能减轻但不能消除；高帧率生成的视频会帧间闪烁，作者推测与使用图像 VAE 而非视频 VAE 有关；与 VGGT 等方法不同，Atlas 以相机位姿为输入，但不预测位姿。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对视频创作，「带相机与时间戳的视角集合」这种表示，和用相机轨迹控制视频的思路相通；但 Atlas 产出的是新视角下的场景，不是叙事镜头，报告里的基准也主要是新视角合成与重建。开放权重之前，榜单结果无法由外部复现。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读博客页的摘要和三项创新即可，约 15 分钟；要看长 rollout 和局限再翻 PDF。</p>
+    <p class="item-sources">
+      <a class="src" href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">Atlas: Autoregressive View Synthesis from Reconstruction to Generation <span style="opacity:.65">(worldlabs.ai)</span></a>
+      <a class="src" href="https://worldlabs.ai/papers/atlas.pdf" target="_blank" rel="noopener">PDF <span style="opacity:.65">(worldlabs.ai)</span></a>
+      <a class="src" href="https://x.com/theworldlabs/status/2130362451237748764" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">今天没有新的旗舰视频模型发布（HappyWan 已在上一期写过）。视频侧有一篇带「导演 LLM + 白盒 3D 代理」的论文，以及一条可直接复用的 45 秒多镜头提示写法。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.11071" target="_blank" rel="noopener">LynnReal-Omni 2.0：27B「导演 LLM」负责分镜、白盒 3D 代理编写和闭环调用扩散模型；作者自报 WorldDraft 总分 66.81 居 12 个系统之首，并导演一部 12 镜头、120 秒短片</a></h3>
+    <p class="item-meta">预印本 LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction（arXiv:2612.11071，Submitted on 7 Dec 2026，进入 12 月 8 日周二新列表） · 原文 摘要约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题与方法。</strong> <span class="tag tag-ok">论文</span>长篇音视频制作既要叙事规划，又要细粒度的视听合成，单靠语言模型或扩散模型都不够。LynnReal-Omni 2.0 把两者拆开：规划侧，Omni-Agent 在社区后训练的 Qwen3.8-27B 检查点上做 SFT 和 RLOO，得到 27B 的 Omni-Director，负责视觉定位、分镜、白盒 3D 编写和闭环调用扩散工具；渲染侧，32B 的 Omni-Base 与 27B 的 Omni-Flash 共用一条端到端多模态扩散流水线，接受文本、图像/视频/音频参考、身体与手部姿态、白盒 3D 代理、编辑等条件。</p><p><strong class="runin">白盒 3D 代理是什么。</strong> <span class="tag tag-ok">论文</span>数据构造部分写明：可执行的 3D 场景和可玩的游戏原型会把灰色代理渲染、相机变换和仿真时钟一起记录，并与干净的目标画面逐帧对齐。作者用成对的 Reference-DINO 框监督、inverse-CFG 训练和以文生视频为锚的任务混合，抑制姿态和代理「泄漏」（代理的材质或形态渗入成片）。Omni-Refiner 一次前向把 756p 草稿提升到 1080p，同时修复白盒、姿态、手部和结构缺陷。</p><p><strong class="runin">关键数字与开放情况。</strong> <span class="tag tag-ok">论文</span>约 190TB 精选多模态数据训练；在 432 个 WorldDraft 条件上，Omni-Base 总分 66.81，作者称在 12 个开源权重与商用系统中第一，高于 Seedance 2.5（+2.08）、MiniMax-H3（+3.18）、Wan 3.0（+3.45）。系统导演了一部 12 镜头、120 秒的短片。<span class="tag tag-ok">官方</span><span class="tag-q">GitHub</span>仓库列出 Omni 2 的多种权重（标准 Base、8 步 LoRA、Flash、1080p 重生成）和单独的 Director 权重；许可说明写明 Omni 2 与 Hand 中的 H3 组件受 MiniMax H3 Community License Agreement 约束。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这和上一期的 CodeV 是同一路线：先用代码或 3D 代理把空间、相机和动作钉住，再交给视频模型渲染。WorldDraft 是作者使用的评测，引用排名时应写明。实际白盒控制效果需要实测。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和「White-box 3D proxies」数据构造小节即可，约 10 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.11071" target="_blank" rel="noopener">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/LynnReal-AI/LynnReal" target="_blank" rel="noopener">LynnReal-AI/LynnReal <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://x.com/HBCoop_/status/2130346996401918213" target="_blank" rel="noopener">提示词用法：Heather Cooper 用 HappyWan 做一条 45 秒、9 个镜头的视频，给每个镜头写时间段，给每个说话人配一段音色参考并注明「取什么、不取什么」</a></h3>
+    <p class="item-meta">Heather Cooper（Prime Video 创意总监）帖 45 秒 HappyWan 首次测试、提示词里写了什么（均为 2026 年 12 月 9 日 01:01，Asia/Shanghai） · 原文 两条帖约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">做法。</strong> <span class="tag tag-tip">第三方</span>她列出这次 45 秒测试提示里的四个要点：</p><ul><li>给每个镜头写时间段（如「SHOT 3, 10 to 15 s」），剪辑点落在所写时间前后约半秒内；</li><li>每个说话人配一段音色参考，并注明从中取什么（音色）、绝不取什么（其中的台词或环境声）；两个声音在全部 9 个镜头中保持住了；</li><li>每句台词逐字写进对应镜头，再把全部 8 句台词按顺序重列一遍并注明「no other words」，每句都落在指定镜头里；</li><li>把最长的一句台词放进单独的特写镜头，并给它单独的时间段，让这句台词有空间落地，而不是被挤在另一个镜头的末尾。</li></ul><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是作者自述的单条实测，不是评测，互动也很低；但四条都是可以直接搬到短剧分镜提示里的写法，尤其是「时间码 + 台词归属镜头」和「参考素材注明取舍」。和上一期她的 Snorricam 三轮改写可以一起看。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看两条帖和视频即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/HBCoop_/status/2130346996401918213" target="_blank" rel="noopener">45 秒 HappyWan 首次测试 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/HBCoop_/status/2130347015716700531" target="_blank" rel="noopener">提示词里写了什么 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">用法栏今天是 Anthropic 的 harness 反模式指南：模型变强后，过去为补短板加的结构，可能只增加成本。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Anthropic《Unhobbling agent harnesses》：列出九类束缚前沿模型的 harness 反模式；玩具客服基准上，「每步都复核」的审阅者让每单成本上升约 89%，强制委派给子 Agent 上升约 55%</a></h3>
+    <p class="item-meta">Anthropic 开发者博客 Unhobbling agent harnesses（作者 Lance Martin，Dec 08, 2026，标注 8 分钟） · 原文 约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>harness 工程常常是「加结构」——用规定性指令补模型短板或修观察到的失败；但随着 Claude 变强，删掉不再有用的结构、「给 Claude 让路」同样重要。合适的结构量会随模型变化。</p><p><strong class="runin">反模式与数字。</strong> <span class="tag tag-ok">官方</span>文章在一个玩具客服台基准上量化了几类反模式：</p><ul><li>验证仪式：让 Opus 5.5 在每次退款或升级后重新查一遍订单，每单成本平均上升约 23%，性能没有提升；</li><li>冗余审阅：一个审阅模型检查每一次工具调用，每单成本上升约 89%，准确率没有提升；</li><li>强制委派：要求把事实查找交给专门子 Agent（而不是只提供这个子 Agent），成本上升约 55%，子 Agent 自己查了一遍，Claude 往往又查了一遍；</li><li>预算过小：给 12 单一个班次 6,000 token 预算并显示倒计时（并未强制），倒计时见底时 Claude 停下来写交接说明，班次最后五单只解决了 41%，而 40,000 token 预算时为 100%；</li><li>强调词：加一句「每单都要格外小心」，成本上升约 11%。</li></ul><p><strong class="runin">其他反模式。</strong> <span class="tag tag-ok">官方</span>推理脚手架（要求写出思考过程，Opus 5.5 上甚至可能导致请求被拒）、固定流程规则、窄工具、没有时间感。文章举例：Claude Code 在面向 Opus 5 / Fable 5 时删掉了系统提示的 80% 以上，编程评测没有可测的损失；费马大定理形式化的后期运行中，把 Prove2Me 平台换成 git 和 SQL 数据库这类通用工具，团队更快完成，输出 token 只用了三分之一。</p><p><strong class="runin">可操作部分。</strong> <span class="tag tag-ok">官方</span>随文提供 claude-api 技能里的两个命令：<code>harness-audit</code>（检查循环限制、工具、上下文处理、子 Agent、请求设置）和 <code>prompt-audit</code>（检查提示、工具描述、技能）；Claude Code 里用 <code>/doctor prompt-audit</code> 审计 CLAUDE.md 和技能。文章建议在改动前后各跑一次评测，比较分数与成本。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和第 3 节 Wharton 报告互相印证：围绕旧模型弱点加的结构会过期。数字来自玩具基准，不能直接套到生产系统；但「先跑无技能 / 少结构基线」和上一节技能优化论文的建议一致。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读全文，约 8 分钟；末尾的总体建议表可以直接当检查清单。</p>
+    <p class="item-sources">
+      <a class="src" href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses <span style="opacity:.65">(claude.dev)</span></a>
+      <a class="src" href="https://x.com/ClaudeDevs/status/2130377920824877172" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">今天的产品发布以图像和轻量模型为主：Google 的 Nano Banana 3 主打可控编辑，Meta 的 Muse Ember 1.1 主打低成本。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Nano Banana 3：Google 发布图像生成与编辑模型，支持对象隔离、分层、透明背景、按 hex 改色与可编辑 SVG；Arena 多图编辑榜第 2，其中 3D 成像与建模类第 1</a></h3>
+    <p class="item-meta">Google 博客 Introducing Nano Banana 3（Dec 08, 2026） · 原文 博客约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Google 称 Nano Banana 3 是其「最精准的图像模型」。新能力包括：点选、涂画或用提示词隔离单个物体，只改它、其余画面不动；把一张平面图拆成背景、物体、文字等图层，并补全被遮挡的部分；透明背景；按 hex 色值改色、按字体名改文字；API 或 Google Flow 中可输出 SVG，得到可编辑文字和随场景变化的效果（阴影、曲面标签、水面反射）。改进项包括多轮编辑一致性、角色与产品一致性、文字渲染与本地化；原生 1K / 2K 输出，可放大到 4K、8K。已在 Gemini 应用、Google Flow、Gemini API 等全球推送。</p><p><strong class="runin">独立榜成绩。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">Arena</span>Nano Banana 3 在 Multi-Image Edit Arena 排名第 2（1,498 分）；在该榜的 3D Imaging &amp; Modeling 类别排名第 1，比 GPT Image 2.5 Sunburst 高 19 分（1,564 对 1,545）；比上一代 Nano Banana 2.1（第 10，1,416 分）高 82 分。单图编辑榜第 4（1,480 分），文生图榜第 7（1,365 分）。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对短片前期，分层、对象隔离和多参考图保持风格，可能用于角色设定图、场景概念图的局部修改；但这些是图像编辑能力，对视频一致性没有直接结论。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看博客的能力清单即可，约 6 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Introducing Nano Banana 3 <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://x.com/arena/status/2130431738749055058" target="_blank" rel="noopener">多图编辑榜成绩 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1：Meta 发布轻量模型，官方称每任务成本约为上一代一半；Artificial Analysis 智能指数 41，Arena 的 Agent 榜每任务中位成本 0.03 美元</a></h3>
+    <p class="item-meta">Meta 研究博客 Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier（December 8, 2026） · 原文 博客约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Meta 发布 Muse Ember 1.1，定位为最小、最高效的一档模型，面向 Agent、编程和多模态任务。官方称它适合做子 Agent：由更大的模型（如 Muse Wonder）规划，Muse Ember 处理大量子任务。长上下文成本下降：256K 上下文时，每生成 token 的成本约等于上一代 48K 时的水平。12 月 15 日前免费，之后每百万输入 token 0.07 美元、输出 0.35 美元，比 1.0 低 30%，取消长提示附加费；缓存输入读取降价 50%。</p><p><strong class="runin">评测口径要分开。</strong> <span class="tag tag-ok">官方</span>Meta 博客引用的 Artificial Analysis Intelligence Index v5.0.2：Muse Ember 1.1（max）40.8 分，每任务 0.077 美元；Muse Ember 1.0（max）为 36.1 分、0.136 美元。<span class="tag tag-tip">第三方</span><span class="tag-q">Artificial Analysis</span>帖中写 41 分，比上一代高 5 分、每任务便宜约 1.75 倍；同时指出知识仍是主要短板，AA-Omniscience 准确率从 21.1% 升到 25.0%，但在所比较的相近智能水平模型中最低，幻觉率从 17.4% 升到 24.2%。<span class="tag tag-tip">第三方</span><span class="tag-q">Arena</span>Agent Arena Index 上 1,125 分、排名第 27，每任务中位成本 0.03 美元，为前 30 名中最低。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>成本数字随榜单和任务集变化（0.077 与 0.03 美元来自不同评测），引用时写明来源。适合关注「大模型规划 + 小模型执行」的多 Agent 成本结构。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 Meta 博客的评测表和价格段即可，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier <span style="opacity:.65">(research.meta.ai)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2130340799162560698" target="_blank" rel="noopener">评测 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/arena/status/2130345800010232171" target="_blank" rel="noopener">Agent Arena 成绩 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">过去一天 X 上互动最高的 AI 帖子是 Nano Banana 3 的发布；常驻 Agent 白皮书和 harness 反模式指南的书签数明显高于点赞数，说明不少人把它当资料收藏。<strong>Google DeepMind 官方</strong> · <a href="https://x.com/GoogleDeepMind/status/2130347348953845824" target="_blank" rel="noopener">发布 Nano Banana 3</a>12 月 9 日 01:02（Asia/Shanghai），点赞约 27,200。点评：<span class="tag tag-ok">官方</span>当天互动最高的 AI 发布帖。能力与 Arena 成绩见第 7 节。<strong>ClaudeDevs（Claude 开发者官方）</strong> · <a href="https://x.com/ClaudeDevs/status/2130377920824877172" target="_blank" rel="noopener">harness 反模式与审计技能</a>12 月 9 日 03:04（Asia/Shanghai），点赞约 7,400，书签约 13,500。点评：<span class="tag tag-ok">官方</span>书签约为点赞的 1.8 倍。内容见第 6 节。<strong>LangChain 官方</strong> · <a href="https://x.com/LangChain/status/2130360468778999901" target="_blank" rel="noopener">《Building Persistent Agents》白皮书</a>12 月 9 日 01:54（Asia/Shanghai），点赞约 1,700，书签约 4,400。点评：<span class="tag tag-ok">官方</span>把 Grok Bot、Dots、Muse 并列为常驻 Agent 的早期例子。正文见第 1 节。<strong>Yu Su（NeoCognition 联合创始人，OSU 教授）</strong> · <a href="https://x.com/ysu_nlp/status/2130335021571702790" target="_blank" rel="noopener">发布 Symbolic World Models：Agent 边干活边用文件和代码构建「工作的符号模型」</a>12 月 9 日 00:13（Asia/Shanghai），点赞约 1,600，书签约 1,500。点评：<span class="tag tag-ok">官方</span><span class="tag-q">公司自述</span>帖中称小模型（DeepSeek、Qwen-27B）借助 SWM 在复杂知识工作上接近 Opus 5.5，成本约 1/90；在会计场景基准 ApprenticeBench 上，「312 美元学习成本让 Qwen 3.8 27B 到 80%」，RL 对照为「6,820 美元、理想化沙箱、10%」。这些是公司自报数字，未见独立复现。<strong>World Labs 官方</strong> · <a href="https://x.com/theworldlabs/status/2130362451237748764" target="_blank" rel="noopener">公开 Atlas 技术报告，2027 年初开源权重</a>12 月 9 日 02:02（Asia/Shanghai），点赞约 2,100。点评：<span class="tag tag-ok">官方</span>技术细节见第 4 节。<strong>AI at Meta 官方</strong> · <a href="https://x.com/AIatMeta/status/2130332900449001661" target="_blank" rel="noopener">发布 Muse Ember 1.1</a>12 月 9 日 00:05（Asia/Shanghai），点赞约 2,400。点评：<span class="tag tag-ok">官方</span>轻量模型发布。价格与评测口径见第 7 节。<strong>Ethan Mollick（Wharton 教授）</strong> · <a href="https://x.com/emollick/status/2130337565706420430" target="_blank" rel="noopener">「预先过时报告」：六个月做 AI 游戏脚手架，被模型进步追上</a>12 月 9 日 00:23（Asia/Shanghai），点赞约 455。点评：<span class="tag tag-ok">官方</span><span class="tag-q">实验室报告</span>经验总结，不是受控实验。正文见第 3 节。<strong>Heather Cooper（Prime Video 创意总监）</strong> · <a href="https://x.com/HBCoop_/status/2130346996401918213" target="_blank" rel="noopener">HappyWan 45 秒首次测试：逐镜头时间码与音色参考写法</a>12 月 9 日 01:01（Asia/Shanghai），点赞约 4。点评：<span class="tag tag-tip">第三方</span>互动很低，但提示写法可直接复用。详见第 5 节。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent</td><td>LangChain 给常驻 Agent 下定义（跨运行目标、常驻、随时间变好、多人多入口）；LifeTrail 显示所有记忆/检索方法都比标准证据低至少 15 分</td></tr>
+      <tr><td>RSI</td><td>RSI4S-Bench：改进者自我修改（L4）相对 L3 领先 162、落后 150，无净增益；技能优化实验中简单改写胜过 Agent 式优化器，不带技能的 Agent 通过率最高</td></tr>
+      <tr><td>能力进展</td><td>Wharton「预先过时报告」：为补模型短板搭的游戏开发脚手架在六个月内大部分过期；模型仍会做出「看着比玩着好」的游戏</td></tr>
+      <tr><td>世界 / 具身</td><td>World Labs 公开 73 页 Atlas 技术报告：重建与生成统一为视角合成，14B，计划 2027 年初开放权重</td></tr>
+      <tr><td>视频生成</td><td>LynnReal-Omni 2.0 用 27B 导演 LLM 写白盒 3D 代理并闭环调用扩散模型；Heather 给出 45 秒 9 镜头的时间码与音色参考写法</td></tr>
+      <tr><td>用法</td><td>Anthropic harness 反模式指南：每步复核、强制委派、预算过小等都会增加成本甚至降低完成率</td></tr>
+      <tr><td>评测落地</td><td>Nano Banana 3 主打分层与对象级编辑；Muse Ember 1.1 主打低成本，知识与幻觉是短板</td></tr>
+      <tr><td>X 热点</td><td>Nano Banana 3 发布帖互动最高；harness 审计与常驻 Agent 白皮书书签数高于点赞数</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 做个人 Agent 的人，先读 LangChain 白皮书里「随时间变好」与记忆范围三层两小节，再用 LifeTrail 的撤回例子检查自己的记忆系统会不会捡起过期记录。关心 RSI 和 agent skills 的人，把 RSI4S-Bench 与技能优化论文放在一起看：两篇都在说，更复杂的「自我改进」流程不一定带来净增益，报告时要带上不改进 / 不加载技能的基线。做短剧和白膜的人，看 LynnReal-Omni 2.0 的白盒 3D 代理设计，再用 Heather 的时间码与音色参考写法改一条自己的分镜提示。用 Claude 或 coding agent 的人，花 8 分钟读 Anthropic 的反模式清单，顺手跑一次 prompt-audit。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-09 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
