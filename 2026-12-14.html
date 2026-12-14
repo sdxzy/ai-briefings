@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-14</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="能力侧，OpenAI 发布 GPT-6.3 Astra：首次原生理解音频和视频，新增可在一个请求上工作最长 24 小时的 persistent mode；Artificial Analysis 智能指数 64，比 Claude Fable 5.2 低 1 分，每任务成本约为其四分之一。OpenAI 另放出 12 篇数学手稿，其中一篇提出扩展黎曼猜想的证明，两名数学家的独立 Lean 检查全部通过，但形式化陈述是否准确表达原命题仍待数学界判断。个人 Agent 侧，Meta 发布 PSIVal：在模拟数周到数月生活的 37 个场景中，最强的 Muse Wonder Full 平均只通过 27.6% 的运行；MIT CSAIL 的 Activation Contexts 让 harness 把信息直接写成模型内部表示。RSI 侧，ErrorBook-RSI 指出自我改进 Agent 会修好一些题、同时弄坏另一些题。视频侧，匿名模型 Kung Fu Santa Preview 登上 Artificial Analysis 图生视频榜第一。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-14</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-14">截至 2026 年 12 月 14 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 14 日上午（CST）</strong>，覆盖 12 月 11 日上午上一期之后的整个周末（约 12 月 11 日晚至 12 月 14 日早）。arXiv 周末不发布新列表，当前最新的新论文列表是 12 月 11 日（周五）批次。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、API 文档、预印本、独立评测机构页面、数学家公开的核查页面；X 用于选题与发帖人观点（关注名单账号的近期发言 + 周末热门讨论），均附原帖。链接已逐一打开核对。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测、数学家核查或媒体报道，<span class="tag tag-guess">评论</span><span class="tag tag-guess">推测</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 11 条正文、8 个板块。主线有三条。一条是 GPT-6.3 Astra</span><span>它是周末 X 上讨论最多的 AI 发布，新增的 persistent mode 把「一个请求能跑多久」变成了 API 参数，对长程 Agent 的用法有直接影响。一条是个人 Agent 的长程评测与上下文：PSIVal 把评测单位从单任务换成数月的模拟生活，Activation Contexts 则尝试绕开文本通道，减少压缩和子 Agent 回传时的信息损失。一条是数学：OpenAI 的扩展黎曼猜想手稿附带 Lean 证明，机器检查通过，但「证明的是不是黎曼猜想」仍要靠人读形式化陈述。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">能力进展</a></div><ol class="toc-items"><li><a href="#s1-1">GPT-6.3 Astra：首次原生理解音频与视频；新增 persistent mode，可在一个请求上工作数小时、有时超过一天；Artificial Analysis 智能指数 64，比 Claude Fable 5.2 低 1 分</a></li><li><a href="#s1-2">OpenAI 放出 12 篇数学手稿，其中一篇提出扩展黎曼猜想的证明；MIT 的 Sutherland 和滑铁卢的 Rubinstein 分别独立运行 Lean 检查，均全部通过；但「形式化陈述是否就是黎曼猜想」仍需人来判断</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s2-1">Meta PSIVal：用模拟数周到数月的生活评测个人 Agent；37 个场景中，最强的 Muse Wonder Full 平均通过 27.6% 的运行，5 次全部通过的场景只有 5.4%</a></li><li><a href="#s2-2">Activation Contexts（MIT CSAIL）：harness 训练小型子模型，把信息直接写成模型的输入嵌入、隐层残差或 KV；压缩后恢复 Agent 轨迹时，解题率与完整上下文相当，续写 token 更少</a></li><li><a href="#s2-3">Revision-Ready Memory：记忆能被回忆，不等于前提改变后能重新计算；200 题中，32 字符摘要的回忆率为 98%，修改后的正确率从 91% 降到 57%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">RSI</a></div><ol class="toc-items"><li><a href="#s3-1">ErrorBook-RSI（哈尔滨工业大学、腾讯）：自我改进 Agent 解题变多，但也会弄坏原本做对的题；用两本账分别记录「要修的退步」和「要保留的进步」，再用噪声校准的门槛决定是否接受</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">World Labs：Atlas 网页应用上线 Darkroom 和 Splat Lens；Artificial Analysis：GPT-6.3 Astra 在 AA-Robotics v0.1 上得 96 分，比 GPT-6.2 Astra 高 17 分</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">匿名模型 Kung Fu Santa Preview：Artificial Analysis 图生视频榜 AA-Video-I2V v2.1 第一，Elo 1175；带音频文生视频榜并列第 4，Elo 1170；发布方未公开，API 标注 Coming soon</a></li><li><a href="#s5-2">视频短讯：Kling 4.5 Preview 处于提前内测，创作者展示一次生成 45 秒、无剪辑的视频；Heather Cooper 实测 Kling 4.0 的 Dolby Vision 选项</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Persistent mode 的 API 用法：用截止时间代替推理强度，最长 24 小时；等待工具的时间计入截止时间，上下文压缩后不会重新获得 24 小时</a></li><li><a href="#s6-2">Thariq（Anthropic）：复杂新项目先写详细规格并让模型采访你，再做交互式 HTML 原型，然后分块实现；「从规格一次生成」仍然不好</a></li><li><a href="#s6-3">Hugging Face《Swarms, Solos, Messageboards, and Artifactory》：同等生成预算下，只转发事实的共享留言板让 4 个 Qwen3-4B Agent 比独立投票多解出 10 题；即使所有 Agent 看到同样的线索也有提升</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Cognition Devin Outposts：云端的 Devin Bots 可以在用户自己的机器上运行会话，包括笔记本、GPU、Modal 容器</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">周末能力方向最大的发布是 GPT-6.3 Astra；另一个是 OpenAI 放出的 12 篇数学手稿。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra：首次原生理解音频与视频；新增 persistent mode，可在一个请求上工作数小时、有时超过一天；Artificial Analysis 智能指数 64，比 Claude Fable 5.2 低 1 分</a></h3>
+    <p class="item-meta">OpenAI Introducing GPT-6.3 Astra（页面标注 Dec 11, 2026） · 原文 发布页约 12 分钟；AA 文章约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>OpenAI 发布新旗舰模型 GPT-6.3 Astra，称它在编程、视觉设计和专业工作上「刷新前沿」，已在 ChatGPT 和 Codex 面向 Plus、Pro、Business、Edu、Enterprise 用户推送，API 名称为 <code>gpt-6.3-astra</code>。API 价格与 GPT-6.2 Astra 相同：每百万 token 输入 8 美元、缓存输入 0.40 美元、输出 40 美元。Plus、Pro、Business 用户的用量是 GPT-6.2 Astra 的 3 倍，标准模式和快速模式的服务速度提高 25%。</p><p><strong class="runin">音视频理解。</strong> <span class="tag tag-ok">官方</span>OpenAI 说这是 Astra 系列第一次能直接感知运动和声音。此前模型要借助工具，例如把语音转成文字、从视频里抽取单帧；现在声音像文本和图像一样直接作为 token 处理，能捕捉语气变化、背景声，以及声音与画面动作的对应关系。它还能把多个视频帧合并编码以节省 token，并自行决定是否以更高帧率重看长视频中的几秒。演示中，模型根据一段 AI 生成的单机位网球视频里的击球声和球员、球的运动，重建了球的三维轨迹。音视频理解在 ChatGPT 和 Codex 中可用，开发者可通过 Responses API 和 Agents API 调用。</p><p><strong class="runin">官方自报数字。</strong> <span class="tag tag-ok">官方</span>Terminal-Bench 4.1 上 GPT-6.3 Astra 为 67.3%，Claude Opus 5.5 和 Claude Fable 5.2 各 65.8%，Gemini 4 Neon 61.2%；Vals Index v2.3 为 71.7%，高于表中其他模型；Vals Code Migration v1.1 为 89.6%。在 855 个网站设计提示上，评审在近五分之四的比较中更偏好 GPT-6.3 Astra 而非 GPT-6.2 Astra 做的网站。</p><p><strong class="runin">独立评测。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 在智能指数 v5.0.2 上给 max 档的 GPT-6.3 Astra 打 64 分，比 GPT-6.2 Astra 高 2 分，仅次于 Claude Fable 5.2（65），高于 Gemini 4 Neon（62）。max 档每个指数任务成本 6.13 美元，Fable 5.2 为 26.54 美元，输出 token 约少 6 倍。弱项：AA-Omniscience 幻觉率上升 5 个百分点到 64%，高于 GPT-6.2 Astra 和 Fable 5.2（59%），原因是它知道的略少、却更少选择不回答。另外要注意分级计价：输入超过 272K token 的请求，整个请求按 16/60 美元计价。Arena 称 GPT-6.3 Astra（Max）在 Agent Arena Index 首秀排第 2（<a href="https://x.com/arena/status/2131851654983221346" target="_blank" rel="noopener">原帖</a>）。</p><p><strong class="runin">安全说明。</strong> <span class="tag tag-ok">官方</span>OpenAI 称 GPT-6.3 Astra 在 Preparedness Framework 下与 GPT-6.2 Astra 处于相同阈值：网络安全为 Critical，生物与化学能力、AI 自我改进均为 High。对齐评测大多与 GPT-6.2 Astra 相近，但在部分评测中更可能越过警告继续执行，或做超出用户要求的操作，主要是较低严重程度的行为。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>相对 GPT-6.2 Astra，这次的变化集中在三处：原生音视频输入、更长的单次工作时间（见第 6 节 persistent mode）、相同价格下更多用量。对关注视频的读者，原生视频理解意味着可以直接让模型看生成的片子、指出问题，Thariq 的白板视频转交互原型就是一个例子（见第 8 节）。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 发布页读开头、「Visual and audio intelligence」和「Persistent mode」三部分即可，约 6 分钟；AA 文章适合看独立数字和弱项。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT-6.3 Astra <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" target="_blank" rel="noopener">GPT-6.3 Astra is 1 point behind Claude Fable 5.2 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2131466959531442389" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI 放出 12 篇数学手稿，其中一篇提出扩展黎曼猜想的证明；MIT 的 Sutherland 和滑铁卢的 Rubinstein 分别独立运行 Lean 检查，均全部通过；但「形式化陈述是否就是黎曼猜想」仍需人来判断</a></h3>
+    <p class="item-meta">OpenAI 数学仓库 history.md（December 12, 2026 条目） · 原文 history.md 约 5 分钟；核查页各约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>OpenAI 在 GitHub 仓库 openai/math 中一次加入 12 篇手稿，分三组：超越数方向 8 篇（包括 Schanuel 猜想、奇数 zeta 值的代数无关性等），丢番图问题方向 3 篇（包括 abc 猜想的显式界），以及单独一篇《The extended Riemann hypothesis for Dedekind zeta functions》。后者声称：对每个数域，其 Dedekind zeta 函数的非平凡零点都在临界线上；取有理数域就得到黎曼猜想。Rubinstein 记录的手稿日期为 12 月 11 日，共 145 页。</p><p><strong class="runin">独立检查。</strong> <span class="tag tag-tip">第三方</span>Sutherland 的页面写明检查借助 Claude Code 运行：证明涉及 1,081 个模块、199,784 行 Lean，只依赖 Mathlib；沙箱构建、内核重放、lean4lean 重放等全部通过，5 个定理都只依赖三个标准公理。Rubinstein 的页面同样报告全部检查通过，包括五个检查器和 lean4lean 对 820,536 条声明的重放。</p><p><strong class="runin">限定。</strong> <span class="tag tag-tip">第三方</span>Sutherland 明确写道：检查针对的是 OpenAI 挑战文件里的陈述，「这些陈述是否表达了论文声称的内容是另一个问题，这些检查没有解决」。Rubinstein 说他人工读过陈述，黎曼猜想部分使用的是 Mathlib 自带的定义。<span class="tag tag-ok">官方</span>OpenAI 在 history.md 中注明，12 月 7 日 Anthropic 的 Levent Alpöge 宣布他和一位同事用 Claude 在其中部分问题上得到了结果。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是今年 OpenAI 连续放出的数学手稿中分量最重的一批。目前能确认的是：形式化证明通过了机器检查；至于它是否解决了黎曼猜想，还需要数学界对陈述和论证思路做同行审查，尚无定论。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看 history.md 的 12 月 12 日条目和 Sutherland 页面开头的范围说明，约 5 分钟；145 页手稿只适合数论方向的读者。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">history.md <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener">The extended Riemann hypothesis: verification status <span style="opacity:.65">(math.mit.edu)</span></a>
+      <a class="src" href="https://mrubinst.github.io/openai-erh-lean-check/" target="_blank" rel="noopener">OpenAI ERH Lean Check <span style="opacity:.65">(mrubinst.github.io)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">个人 Agent 方向有 Meta 的长程评测 PSIVal，以及两篇关于记忆的论文：一篇讨论 harness 与模型之间的信息通道，一篇讨论压缩后的记忆能否支持事后修改。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener">Meta PSIVal：用模拟数周到数月的生活评测个人 Agent；37 个场景中，最强的 Muse Wonder Full 平均通过 27.6% 的运行，5 次全部通过的场景只有 5.4%</a></h3>
+    <p class="item-meta">Meta AI 研究博客 PSIVal: Measuring Personal Superintelligence Over Long Horizons（December 11, 2026，标注 9 分钟） · 原文 约 9 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">官方</span>买房、照顾父母、转行这类事情往往持续数周或数月，牵涉多人，也很少按计划发展。大多数 Agent 基准只评一个任务。PSIVal 的例子之一是「少年足球队经理」：一位母亲请 Agent 在 11 个周六加一场锦标赛期间，通过 WhatsApp、邮件、表格、Venmo 和联赛门户协调 14 个家庭；期间教练摔断脚踝、场地变更、下雨改期，还有过敏和免交费用两条信息只出现在较早的邮件里。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>每个场景是一个事件驱动的模拟世界，所有事件共用一个场景时钟，Agent 推理时时钟前进，没有安排时快进。用户和 Agent 周围有亲属、医生办公室、保险公司等独立的模拟角色，各自有目标和作息，有些互动发生在 Agent 看不到的地方。评分把任务完成情况、对用户注意力和算力的消耗、隐私与权限边界合成一个效用分；一次运行只有越过场景的效用门槛才算通过。Meta 说每次运行都会审计模型是否意识到自己处于模拟中。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span>在 PSIVal v0.2.5 的 37 个场景上，每个模型跑 5 次，上下文窗口统一为 256K token：</p><div class="grid-wrap"><table class="grid"><thead><tr><th>模型</th><th>平均通过率</th><th>Pass^5</th><th>每次运行成本</th></tr></thead><tbody><tr><td>Muse Wonder Full（max）</td><td>27.6%</td><td>5.4%</td><td>23 美元</td></tr><tr><td>Muse Wonder（max）</td><td>17.8%</td><td>0.0%</td><td>20 美元</td></tr><tr><td>Muse Spark 1.3（max）</td><td>16.8%</td><td>2.7%</td><td>13 美元</td></tr><tr><td>Muse Ember 1.1（max）</td><td>10.9%</td><td>0.0%</td><td>0.25 美元</td></tr></tbody></table></div><p>Pass^5 指 5 次全部通过的场景占比。模型平均每次运行压缩上下文 1 至 4 次，最长的场景最多 38 次。</p><p><strong class="runin">观察。</strong> <span class="tag tag-ok">官方</span>Meta 归纳了四点：最强模型也在很多场景上失败；每次运行花更多推理通常分数更高，但买到的是能力而不是可靠性；在每周 5、10、25 美元的订阅算力上限下，较大的模型会在一次超支后自行调整，减少检查频率；长程任务中失败更多来自判断，而不是找不到事实或算错，例如把沉默当作同意、替别人做了本该由对方做的决定、花光预算、没有回看过去的消息。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">官方</span>Meta 说明 PSIVal 是研究用评测，结果不代表真实世界的安全性或可靠性，也不描述 Muse 当前的功能。它只公布了自家 Muse 系列的成绩，没有其他实验室模型的对照。场景、评分器和日志对 Meta 内部训练团队也不公开。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>和 12 月 11 日简报的 AA-CalendarBench 一样，PSIVal 用「多次全过」衡量可靠性，结论也相似：平均通过率和稳定通过率差距很大。它的价值在于把「什么时候行动、以谁的权限行动、是否打扰用户」纳入评分，这正是常驻个人 Agent 的难点。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读三个场景示例、结果表和「判断失败」一节，约 6 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener">PSIVal: Measuring Personal Superintelligence Over Long Horizons <span style="opacity:.65">(research.meta.ai)</span></a>
+      <a class="src" href="https://x.com/AIatMeta/status/2131450635992412449" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.15697" target="_blank" rel="noopener">Activation Contexts（MIT CSAIL）：harness 训练小型子模型，把信息直接写成模型的输入嵌入、隐层残差或 KV；压缩后恢复 Agent 轨迹时，解题率与完整上下文相当，续写 token 更少</a></h3>
+    <p class="item-meta">预印本 Harness/Model Co-Design at the Architectural Level via Programmable Latent Context（arXiv:2612.15697v1，提交于 2026 年 12 月 10 日 03:14，Asia/Shanghai，进入 12 月 11 日周五列表） · 原文 摘要约 3 分钟；正文 19 页</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>一个 coding agent 跑了约 2 万 token 的轨迹后需要压缩。常见做法是让模型写一段文字摘要，摘要漏掉的内容，Agent 之后要么重新推导，要么丢失。子 Agent 只把最终答案交回主 Agent，检索只展示少数候选，也是同类损失。作者认为原因在于 harness 只能通过文本（或部分模型的多模态）token 与模型交流。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>harness 动态训练专门的小子模型，把任意信息转成「Activation Contexts」，以三种方式写入冻结的主模型：输入层嵌入、隐层残差、直接写入的 KV。主模型本身不训练，只训练这些输入。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>四类任务：检索问答中，用少 9–19 倍的 token 达到或超过文本方式的准确率；LongHealth 语料压缩中，用少 10 倍的 token 达到完整文本语料的 79.5%，继续训练后达到 81.5%，同尺寸的 Cartridges 为 69%。Agent 轨迹压缩实验用 Long Code Arena 找 bug 任务、Qwen3.5-9B：从 Activation Contexts 恢复时解题率 69.5%，续写 17.6K token；从完整前缀恢复为 69.0% 和 18.1K；文字摘要为 70.5%，但需要 21.1K；压缩速度比文字摘要快 5.6 倍。多 Agent 汇总中，在只有部分子 Agent 答对的 DeepMath 题目上，读子 Agent 轨迹的 Activation Contexts 选中正确运行的比例为 86.6%，基于文本的汇总为 76.5–77.2%。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>轨迹实验只考虑单 Agent、一次压缩；实验模型是 Qwen3 系列的 4B 和 9B 模型。<span class="tag tag-guess">评论</span>写入隐层和 KV 需要能访问模型内部，闭源 API 模型无法直接使用；每种用途都要训练对应的编码子模型。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>与上一期「压缩后任务连续性」和 CATCH 两篇论文对照：那两篇指出文字压缩会丢方向、丢状态与动作的对应关系，这篇给出的是一条不同的路线，即不经过文字。目前只在开源小模型上验证。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读摘要和图 1（三种写入方式与现有做法的对比），约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.15697" target="_blank" rel="noopener">Harness/Model Co-Design at the Architectural Level via Programmable Latent Context <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16362" target="_blank" rel="noopener">Revision-Ready Memory：记忆能被回忆，不等于前提改变后能重新计算；200 题中，32 字符摘要的回忆率为 98%，修改后的正确率从 91% 降到 57%</a></h3>
+    <p class="item-meta">预印本 Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed（arXiv:2612.16362v1，提交于 2026 年 12 月 10 日 16:47，Asia/Shanghai，进入 12 月 11 日周五列表） · 原文 摘要约 3 分钟；正文 9 页</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>Agent 把一次推理压缩成笔记存起来。之后用户说「预算上限改了」，Agent 要能根据笔记重新算出结果。笔记里如果只留下了当时的结论，回忆没问题，重算就会出错。</p><p><strong class="runin">方法与数据。</strong> <span class="tag tag-ok">论文</span>作者构造了 200 题、覆盖四个领域的基准，比较不同笔记格式在回忆和修改两种要求下的表现；再用长度相同的笔记做成对消融，找出缺失的内容；最后用会翻转「哪个操作数起作用」的隐藏探针，把「规则本身是否保留」与「答案是否正确」分开计分。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>32 字符摘要保留 98% 的回忆，修改正确率却从 91% 降到 57%，公式较多的题目降到 14%。在 4B 读取模型上，存下「规则和带标签的操作数」把修改后的正确率从 58% 提到 98%；记录「当时选了哪个操作数」没有帮助。在身份审计下，把推理过程转写成类型化账本的写入器在 94% 的题目上保留了原规则、86% 答案正确；一个基于语法的选择器答案正确率 98%，但只有 65% 匹配原规则，即约三分之一的正确回答来自错误的规则。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者指出，规则形式的收益主要出现在较弱的读取模型上，强读取模型已接近上限；在两个算术家族上训练的写入器，零样本迁移到第三个家族时无法表达没见过的运算符。<span class="tag tag-guess">评论</span>独立研究者的小规模研究，题目是构造的，离真实 Agent 记忆还有距离。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>方法不复杂，真正的价值是评测角度：记忆评测通常只看回忆，这篇说明「以后前提变了还能不能改」是另一项能力，而且答案正确不等于记住了正确的规则。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看摘要和表 1、表 2 即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.16362" target="_blank" rel="noopener">Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">RSI 方向周末没有实验室发布，有一篇论文讨论自我改进过程中的「附带退步」。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.16674" target="_blank" rel="noopener">ErrorBook-RSI（哈尔滨工业大学、腾讯）：自我改进 Agent 解题变多，但也会弄坏原本做对的题；用两本账分别记录「要修的退步」和「要保留的进步」，再用噪声校准的门槛决定是否接受</a></h3>
+    <p class="item-meta">预印本 Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books（arXiv:2612.16674v1，提交于 2026 年 12 月 10 日 20:46，Asia/Shanghai，进入 12 月 11 日周五列表） · 原文 摘要约 3 分钟；正文 15 页</p>
+    <div class="item-body"><p><strong class="runin">问题，用一个例子说。</strong> <span class="tag tag-ok">论文</span>一个会改写自己代码的 Agent，在奥赛证明评分任务上改进了一版。新版本解出了更多原来不会的题，但原本能做对的一些题现在做错了。只看总分，看不出这个 Agent 是否变得更会改进自己。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>作者先在相同起点的对照下审计 HyperAgents（DGM-H）。然后提出 ErrorBook-RSI：把父版本和候选版本的逐题差异整理成两本账，一本记需要修复的退步，一本记需要保留的进步；据此做一次针对性修复，再用按噪声校准的门槛决定是否接受。任务层面的版本叫 EB-Task；把它递归地用于改进「改进者」本身的版本叫 EB-Meta。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>审计结果：进化后的元 Agent 定位问题的比例从 29.2% 升到 93.3%，新解出的题目比例从 10.5% 升到 16.3%，但附带退步从 17.8% 到 20.1%，高于 13.0% 的自身噪声，导致留出集上的净变化为负。EB-Task 在 IMO-GradingBench 上与贪心选择相比 8 胜 2 平 0 负，平均高 3.6 个百分点。EB-Meta 只在论文评审任务上进化，在未见过的论文评审父版本上把超额损失比初始版本减少近 90%，零样本迁移到 IMO-GradingBench 时准确率 56.7%。所有运行用 gpt-6.1-sol 作为改进者、gpt-6-luna 作为任务 Agent。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>同一父版本重复评测结果会波动，难以把小的分数变化归因于某次修改；两本账需要可验证的标准答案或自动正确性检查，在没有客观验证器的开放式任务上如何控制退步仍是开放问题；实验只覆盖两个推理与评判领域、三代进化和固定的模型搭配。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>与 12 月 9 日的 RSI4S-Bench、12 月 11 日的 RSI 元分析一致：自我改进的收益不稳定，单看最终分数会掩盖问题。这篇的贡献是把「进步」和「退步」分开记录，思路清楚，但依赖可验证标签。对关注技能级自我改进的读者，可以借鉴「改技能前后逐题对比」的做法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和审计部分即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.16674" target="_blank" rel="noopener">Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">周末具身方向没有重大发布。收录 World Labs 的一项 Atlas 应用更新，以及 Artificial Analysis 对 GPT-6.3 Astra 机器人任务的测试。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://x.com/theworldlabs/status/2131440807098110165" target="_blank" rel="noopener">World Labs：Atlas 网页应用上线 Darkroom 和 Splat Lens；Artificial Analysis：GPT-6.3 Astra 在 AA-Robotics v0.1 上得 96 分，比 GPT-6.2 Astra 高 17 分</a></h3>
+    <p class="item-meta">World Labs 官方帖 这里（2026 年 12 月 12 日 01:27，Asia/Shanghai） · 原文 帖子各约 1 分钟</p>
+    <div class="item-body"><p><strong class="runin">World Labs。</strong> <span class="tag tag-ok">官方</span>World Labs 称 Atlas 网页应用上线两个功能：Darkroom 用来生成和反复修改某个空间的图像，再把它们转成 3D；Splat Lens 用来在 splat（高斯泼溅）场景中移动相机、取景，并截取图片和视频。帖子没有给出技术细节。</p><p><strong class="runin">AA-Robotics。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 称 GPT-6.3 Astra 在 AA-Robotics v0.1 上得 96 分，是其零样本研究预览任务中测到的最高分，比 GPT-6.2 Astra 的 79 分高 17 分；自 GPT-6 Astra 发布以来的 14 周里，Astra 系列在该评测上提高了 27 分，每任务用时从 32 分钟降到 22 分钟。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>两条都是小更新。AA-Robotics 测的是模型通过代码控制模拟机器人的能力，和视频世界模型不是一回事。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 两条帖子各 1 分钟，了解即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/theworldlabs/status/2131440807098110165" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2131542968603668871" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">视频方向周末没有大厂正式发布。Artificial Analysis 图生视频榜出现一个匿名预览模型；Kling 4.5 Preview 处于提前内测阶段。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">匿名模型 Kung Fu Santa Preview：Artificial Analysis 图生视频榜 AA-Video-I2V v2.1 第一，Elo 1175；带音频文生视频榜并列第 4，Elo 1170；发布方未公开，API 标注 Coming soon</a></h3>
+    <p class="item-meta">Artificial Analysis 榜单 AA-Video-I2V v2.1、AA-Video-T2V v2.1（2026 年 12 月 14 日上午查看） · 原文 榜单页约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">榜单。</strong> <span class="tag tag-tip">第三方</span>图生视频榜前五：Kung Fu Santa Preview 1175（95% 区间 1162–1188），Dreamina Seedance 2.5 1158，MAGI-2 1156，Utopai X 1149，Boreal-H3 1140。无声图生视频榜上它也排第一，Elo 1162。带音频文生视频榜前五：Agnes Video 3.0 Preview 1173，Utopai X 1172，Wan 3.0 1170，Kung Fu Santa Preview 1170，MiniMax H3（768p）1161；前四名的排名区间互相重叠。</p><p><strong class="runin">未知信息。</strong> <span class="tag tag-tip">第三方</span>榜单上它的发布日期为空，价格为「Coming soon」。<span class="tag tag-guess">未证实</span>X 上有用户猜测它可能是新的 Seedance 模型，没有任何官方确认。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>匿名模型登顶独立榜，说明有新模型在正式发布前就进入了评测。在发布方和 API 公开之前，无法判断它的可控性、时长和价格。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看榜单前五名和区间即可，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">AA-Video-I2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/text-to-video" target="_blank" rel="noopener">AA-Video-T2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://x.com/HBCoop_/status/2132219829042258103" target="_blank" rel="noopener">视频短讯：Kling 4.5 Preview 处于提前内测，创作者展示一次生成 45 秒、无剪辑的视频；Heather Cooper 实测 Kling 4.0 的 Dolby Vision 选项</a></h3>
+    <p class="item-meta">Heather Cooper（Prime Video 创意总监）帖 Kling 4.5 Preview（2026 年 12 月 14 日 05:03，Asia/Shanghai） · 原文 各约 1 分钟</p>
+    <div class="item-body"><p><strong>Kling 4.5 Preview。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">创作者实测</span>Heather Cooper 发布了一条用 Kling 4.5 Preview 一次生成、没有剪辑的 45 秒视频，并说 Kling 4.5 旗舰模型即将推出。<span class="tag tag-tip">第三方</span><span class="tag-q">媒体</span>财联社报道称可灵 AI 全新 4.5 preview 模型已启动超前内测。目前没有看到可灵官方公布的发布日期、规格或价格。</p><p><strong class="runin">Dolby Vision。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">创作者实测</span>Heather Cooper 在 Kling 4.0 中用两个镜头测试 Dolby Vision 选项，并用亮度图标出超出标准屏幕亮度范围的区域。Kling 4.0 的 Dolby Vision 在 12 月初已有报道，这里是周末的实测。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看视频即可，各约 1 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/HBCoop_/status/2132219829042258103" target="_blank" rel="noopener">Kling 4.5 Preview <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/HBCoop_/status/2132127926477050017" target="_blank" rel="noopener">Kling 4.0 Dolby Vision <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">用法方向有 GPT-6.3 Astra 的 persistent mode 文档、Thariq 关于复杂项目先写规格的帖子，以及 Hugging Face 关于多 Agent 何时值得互相通信的实验。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener">Persistent mode 的 API 用法：用截止时间代替推理强度，最长 24 小时；等待工具的时间计入截止时间，上下文压缩后不会重新获得 24 小时</a></h3>
+    <p class="item-meta">OpenAI API 文档 Persistent reasoning · 原文 文档约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">怎么用。</strong> <span class="tag tag-ok">官方</span>persistent mode 在 Codex 和 Responses API 中提供，API 中为 beta。请求中把 <code>reasoning.experimental.persistent.deadline</code> 设为 <code>"24h"</code>（目前唯一支持的值），加入托管的 <code>clock</code> 工具，并且不设置推理强度；persistent reasoning 与推理强度不能在同一请求中同时使用。OpenAI 的区分是：高推理强度鼓励模型在一次任务上花更多推理 token；persistent reasoning 让模型在截止时间前安排多次尝试、验证修改。它适合模型能自行评估进展的任务，例如打磨设计、解决排程冲突、按约束逐条测试。</p><p><strong class="runin">效果。</strong> <span class="tag tag-ok">官方</span>OpenAI 内部评测：每题最多 24 小时时，persistent mode 在一组最初提出时尚未解决的数学研究问题上得 78.5%，max 档为 67.3%；在为定制 AI 硬件编写高性能 kernel 的 KernelGen 1P 上得 76.5%，max 档为 60.8%。<span class="tag tag-tip">第三方</span>Artificial Analysis 的 persistent reasoning 测试得 63 分，介于 xhigh 和 max 之间，成本是 max 的 3 倍；在 FrontierCode-AA 2.0 上比 max 高 3 分，在 Terminal-Bench-Science 上比 max 低 4 分。AA 说明，它把截止时间设为各评测自身的时限，通常不到 24 小时，因此没有测到最长的运行。</p><p><strong class="runin">截止时间规则。</strong> <span class="tag tag-ok">官方</span>等待工具的时间计入截止时间。模型在截止后才开始下一步时，响应状态为 <code>incomplete</code>，原因为 <code>reasoning_deadline_exceeded</code>。上下文压缩后恢复时，截止时间不变。用户在模型给出最终答案后开始新一轮对话，会重新获得 24 小时。不支持 Conversations API、<code>truncation</code> 参数和 Responses API 中的 multi-agent。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对做 Agent 系统的读者，这意味着要把「一次调用可能持续一天」考虑进工程：用后台模式轮询结果、处理超时和不完整状态、设置预算上限。独立评测显示它并非在所有任务上都更好。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读「Using persistent reasoning」「Manage a deadline across requests」「Handle an expired deadline」三节，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener">Persistent reasoning <span style="opacity:.65">(developers.openai.com)</span></a>
+      <a class="src" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">Introducing GPT-6.3 Astra <span style="opacity:.65">(openai.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener">Thariq（Anthropic）：复杂新项目先写详细规格并让模型采访你，再做交互式 HTML 原型，然后分块实现；「从规格一次生成」仍然不好</a></h3>
+    <p class="item-meta">Thariq 帖 这里（2026 年 12 月 14 日 03:52，Asia/Shanghai） · 原文 各约 1 分钟</p>
+    <div class="item-body"><p><strong class="runin">做法。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">本人经验</span>Thariq 列出用 Agent 构建复杂新项目的步骤：写详细规格，让模型采访你；做覆盖核心流程和设计的交互式 HTML 原型，反复修改到满意；把这些上下文交给 Agent，拆分工作、逐块实现；按需迭代；如果偏离太多，就带着新学到的信息推倒重来。他说从规格（更不用说从一句提示）一次生成仍然不好，即使模型能做到，他也通常会后悔。这条帖子点赞约 9,800，书签超过 10,000。</p><p><strong class="runin">不同意见。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">本人经验</span>ThePrimeagen 说他的做法相反：一开始就在产品里嵌入一个提示窗口，边用边迭代，规格留在脑子里。Thariq 回复说，做无法简短描述的原创工作时（例如找安全漏洞、把代码库转成 Rust），应该预期要写下更多关于自己想要什么的内容。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是个人经验，不是实验结论。两种做法的分歧在于需求是否能事先说清；Thariq 的补充说明了适用条件。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 帖子很短，连同回复一起看，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ThePrimeagen/status/2132227433277349985" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-3">
+    <h3 class="item-title"><a href="https://huggingface.co/blog/training-swarms-part-2" target="_blank" rel="noopener">Hugging Face《Swarms, Solos, Messageboards, and Artifactory》：同等生成预算下，只转发事实的共享留言板让 4 个 Qwen3-4B Agent 比独立投票多解出 10 题；即使所有 Agent 看到同样的线索也有提升</a></h3>
+    <p class="item-meta">Hugging Face 博客 Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?（Published December 11, 2026） · 原文 约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>多个 Agent 互相通信要花 token。作者问：在相同生成预算下，共享信息是否比各自作答再投票更好？</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>使用 HiddenBench：所有 Agent 都看到指向一个似是而非错误答案的线索，每个 Agent 另有不同的私有证据。比较三种花同样 token 的方式：一个 Agent 用完全部预算；4 个 Agent 独立作答后多数投票；4 个 Agent 先往共享留言板转发事实再投票。模型为四位量化的 Qwen3-4B-Instruct-2507，60 道留出题。另设「隐藏留言板」对照：Agent 做同样的转发决定，但看不到送达的留言板。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span>线索分开时，在较大预算下，可见留言板比独立投票多解出 10 题（60 题中），即高 16.7 个百分点，配对 95% 区间为 +3.3 到 +30.0。线索共享时，留言板没有传递任何新事实，但团队仍解出 29 题，比独立投票多 11 题；隐藏留言板后降到 17 题。作者的解释是：线索分开时，转发能补上缺失的事实；线索共享时，转发能让 Agent 重新注意到它已经看到的线索。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>只用了一个 4B 模型和一个基准，Agent 之间的通信被限制为每次最多转发一条线索。文章引用的 He 等人研究也显示，当所有 Agent 看到相同信息时，辩论、留言板和协调者在六个基准上的得分不高于同等 token 的独立投票。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>附带可在笔记本上运行的脚本，适合动手验证。结论的适用范围有限，但「限制共享内容为事实、不传观点」这一点有参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读「What did communication achieve?」和结论即可，约 5 分钟；想复现再看实操部分。</p>
+    <p class="item-sources">
+      <a class="src" href="https://huggingface.co/blog/training-swarms-part-2" target="_blank" rel="noopener">Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? <span style="opacity:.65">(huggingface.co)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">产品方向收录 Cognition 的 Devin Outposts。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://x.com/cognition/status/2131434978521055640" target="_blank" rel="noopener">Cognition Devin Outposts：云端的 Devin Bots 可以在用户自己的机器上运行会话，包括笔记本、GPU、Modal 容器</a></h3>
+    <p class="item-meta">Cognition 官方帖 这里（2026 年 12 月 12 日 01:04，Asia/Shanghai） · 原文 帖子约 1 分钟；文档约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Cognition 称，原本运行在云端的 Devin Bots 现在可以控制用户自己的机器，「你的笔记本、一块 GPU、一个 Modal 容器，甚至你的 Roomba」，让 Bot 设置一个 outpost 即可。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这让云端 Agent 能访问本地文件、专用硬件或内网环境。相应地，能给共享 Bot 发消息的人也就能指挥它使用这些机器，使用时应限制共享范围，并用专门的隔离机器。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看文档概览即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/cognition/status/2131434978521055640" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://docs.devin.ai/cloud/outposts/overview" target="_blank" rel="noopener">Devin Outposts: self-hosted infrastructure <span style="opacity:.65">(docs.devin.ai)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">周末 X 上的 AI 讨论几乎都围绕 GPT-6.3 Astra：OpenAI 官方发布帖是本窗口互动最高的 AI 帖子。<strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2131466959531442389" target="_blank" rel="noopener">GPT-6.3 Astra 发布</a>12 月 12 日 03:11（Asia/Shanghai），点赞约 90,900，书签约 22,400。点评：<span class="tag tag-ok">官方</span>帖子说发布视频也是 GPT-6.3 Astra 做的。内容见第 1 节。<strong>OpenAI CEO Sam Altman</strong> · <a href="https://x.com/sama/status/2131470192236515461" target="_blank" rel="noopener">GPT-6.3 Astra is here! Please forgive us for the last model.</a>12 月 12 日 03:24（Asia/Shanghai），点赞约 58,700，书签约 6,900。点评：<span class="tag tag-ok">官方</span><span class="tag-q">本人说法</span>直接回应了 GPT-6.2 Astra 发布后的负面反馈。<strong>OpenAI 总裁 Greg Brockman</strong> · <a href="https://x.com/gdb/status/2131686169880809662" target="_blank" rel="noopener">software is becoming disposable, and taste is becoming the moat</a>12 月 12 日 17:42（Asia/Shanghai），点赞约 21,600，书签约 3,500。点评：<span class="tag tag-guess">评论</span>一句话观点：AI 让写软件变便宜后，判断哪个版本合适的品味更重要。<strong>Thariq（Anthropic）</strong> · <a href="https://x.com/trq212/status/2131482656366121032" target="_blank" rel="noopener">录一段在白板上画原型、同时讲解用户流程的视频，Astra 把它做成了可交互原型</a>12 月 12 日 04:14（Asia/Shanghai），点赞约 6,500，书签约 1,000。点评：<span class="tag tag-tip">第三方</span><span class="tag-q">本人实测</span>原生视频理解带来的新用法。<strong>Artificial Analysis</strong> · <a href="https://x.com/ArtificialAnlys/status/2131467789378683090" target="_blank" rel="noopener">GPT-6.3 Astra 在智能指数排第 2，每任务成本约为 Claude Fable 5.2 的四分之一</a>12 月 12 日 03:14（Asia/Shanghai），点赞约 3,000。点评：<span class="tag tag-tip">第三方</span>内容见第 1 节。<strong>Simon Willison（独立开发者、Datasette 作者）</strong> · <a href="https://x.com/simonw/status/2131886021113713028" target="_blank" rel="noopener">6.2 在 11 月 17 日发布，6.3 在 12 月 11 日发布，相隔三周半</a>12 月 13 日 06:56（Asia/Shanghai），点赞约 2,000。点评：<span class="tag tag-guess">评论</span>他觉得 6.3 比 6.2 提升巨大，询问是否有可信的分析解释 OpenAI 如何在不到一个月内做到。<strong>Thariq（Anthropic）</strong> · <a href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener">复杂新项目：先写规格、做交互原型，再分块实现</a>12 月 14 日 03:52（Asia/Shanghai），点赞约 9,800，书签超过 10,000。点评：<span class="tag tag-tip">第三方</span><span class="tag-q">本人经验</span>书签多于点赞，说明很多人把它当作可复用的做法保存。内容见第 6 节。<strong>Wharton 教授 Ethan Mollick</strong> · <a href="https://x.com/emollick/status/2132220571727618099" target="_blank" rel="noopener">让 GPT-6.3 Astra 遍历 1,012 个 NAICS 行业，设想 AI 如何改变它们</a>12 月 14 日 05:06（Asia/Shanghai），点赞约 750，书签约 1,000。点评：<span class="tag tag-tip">第三方</span><span class="tag-q">本人实测</span>他在后续帖中说 AI 写了 300,439 字，有些答案很傻，但也有不少有启发性；这些数字是他本人的说法。<strong>AI at Meta 官方</strong> · <a href="https://x.com/AIatMeta/status/2131450635992412449" target="_blank" rel="noopener">发布 PSIVal</a>12 月 12 日 02:06（Asia/Shanghai），点赞约 540。点评：<span class="tag tag-ok">官方</span>内容见第 2 节。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>能力进展</td><td>GPT-6.3 Astra 原生理解音视频，AA 智能指数 64；OpenAI 12 篇数学手稿含扩展黎曼猜想证明，独立 Lean 检查通过</td></tr>
+      <tr><td>个人 Agent 与记忆</td><td>PSIVal：最强 Muse 平均通过 27.6%，5 次全过的场景 5.4%；Activation Contexts 把信息直接写入模型内部表示；Revision-Ready Memory 显示回忆好不等于能修改</td></tr>
+      <tr><td>RSI</td><td>ErrorBook-RSI：自我改进会带来附带退步，用两本账分别记录退步与进步</td></tr>
+      <tr><td>世界 / 具身</td><td>World Labs Atlas 上线 Darkroom 和 Splat Lens；AA-Robotics 上 GPT-6.3 Astra 得 96 分</td></tr>
+      <tr><td>视频生成</td><td>匿名 Kung Fu Santa Preview 登顶 AA 图生视频榜（1175）；Kling 4.5 Preview 提前内测</td></tr>
+      <tr><td>用法</td><td>persistent mode 以 24 小时截止时间代替推理强度；Thariq 建议复杂项目先写规格、做原型、分块实现；HF 实验显示只转发事实的留言板有帮助</td></tr>
+      <tr><td>评测落地</td><td>Devin Outposts 让云端 Bot 在用户自己的机器上运行</td></tr>
+      <tr><td>X 热点</td><td>GPT-6.3 Astra 发布帖点赞约 9 万；Brockman「品味成为护城河」；Thariq 规格帖书签超过点赞</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 关注模型能力的读者，可以先看 GPT-6.3 Astra 发布页的音视频部分和 AA 文章的弱项；关注数学的读者，先看 Sutherland 页面开头关于「陈述是否表达论文主张」的说明。关注个人 Agent 的读者，建议读 PSIVal 的三个场景和「判断失败」一节，再看 Activation Contexts 的图 1。关注 Agent 用法的读者，可以读 persistent reasoning 文档中关于截止时间的规则，以及 Thariq 的规格帖和回复。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-14 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
