@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-15</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="个人 Agent 侧，OpenAI 发布 Skydive：在 macOS 版 ChatGPT 桌面应用中用语音或文字实时操作电脑，响应速度是原有 computer use 的 17 倍（Fastest 档 26 倍）；Google 推出新的 Gemini agent，在一个连续对话线程里主动整理邮件和日程、在后台办杂事。RSI 侧，DeepSeek 更新 DeepSeek-V4.1-Flash-1214 并以「Building towards recursive self-improvement」为题公布内部 RSI 基准；OpenAI 发文称不追求完全的递归自我改进，要把 RSI 置于人类主导之下。视频侧，上周匿名登顶 Artificial Analysis 榜单的 Kung Fu Santa Preview 被 PixVerse 认领为 PixVerse V7。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-15</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-15">截至 2026 年 12 月 15 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 15 日上午（CST）</strong>，覆盖 12 月 14 日上午上一期之后约 24 小时。arXiv 当前最新的新论文列表是 12 月 14 日（周一）批次，上一期写作时尚未覆盖。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、API 文档、模型卡、预印本、独立评测榜单；X 用于选题与发帖人观点（关注名单账号的近期发言 + 当天热门讨论），均附原帖。链接已逐一核对；Perplexity 研究博客从本机访问时返回 403（Cloudflare 校验页），改以其官方 X 帖和多家转述为据。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测、转述或他人实测，<span class="tag tag-guess">评论</span><span class="tag tag-guess">推测</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 11 条正文、8 个板块。主线有三条。一条是个人 Agent 的交互方式</span><span>Skydive 把 computer use 从「截图—思考—操作」的回合制改成持续看屏幕的实时协作，Gemini agent 则把主动提醒和后台办事放进一个连续线程。一条是 RSI 的两种表态：DeepSeek 公开说在「building towards」递归自我改进并给出内部基准，OpenAI 则明确说不追求完全 RSI。一条是视频榜单：匿名模型身份揭晓，今天 12 月 15 日是 PixVerse V7 的公布发布日。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">OpenAI Skydive：在 macOS 版 ChatGPT 桌面应用中用语音或文字实时操作电脑；响应速度是原有 computer use 的 17 倍（Fastest 档 26 倍）；OSWorld 2.1 上准确率相近，每题约 2 分钟，此前约 11 分钟</a></li><li><a href="#s1-2">Google 新 Gemini agent：在一个连续对话线程里处理问答、计划和后台杂事；每天早上给摘要，平时只在值得时主动提醒；新 Gemini agent 先在美国、加拿大、澳大利亚、韩国免费推出，Gemini Live 的 Agent 能力全球推出</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">DeepSeek-V4.1-Flash-1214：「Building towards recursive self-improvement」；内部 RSI-Infra 基准从上一版的 41.5% 升到 48.1%；昇腾 kernel 基准从 50.0% 升到 65.3%，生成速度是上一版的 3.57 倍</a></li><li><a href="#s2-2">OpenAI《Preserving human understanding in the age of superintelligence》：明确「不追求完全的递归自我改进」；把名为 RSI 的研究团队改名为 Research Intelligence；提出用「理解差距」的度量决定何时放慢或暂停</a></li><li><a href="#s2-3">RSI-Compass（Hypervolve）：把自我改进分成三层评测，并用成对的近迁移任务区分「学会了方法」和「过拟合」；外层自我改进在 15 个近迁移情形中有 13 个正向迁移，但激进的结构化搜索在目标模型变大时出现负迁移</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">DeepSeek-V4.1-Flash-1214：Terminal-Bench 4.1 从上一版的 39.2 升到 61.1，OSWorld V2.1 从 74.9 升到 83.3；并行工具调用缩短端到端时间；MIT 许可证开源，API 价格不变；Arena 称其为 Code Arena: WebDev 开源模型第一</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">WorldMemory：让机器人世界动作模型同时学会「回忆过去」和「预测未来」；四个真实机械臂任务平均成功率 70.83%，比最强基线 π0.6-Mem 高 30 个百分点</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">PixVerse 认领 Kung Fu Santa Preview 即 PixVerse V7，公布 12 月 15 日发布；今天 Artificial Analysis 带音频文生视频榜 PixVerse V7 第一（Elo 1209），图生视频榜 HappyWan 与 PixVerse V7 同为 1186</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Perplexity《Collaboration beats routing》：Gemini 4 Neon 主导、把子任务交给 DeepSeek-V4.1-Flash，三个 Agent 基准平均 53.1%、每任务 3.32 美元；比只用这两个模型的两个路由器高约 12 分，成本不到一半</a></li><li><a href="#s6-2">Devin Outcomes：给 Devin Bot 一个可度量的目标和预算，由它自己决定先做什么；Cognition 称一个 Bot 当天找出每年约 800 万美元的潜在 Datadog 节省，CI Bot 几周内把构建中位时间从 13 分钟降到 4 分钟</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">LangChain：把 LangSmith Chat 与 LangSmith Engine 合并为常驻 Agent；61 个来自真实使用的评测任务支撑一个月内的重写；在 Slack 中每一轮都以提问者身份运行，同一线程下每人一个独立会话</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">个人 Agent 方向今天有两家大厂的产品发布：OpenAI 的 Skydive 和 Google 的新 Gemini agent。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">OpenAI Skydive：在 macOS 版 ChatGPT 桌面应用中用语音或文字实时操作电脑；响应速度是原有 computer use 的 17 倍（Fastest 档 26 倍）；OSWorld 2.1 上准确率相近，每题约 2 分钟，此前约 11 分钟</a></h3>
+    <p class="item-meta">OpenAI Meet Skydive（December 14, 2026） · 原文 约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>OpenAI 发布 Skydive，称为「把语言变成操作」的电脑界面：用说话或打字告诉它要做什么，它在屏幕上点击、输入、在应用之间切换，用户可以看着它工作、随时用语音或文字插话改变方向。它还能在屏幕上叠加文字、圈画和标注，例如教用户在修图软件里使用图层蒙版时圈出该点哪里。目前只在 macOS 版 ChatGPT 桌面应用提供，面向欧洲经济区、英国、瑞士以外的 Pro 用户，以及全球 Business Premium 用户；OpenAI 说 Windows 版会尽快推出。</p><p><strong class="runin">速度数字。</strong> <span class="tag tag-ok">官方</span>测量「模型看到新信息并据此点击」的响应时间，Skydive 默认档比同一模型在原有 ChatGPT computer use 中（GPT-6.1 Terra，Fast 档）快 17 倍，Fastest 档快 26 倍。在桌面任务基准 OSWorld 2.1 上，准确率与同一模型在原有 computer use 中相近，但每题约 2 分钟，此前约 11 分钟，快 5 倍以上；OpenAI 给出的人类每题中位用时为 1.6 小时。</p><p><strong class="runin">怎么做快的。</strong> <span class="tag tag-ok">官方</span>过去的 computer use 是循环：请求截图、把截图发给模型、操作后再请求新截图。Skydive 改为持续发送整个桌面的实时视频流，模型在操作执行期间也能看到屏幕；语音直接以音频 token 流进入模型。OpenAI 说这使得模型能感知时间的流逝。</p><p><strong class="runin">安全与额度。</strong> <span class="tag tag-ok">官方</span>安全系统实时检查 Skydive 将要说或做的事，可以在动作发生前拦截。屏幕图像、视频和麦克风音频在 Skydive 应用中不作保存；如果安全检查发现问题，可能保留提示或语音的文字稿、屏幕内容的文字摘要和操作记录。用户移动鼠标即可接管，Skydive 总是优先用户输入；发送消息、永久删除文件等操作前会暂停几秒请用户确认。用量从现有 ChatGPT 和 Codex 额度中扣：如果全部额度都用于 Skydive，Pro 100 每周 5 小时、Pro 200 每周 10 小时、Pro 500 默认档每周 25 小时、Pro 500 Fastest 档每周 2.7 小时、Business Premium 每周 5 小时。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">官方</span>Skydive 仍要等待应用和网页响应，页面加载慢会限制速度；部分应用本身限制操作速度。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>今天 X 上互动最高的 AI 帖子就是 Skydive 发布帖（点赞约 6.5 万）。对做 Agent 的读者，值得注意的是输入形式的变化：从按需截图变成持续视频流，这和 12 月 11 日 GPT-6.3 Astra 原生理解视频是同一方向的能力。准确率「相近」意味着快主要来自工程和推理链路，而不是任务成功率提高。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读「How we built this」和「Limitations」即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">Meet Skydive <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2132557293476823050" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/OpenAIDevs/status/2132559140262416852" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Google 新 Gemini agent：在一个连续对话线程里处理问答、计划和后台杂事；每天早上给摘要，平时只在值得时主动提醒；新 Gemini agent 先在美国、加拿大、澳大利亚、韩国免费推出，Gemini Live 的 Agent 能力全球推出</a></h3>
+    <p class="item-meta">Google 博客 Meet the new Gemini agent, built to stay steps ahead · 原文 两篇各约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">连续线程。</strong> <span class="tag tag-ok">官方</span>Google 在 Gemini 应用中新增「Agent」标签页：简短提问、长期计划和后台杂事放在同一个连续对话里，不再每次从头开始或切换模式。例如问博物馆几点开门，接着把买票交给它，然后去做别的事。覆盖 Android、iOS、网页、macOS 和 Windows。</p><p><strong class="runin">主动提醒。</strong> <span class="tag tag-ok">官方</span>每天早上给出一份摘要，汇总优先事项、日程冲突和收件箱、日历中的重要更新。一天中其余时间保持安静，只在值得时提醒：逾期前标出未付账单、发现重复预订、提示需要回复的紧急邮件、发现未完成的待办。用户可以用自然语言告诉它关注哪些更新。</p><p><strong class="runin">能做什么。</strong> <span class="tag tag-ok">官方</span>把邮件中的截止日期放进 Google 日历，在 Gmail 中起草回复，在网上比较价格；经用户许可后，可通过 Google Password Manager 登录网站而不暴露密码；可以替用户给商家打电话并在聊天中给出摘要（仅美国、加拿大、澳大利亚、新西兰）；可以监控商品降价并用 Google Pay 结账（仅美国）。发送消息、完成购买等重要操作需要语音或一次点击确认。后台网页操作在 Google Cloud Agent Compute Engine 的硬件隔离虚拟机中运行。</p><p><strong class="runin">Gemini Live。</strong> <span class="tag tag-ok">官方</span>由新的 Gemini 4 Live 模型驱动，可在 Android 和 iOS 上边说话边并行处理多个请求，中途打断或改方向；可以打开摄像头或共享屏幕，把看到的东西整理进 Google Sheets 或 Docs；挂断或锁屏后继续完成任务，完成后发通知。全球免费推出，支持 70 多种语言，英国和欧洲经济区除外。Google 称过去六个月 Gemini Live 的日活翻倍，语音回复速度提高 30% 以上。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>与 12 月 11 日结束研究预览的 Claude Duet 类似，都是主动式个人 Agent：查看邮件和日历、在值得时提醒。区别在于 Gemini agent 把问答、主动提醒和后台办事合并到一个线程，并免费提供。Google 没有公布任务完成率等评测数字。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读 Gemini agent 一文的「Introducing the new Gemini agent」和可用性部分即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Meet the new Gemini agent, built to stay steps ahead <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" target="_blank" rel="noopener">The biggest upgrade to Gemini Live yet <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://x.com/demishassabis/status/2132537798754267231" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">RSI 方向今天有两家实验室的公开表态方向不同：DeepSeek 说在「building towards」递归自我改进，OpenAI 说不追求完全 RSI。另收一篇 RSI 评测框架论文。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://x.com/deepseek_ai/status/2132452704144458070" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214：「Building towards recursive self-improvement」；内部 RSI-Infra 基准从上一版的 41.5% 升到 48.1%；昇腾 kernel 基准从 50.0% 升到 65.3%，生成速度是上一版的 3.57 倍</a></h3>
+    <p class="item-meta">DeepSeek 官方帖 Building towards recursive self-improvement（2026 年 12 月 14 日 20:28，Asia/Shanghai） · 原文 帖子约 1 分钟，附图一张</p>
+    <div class="item-body"><p><strong class="runin">官方说法。</strong> <span class="tag tag-ok">官方</span>DeepSeek 在发布串第 4 条写道：V4.1-Flash-1214 增强了自身训练所需的关键能力，包括 kernel 开发和框架设计。为此建了两个内部基准：Internal-RSI-Infra-Bench 覆盖分布式并行与通信、RL 基础设施、Agent harness 开发、容错存储，以及大规模集群的故障诊断和性能排查；Internal-Ascend-Kernel-Bench 专门评测为昇腾 950DT 加速器编写复杂 kernel 的能力。</p><p><strong class="runin">附图数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">附图</span>Internal-RSI-Infra-Bench 的 Pass@1：DeepSeek-V4-Pro 28.8%，V4.1-Flash-1017 41.5%，V4.1-Flash-1214 48.1%。Internal-Ascend-Kernel-Bench：V4-Pro 6.7%，1017 50.0%，1214 65.3%；几何平均加速比（相对 1017）V4-Pro 0.73 倍、1214 3.57 倍。</p><p><strong class="runin">外界反应。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">评论</span>elvis 认为这对开源模型的 RSI 是「比看上去更大的事」：开源模型帮助构建更好的开源模型，可能加速整个生态。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>两个基准都是内部的，题目、评分方式和 harness 未公开，无法独立复核，也不能与其他实验室的内部评测直接比较。「Building towards」说明的是方向，不是已经实现闭环的自我改进。与下面 OpenAI 的表态对照，可以看到不同实验室对 RSI 的公开立场差异。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 帖子和附图 1 分钟，了解即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/deepseek_ai/status/2132452704144458070" target="_blank" rel="noopener">Building towards recursive self-improvement <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/omarsar0/status/2132502176811438256" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">OpenAI《Preserving human understanding in the age of superintelligence》：明确「不追求完全的递归自我改进」；把名为 RSI 的研究团队改名为 Research Intelligence；提出用「理解差距」的度量决定何时放慢或暂停</a></h3>
+    <p class="item-meta">OpenAI Preserving human understanding in the age of superintelligence（December 14, 2026，作者 Kai Chen（Head of Alignment）及 OpenAI） · 原文 约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>OpenAI 认为，把越来越重要的决定交给模型会带来竞争优势，但委托可能变成依赖，削弱人独立判断的能力。因此「保持人的理解」应成为明确目标，即使这意味着进展更慢、系统效率更低。</p><p><strong class="runin">对 RSI 的定义。</strong> <span class="tag tag-ok">官方</span>文章把「完全的递归自我改进」定义为一个封闭的开发循环：AI 系统设计、训练并使用下一代模型，而没有人评估研究、决定采用或扩大哪些结果。在人类设定并审核的范围内自动化实验或合成数据生成，本身不构成完全 RSI。OpenAI 写道：「我们不追求完全的递归自我改进」，并把一个名为 RSI 的研究团队改名为 Research Intelligence，理由是原名引起了误解。</p><p><strong class="runin">三项做法。</strong> <span class="tag tag-ok">官方</span>一是投资保持和增强人类理解的研究方向：弱监督训练、可理解性与沟通、测试时计算的透明扩展、可解释性与监控、研究监督工具；文章承认内部已经在为模型产出冗长、难以评估的文字和产物而困扰。二是通过人类问责激励理解：安全论证（safety case）的负责人必须能解释证据为何支持其判断。三是让 RSI 处于人类主导之下：在把某种方法纳入大规模训练之前，由人类研究负责人提交实验证据，并回答相关领域研究者的提问；训练或部署决定也要有经人审核的安全论证支持。</p><p><strong class="runin">未解决的问题。</strong> <span class="tag tag-ok">官方</span>需要谁的理解、如何在研究自动化后培养新研究者的独立判断、理解如何转化为影响决策的能力。OpenAI 说需要衡量 AI 能产出什么与人能理解或可靠验证什么之间差距的基准，这些度量应决定何时必须放慢或暂停，但如何转化为具体限制仍是开放问题。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是一份立场与治理说明，没有给出新的度量数字。可长期记录的是它对「完全 RSI」的定义和「不追求」的表态，以及把人类理解作为放慢依据的提法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读「3. We intend to keep recursive self-improvement (RSI) under human direction」一节，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">Preserving human understanding in the age of superintelligence <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2132612939320553826" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18769" target="_blank" rel="noopener">RSI-Compass（Hypervolve）：把自我改进分成三层评测，并用成对的近迁移任务区分「学会了方法」和「过拟合」；外层自我改进在 15 个近迁移情形中有 13 个正向迁移，但激进的结构化搜索在目标模型变大时出现负迁移</a></h3>
+    <p class="item-meta">arXiv RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement（技术报告，v1 提交于 2026 年 12 月 11 日） · 原文 约 40 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：让 Agent 改进一个后训练流程，它在这个任务上分数提高了，但换到同领域的另一个任务时可能反而变差。现有自主科研基准固定 Agent、只看单个任务结果；自我进化基准则用短而简单的任务，不检验收益是否能迁移或累积。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>RSI-Compass 把「改进了几轮」和「收益能推广多远」分开。Tier 0 是冻结研究系统做基线科研；Tier 1 是单轮自我改进；Tier 2 是在留出任务上检验递归加速的受控协议。每个进化任务配一个同领域的近迁移任务，例如在 PostTrain-GradeMath 上进化、在 PostTrain-CompMath 上测迁移。v0.1 有 10 个长程科研任务，分属 5 个成对家族，覆盖模型后训练、多模态训练配方、Agent harness 工程和 AI for science，使用容器化验证和独立的策略审计。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>Tier 0 评测 6 个前沿研究系统：Gemini 4 Neon 在 10 个任务中的 6 个领先，GPT-6.2 Sol 领先 PostTrain-CompMath，Opus 5.5 领先 DualBrain-Web，DeepSeek V4.1 Flash 1017 领先两个 AI4S 生物分析 harness 优化任务。Tier 1 从中等水平的基础系统出发，外层进化在 10/10 次运行中提高了本任务成绩（最多 +15.55 分），15 个近迁移情形中 13 个正向（最多 +11.89 Spearman 分），常能追上或超过更强的静态前沿系统。失败模式：激进的结构化搜索在多模态目标模型变大时造成 −2.82 到 −5.59 分的负迁移；与环境强耦合的 harness 任务上，本任务收益在环境改变后明显衰减，例如生物分析 harness 从 +13.33～+15.55 降到 +1.58～+1.84。作者比较了把改进写成文本技能和改写 harness 代码两种方式，前者在一个迁移任务上是唯一正向的（+3.60）。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>v0.1 只有 10 个任务，Tier 2 的递归加速结果在摘要中没有给出数字；进化从中等水平系统出发，结论不一定适用于最强系统。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>与 12 月 10 日的 RSI-Exam、12 月 14 日的 ErrorBook-RSI 一致：自我改进的收益不稳定，本任务涨分不等于能迁移。这篇的价值在于用成对任务把「迁移」变成可测指标，适合关注技能级自我改进评测的读者参考其成对设计。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和两个失败模式小节即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.18769" target="_blank" rel="noopener">RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">能力方向最大的发布是 DeepSeek-V4.1-Flash-1214，重点是 Agent 和电脑操作能力。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://api-docs.deepseek.com/updates" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214：Terminal-Bench 4.1 从上一版的 39.2 升到 61.1，OSWorld V2.1 从 74.9 升到 83.3；并行工具调用缩短端到端时间；MIT 许可证开源，API 价格不变；Arena 称其为 Code Arena: WebDev 开源模型第一</a></h3>
+    <p class="item-meta">DeepSeek API 文档 Change Log（Date: 2026-12-14） · 原文 更新说明约 2 分钟；模型卡约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>DeepSeek 把 V4.1 Flash 更新为 V4.1-Flash-1214，重点增强面向长程复杂任务的 Agent 能力，已在网页、App 和 API 上线，API 调用方式和价格不变，继续使用 <code>deepseek-flash</code>。文档称 V4.1 Flash 由 NVIDIA 和昇腾 950DT GPU 联合训练。权重以 MIT 许可证在 Hugging Face 和 ModelScope 发布。</p><p><strong class="runin">官方自报数字。</strong> <span class="tag tag-ok">官方</span>与 1017 版相比：Terminal-Bench 4.1 从 39.2 到 61.1，Terminal-Bench Science 0.1 从 11.3 到 46.5，SWE-sweep 从 4.9 到 13.1，OSWorld V2.1 从 74.9 到 83.3，THU-ResearchMath 从 42.7 到 65.7。对照模型中，Kimi K3.1 Pro 在 Terminal-Bench 4.1 上为 68.2，Claude Opus 5.5 为 66.4；OSWorld V2.1 上 Claude Opus 5.5 为 87.2。编码 Agent 分数使用 Claude Code harness 测得；OSWorld 使用官方离线子集（82 个不能联网的任务）。</p><p><strong class="runin">变化点。</strong> <span class="tag tag-ok">官方</span>在总输出长度与上一版相近的情况下，用并行工具调用减少等待工具结果的次数，缩短端到端任务时间。电脑操作能力提升：配合 Agent harness、获得权限和明确指令后，模型可在后台读取屏幕并完成一系列操作，支持 DeepSeek Harness、Codex、Claude Code、OpenCode。从零构建完整项目的能力也有提升，包括 3D 建模和从视频重建动态场景。</p><p><strong class="runin">独立评测与用量。</strong> <span class="tag tag-tip">第三方</span>Arena 称 DeepSeek-V4.1-Flash-20261214（Max）以 1701 分成为 Code Arena: WebDev 的开源模型第一，比此前第一的 Kimi K3.1 Pro（Max）高 19 分，比 1017 版的 1656 分高 45 分；在总榜上与 Gemini Hydrogen 并列第 17。<span class="tag tag-tip">第三方</span>OpenRouter 称该模型上线 9 小时即创纪录，12 小时处理 2 万亿 token，是此前所有付费模型上线的 5 倍以上。<span class="tag tag-tip">第三方</span><span class="tag-q">评论</span>Sebastian Raschka 指出这次升级不是架构变化，「别人会叫它 V4.2」。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>自报数字显示提升集中在 Agent 和电脑操作任务，但在 Terminal-Bench Science 和研究级数学上仍明显落后 GPT 6.2 Sol 和 Claude Opus 5.5。同一天 OpenAI Skydive 和 DeepSeek 的电脑操作更新都指向「让模型操作电脑」，一个在产品层提速，一个在开源模型层提分。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看模型卡的表格和脚注即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://api-docs.deepseek.com/updates" target="_blank" rel="noopener">Change Log <span style="opacity:.65">(api-docs.deepseek.com)</span></a>
+      <a class="src" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://x.com/deepseek_ai/status/2132452693746864478" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/arena/status/2132634259651498300" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">具身方向没有重大发布。收录一篇给机器人世界动作模型加记忆的论文。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.18403" target="_blank" rel="noopener">WorldMemory：让机器人世界动作模型同时学会「回忆过去」和「预测未来」；四个真实机械臂任务平均成功率 70.83%，比最强基线 π0.6-Mem 高 30 个百分点</a></h3>
+    <p class="item-meta">arXiv WorldMemory: Unifying Recall and Prediction in World Action Models（v1 提交于 2026 年 12 月 11 日） · 原文 约 40 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：桌上几个杯子，其中一个下面藏着积木；机器人要在之后把积木放回原处，就必须记住当初是哪个杯子盖着它。几乎相同的场景，可能因为之前发生的事而需要不同动作。世界动作模型（WAM）在生成动作的同时预测动作会怎样改变场景，但在中间步骤里即使预测准确、动作正确，也可能没保住后面决策需要的信息。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>WorldMemory 用一个视觉扩散 Transformer（World DiT）同时负责回忆历史和预测未来。它根据当前观测递归更新记忆；训练时用同一份记忆预测未来场景，并重建过去不同时间点的视频片段，让过去的观测直接监督记忆更新，不需要人工标注「该记住什么」。作者用约 3,500 小时的机器人操作轨迹做记忆预训练。推理时只读取固定数量的记忆 token，处理历史的单次决策成本不随轨迹变长。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>RMBench 成功率 86.67%，比最强基线 MemoryWAM 高 3.67 个百分点；RoboMemArena 完整任务成功率 82.46%，比最强基线 Astra（Codex）高 15.15 个百分点。不做记忆预训练时，完整任务成功率仍比 Astra 高 8.54 个百分点。四个真实任务平均 70.83%，比 π0.6-Mem 高 30 个百分点；差距最大的一项为 63.33% 对 23.33%。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>真实任务只有四个，且都是需要记住先前状态的桌面操作；基线分数部分来自原报告，比较条件需要看论文表格脚注。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>思路清楚：把「记住过去」当作世界模型要建模的一部分，并用重建过去片段作为记忆的监督信号。真实任务上的大幅领先值得注意，但规模较小。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和图 1 即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.18403" target="_blank" rel="noopener">WorldMemory: Unifying Recall and Prediction in World Action Models <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">视频方向的主要变化是匿名模型身份揭晓；Kling 4.5 Preview 上线第三方平台并公布了价格。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://x.com/PixVerse/status/2132483655503417600" target="_blank" rel="noopener">PixVerse 认领 Kung Fu Santa Preview 即 PixVerse V7，公布 12 月 15 日发布；今天 Artificial Analysis 带音频文生视频榜 PixVerse V7 第一（Elo 1209），图生视频榜 HappyWan 与 PixVerse V7 同为 1186</a></h3>
+    <p class="item-meta">PixVerse 官方帖 认领 Kung Fu Santa Preview（2026 年 12 月 14 日 22:31，Asia/Shanghai）、预告帖（12 月 14 日 22:01） · 原文 帖子各约 1 分钟；榜单各约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">身份揭晓。</strong> <span class="tag tag-ok">官方</span>PixVerse 发帖：「你可能看到 Kung Fu Santa 这周登上了 Artificial Analysis 榜首。（我们看到了你们的猜测。）是的，是我们做的。PixVerse V7 将于 12 月 15 日发布。」前一条预告帖称它在带音频的文生视频榜排第一、在图生视频榜并列最高 Elo。上一期记录时该模型发布方未公开，价格栏为 Coming soon。</p><p><strong class="runin">今天榜单。</strong> <span class="tag tag-tip">第三方</span>带音频文生视频榜前五：PixVerse V7 1209（95% 区间 1196–1222），HappyWan 1197，Agnes Video 3.0 Preview 1173，Utopai X 1172，Wan 3.0 1170。图生视频榜前五：HappyWan 1186，PixVerse V7 1186，Dreamina Seedance 2.5 1158，MAGI-2 1156，Utopai X 1149；前两名区间重叠。无声文生视频和无声图生视频榜上 HappyWan 均排第一。榜单列出 PixVerse V7 每分钟 8.45 美元，HappyWan 每分钟 12.00 美元。</p><p><strong class="runin">规格。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">预发布信息</span>PixVerse 团队在 Product Hunt 上介绍 V7：一次生成最长 60 秒、2K 的带原生音频视频；可在提示中加时间戳来引导对白、运镜、剪辑和视觉效果；可用分镜、配乐或已有素材作为参考。截至今天上午，PixVerse 官方 X 账号尚未发布 V7 的正式发布帖；官方 API 文档中也未看到 V7 的模型 ID 和价格。</p><p><strong class="runin">其他视频动态。</strong> <span class="tag tag-ok">官方</span>可灵发布一条用 Kling 4.5 Preview 一次生成的 45 秒连续镜头，并称订阅用户在发布周最多可省 50%；480p 草稿每秒 0.014 美元起，1080p 每秒 0.072 美元起（<a href="https://x.com/Kling_ai/status/2132628290359742484" target="_blank" rel="noopener">可灵官方帖</a>，12 月 15 日 08:06）。<span class="tag tag-ok">官方</span>Pika 称 Kling 4.5 Preview 已上线其平台：45 秒生成、先用 480p 起草再以 1080p 完成（<a href="https://x.com/pika_labs/status/2132585411763634629" target="_blank" rel="noopener">Pika 帖</a>，12 月 15 日 05:15）。上一期记录时它处于提前内测阶段。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>匿名上榜再揭晓是一种发布方式：先在盲测榜上积累成绩，再公布身份。60 秒一次生成如果正式可用，对短剧类多镜头内容的制作流程有意义；实际可控性、价格和正式规格要等发布后的文档与实测。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看两条官方帖和榜单前五即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/PixVerse/status/2132483655503417600" target="_blank" rel="noopener">认领 Kung Fu Santa Preview <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/PixVerse/status/2132476077796962776" target="_blank" rel="noopener">预告帖 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/text-to-video" target="_blank" rel="noopener">AA-Video-T2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">AA-Video-I2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">用法方向收录 Perplexity 关于「强模型把子任务交给便宜模型」的研究，以及 Cognition 让 Devin Bot 长期负责一个可度量目标的产品。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://x.com/perplexity_ai/status/2132549608811421988" target="_blank" rel="noopener">Perplexity《Collaboration beats routing》：Gemini 4 Neon 主导、把子任务交给 DeepSeek-V4.1-Flash，三个 Agent 基准平均 53.1%、每任务 3.32 美元；比只用这两个模型的两个路由器高约 12 分，成本不到一半</a></h3>
+    <p class="item-meta">Perplexity 官方帖 这里（2026 年 12 月 15 日 02:53，Asia/Shanghai） · 原文 约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>常见做法是整任务路由：按任务把请求分给强而贵或弱而便宜的模型。Perplexity 指出两个问题：一是路由收益难测，常用的「事后最优」路由器会因为单次运行的噪声而高估收益；二是整个任务作为路由单位太粗，一个任务里只有部分步骤需要强模型。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>让强模型主导，在任务进行中把较简单的子任务交给便宜模型。实验用 Gemini 4 Neon 主导、DeepSeek-V4.1-Flash 协作，与限制在这两个模型上的 OpenRouter Auto Router 和 TypeSafe Jev Router 比较，基准为 WANDR v1.1、TerminalBench 4.1 和 TerminalBench Science 0.1，共 158 个任务。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">据转述</span>三个基准等权平均：Neon 主导 + DeepSeek 为 53.1%、每任务 3.32 美元；Neon 单独为 53.0%、6.32 美元；DeepSeek 单独为 19.3%、0.77 美元；Auto Router 为 41.4%、7.06 美元；Jev Router 为 40.9%、6.94 美元。协作比 Auto Router 高 11.7 分、成本为其 47%，比 Jev Router 高 12.2 分、成本为其 48%，与 Neon 单独使用基本持平（高 0.1 分）、成本为其 52%。Claude Opus 5.5 主导 DeepSeek 时也以相近幅度超过两个路由器。Perplexity 还总结了 harness 选择：让更强的模型主导；交接格式要匹配接收方的价格，接收方贵时用简短交接更省。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>结果来自 Perplexity 自家实验，对照的是两个托管路由器；路由器在长程 Agent 任务上的表现本身可能偏弱。原文页面本次未能直接打开。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>对做 Agent 系统的读者，这提供了一个省钱思路：不是在任务之间选模型，而是在任务内部按子任务分工。与 12 月 11 日 Hugging Face 关于多 Agent 通信的实验一样，关键在于交接什么内容。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，能打开原文时读实验设置和 harness 选择两节，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/perplexity_ai/status/2132549608811421988" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://www.perplexity.ai/hub/blog/collaboration-beats-routing" target="_blank" rel="noopener">Collaboration beats routing <span style="opacity:.65">(perplexity.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://devin.ai/blog/outcomes-and-budgets" target="_blank" rel="noopener">Devin Outcomes：给 Devin Bot 一个可度量的目标和预算，由它自己决定先做什么；Cognition 称一个 Bot 当天找出每年约 800 万美元的潜在 Datadog 节省，CI Bot 几周内把构建中位时间从 13 分钟降到 4 分钟</a></h3>
+    <p class="item-meta">Cognition 博客 Outcomes and Budgets（December 14, 2026） · 原文 博客约 7 分钟</p>
+    <div class="item-body"><p><strong class="runin">怎么用。</strong> <span class="tag tag-ok">官方</span>Outcome 是 Devin Bot 负责的可度量目标，可以是一次性目标（如把 CI 偶发失败率减半），也可以是持续目标（如保持在 2% 以下）。一个 Bot 同时只能有一个未完成的 Outcome。Bot 提出指标、基线、目标和预算，预算需管理员批准；预算分一次性总额和按月重置两种。开始改进前必须有已批准的预算。Max 和 Teams 计划可用，Enterprise 为私测。</p><p><strong class="runin">内部案例。</strong> <span class="tag tag-ok">官方</span>云成本：预算 450 ACU，Bot 当天找出 Datadog 账单上每年约 800 万美元的潜在节省，包括无人使用的指标、默认 debug 级别的生产日志、每次推理写六行重复日志，并与基础设施团队一起提交 PR。Devin Review 成本：预算 250 ACU，Bot 估计新设置让平均每次审查便宜 50%；它还试了加第二轮过滤，但测试分数下降，于是建议只上第一个改动。CI：每周 800 ACU，几周内合并数百个 PR，构建中位时间从 13 分钟降到 4 分钟，<code>main</code> 通过率从 80% 升到 96%。另一个 Bot 对 Devin 本身做 A/B 测试，使每任务计算量减少 28%。</p><p><strong class="runin">为什么要预算。</strong> <span class="tag tag-ok">官方</span>Cognition 说，没有预算时 Bot 无法判断一个想法值不值得做，要么第一个 PR 后就停，要么在收益递减时继续消耗；有预算时，它先做收益最高的修复，常规检查用较轻的模型。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>X 帖写的是「每年 780 万美元」，博客写的是「约 800 万美元的潜在年度节省」，都是预计值，不是已实现并审计的节省。所有数字来自 Cognition 自己的使用，没有独立核实。删日志降成本也有风险，Cognition 称 Bot 核实过没有仪表盘或告警依赖被删的日志。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读博客的三个案例即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://devin.ai/blog/outcomes-and-budgets" target="_blank" rel="noopener">Outcomes and Budgets <span style="opacity:.65">(devin.ai)</span></a>
+      <a class="src" href="https://docs.devin.ai/work-with-devin/bots/outcomes" target="_blank" rel="noopener">Devin Outcomes <span style="opacity:.65">(docs.devin.ai)</span></a>
+      <a class="src" href="https://x.com/cognition/status/2132539722706956389" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">产品方向收录 LangChain 把应用内助手改造成常驻 Agent 的工程记录。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank" rel="noopener">LangChain：把 LangSmith Chat 与 LangSmith Engine 合并为常驻 Agent；61 个来自真实使用的评测任务支撑一个月内的重写；在 Slack 中每一轮都以提问者身份运行，同一线程下每人一个独立会话</a></h3>
+    <p class="item-meta">LangChain 博客 How we rebuilt LangSmith Chat into a persistent agent（December 14, 2026） · 原文 约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">改了什么。</strong> <span class="tag tag-ok">官方</span>LangSmith Chat 原本是回答 Agent 追踪问题的聊天机器人。合并后的 Engine 可以设定目标并持续推进（扫描生产追踪、建议修改）、做持续分析和定期跟进、设置告警和仪表盘，并进入 Slack 与团队一起排查。</p><p><strong class="runin">评测。</strong> <span class="tag tag-ok">官方</span>改动包括从 TypeScript 到 Python 的整体重写，第一个 PR 有 5 万行。LangChain 用 61 个任务的评测集在一个月内完成改动：任务来自真实使用，包括用户输入、点击的建议提示和生产故障；每次尝试在独立沙箱中恢复固定快照的 LangSmith 后端，保证分数变化来自 Agent 而不是数据；评分同时看结果和过程，代码评估器检查 Engine 实际改了什么；每个任务配一个正确答案和一个看似合理的错误答案，检查必须先通过前者、判错后者。</p><p><strong class="runin">工具与权限。</strong> <span class="tag tag-ok">官方</span>工具来自 LangSmith MCP Server，延迟加载避免约 100 个工具 schema 每次调用增加约 2 万 token；Engine 可调用的工具接近原来的三倍，自己只维护 16 个，删掉约 24,700 行手写工具代码。在 Slack 中，Engine 没有自己的访问权限，每一轮都以发消息的人的身份运行。同一 Slack 线程下，按工作区、频道、线程和用户为每个人维护独立会话，避免权限较低的人接着权限较高的人的上下文继续。已在其中回复过的线程里，没有 @ 的回复先由一个小决策模型判断是否是对它说的；回复只通过一个显式的回复工具发出，另有一个保持沉默的工具。</p><p><strong class="runin">定时工作。</strong> <span class="tag tag-ok">官方</span>「5 分钟后再看」「每周一上午 9 点」等请求变成定时任务，绑定提问者和线程，以该人的身份运行；如果此人已失去权限，任务会自行删除并在线程中说明。没有新情况时不发报告。阈值类提醒改用告警规则，而不是定时唤醒模型。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是一份常驻 Agent 的工程清单：先建评测、工具统一放进 MCP、多人场景下按人隔离身份和会话、知道何时不说话。对构建团队内 Agent 的读者可以逐条对照。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读「Build evals from real usage」和「Act as the person asking」两节，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank" rel="noopener">How we rebuilt LangSmith Chat into a persistent agent <span style="opacity:.65">(langchain.com)</span></a>
+      <a class="src" href="https://x.com/LangChain/status/2132535604470841673" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">今天 X 上的 AI 讨论集中在 OpenAI Skydive、DeepSeek-V4.1-Flash-1214 和 Claude 小组件。以下互动数为 12 月 15 日上午查看时的约数。<strong>OpenAI 官方</strong> · <a href="https://x.com/OpenAI/status/2132557293476823050" target="_blank" rel="noopener">Skydive 发布：You speak. Skydive does.</a>12 月 15 日 03:24（Asia/Shanghai），点赞约 65,500，书签约 25,100。点评：<span class="tag tag-ok">官方</span>本窗口互动最高的 AI 帖子。内容见第 1 节。<strong>Claude 官方</strong> · <a href="https://x.com/claudeai/status/2132534213522149429" target="_blank" rel="noopener">用 Claude 制作自己的主屏小组件</a>12 月 15 日 01:52（Asia/Shanghai），点赞约 58,500，书签约 30,400。点评：<span class="tag tag-ok">官方</span>书签约为点赞的一半，说明不少人打算之后试用。<strong>DeepSeek 官方</strong> · <a href="https://x.com/deepseek_ai/status/2132452693746864478" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 发布</a>12 月 14 日 20:28（Asia/Shanghai），点赞约 42,700，书签约 6,400。点评：<span class="tag tag-ok">官方</span>内容见第 3 节；RSI 部分见第 2 节。<strong>OpenAI CEO Sam Altman</strong> · <a href="https://x.com/sama/status/2132570430586376613" target="_blank" rel="noopener">Skydive 很快，效果好时感觉像超级英雄</a>12 月 15 日 04:16（Asia/Shanghai），点赞约 11,500。点评：<span class="tag tag-ok">官方</span><span class="tag-q">本人说法</span>产品感受描述，没有给出数据。<strong>OpenAI 开发者官方</strong> · <a href="https://x.com/OpenAIDevs/status/2132559140262416852" target="_blank" rel="noopener">Skydive 同时可用于 ChatGPT 和 Codex，可随时用语音或文字介入</a>12 月 15 日 03:31（Asia/Shanghai），点赞约 2,500。点评：<span class="tag tag-ok">官方</span>举例包括翻查云控制台、测试本地构建、使用不熟悉的工具。<strong>Arena 官方</strong> · <a href="https://x.com/arena/status/2132576183242183067" target="_blank" rel="noopener">GPT-6.3 Astra（Max）在 Arena Alignment Index 上从 GPT-6.2 Astra 的 85.2 降到 81.4</a>12 月 15 日 04:39（Asia/Shanghai），点赞约 150。点评：<span class="tag tag-tip">第三方</span>Arena 称下降出现在各推理强度档；该指数衡量 Agent 在真实任务中符合用户预期的频率，例如未经许可行动、声称完成了未完成的工作。<strong>Grok Build 官方</strong> · <a href="https://x.com/build/status/2132587857533690062" target="_blank" rel="noopener">Agent 已写出顶级团队的大部分代码，但多数工程师仍逐个审查改动</a>12 月 15 日 05:25（Asia/Shanghai），点赞约 1,700，书签约 1,900。点评：<span class="tag tag-ok">官方</span>附一份重新设计软件开发流程的指南，书签多于点赞。<strong>Wharton 教授 Ethan Mollick</strong> · <a href="https://x.com/emollick/status/2132612411911979127" target="_blank" rel="noopener">上下文窗口管理、RAG、记忆管理、幻觉等过去的难题，随着新模型和 harness 变弱</a>12 月 15 日 07:03（Asia/Shanghai），点赞约 340。点评：<span class="tag tag-guess">评论</span>他认为过去很多 AI 专业能力是在弥补较弱的模型。<strong>OpenRouter 官方</strong> · <a href="https://x.com/OpenRouter/status/2132640669696966908" target="_blank" rel="noopener">DeepSeek V4.1 Flash 新版 12 小时处理 2 万亿 token</a>12 月 15 日 08:55（Asia/Shanghai），点赞约 150。点评：<span class="tag tag-tip">第三方</span>OpenRouter 称这是此前所有付费模型上线的 5 倍以上。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>Skydive 实时操作电脑，响应快 17 倍；Gemini agent 在一个连续线程中主动提醒和后台办事</td></tr>
+      <tr><td>RSI</td><td>DeepSeek 称在 building towards RSI，内部 RSI-Infra 基准 41.5%→48.1%；OpenAI 称不追求完全 RSI；RSI-Compass 用近迁移任务测自我改进是否过拟合</td></tr>
+      <tr><td>能力进展</td><td>DeepSeek-V4.1-Flash-1214 的 Terminal-Bench 4.1 从 39.2 升到 61.1，Arena WebDev 开源第一</td></tr>
+      <tr><td>世界 / 具身</td><td>WorldMemory 在世界动作模型中统一回忆与预测，真实任务平均 70.83%</td></tr>
+      <tr><td>视频生成</td><td>Kung Fu Santa Preview 被认领为 PixVerse V7，12 月 15 日发布；Kling 4.5 Preview 上线第三方平台并公布价格</td></tr>
+      <tr><td>用法</td><td>Perplexity：强模型委派子任务比路由高约 12 分、成本不到一半；Devin Outcomes：Bot 负责可度量目标和预算</td></tr>
+      <tr><td>评测落地</td><td>LangChain 常驻 Agent 工程记录：真实用例评测、按提问者身份运行、同一线程按人隔离会话</td></tr>
+      <tr><td>X 热点</td><td>Skydive 发布帖点赞约 6.5 万；Claude 小组件约 5.9 万；DeepSeek 1214 约 4.3 万</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 关注个人 Agent 的读者，可以先看 Skydive 发布页的「How we built this」，再看 Gemini agent 的连续线程和主动提醒部分。关注 RSI 的读者，建议对照 DeepSeek 的 RSI 帖附图和 OpenAI 文章第 3 节，再看 RSI-Compass 的两个失败模式。关注 Agent 成本的读者，可以看 Perplexity 的实验设置。关注视频的读者，可以等 PixVerse V7 正式发布后的文档和实测。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-15 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
