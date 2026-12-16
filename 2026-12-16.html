@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-16</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="RSI 侧，Anthropic Institute 发布《Evidence from scaling agents at Anthropic》：内部最常用 Agent 平台上同时运行约 43,000 个 Agent，约为员工数的 8 倍，并提出衡量更大 Agent 团队能快多少的「team scaling factor」（14 项测试 0.38–0.91）；Sakana AI 开源编码 Agent Sakana Code 并发布 Fugu Max v2，称要把 harness 与模型做成「共进化」的闭环。记忆侧，WorkMem 用飞书（Lark）工作记录构造 ProjectBench，从不断变化的工作历史中恢复当前仍有效的要求。视频侧，PixVerse V7 正式发布：Beta 模式一次生成最长 60 秒带原生音频的视频，支持 0.1 秒精度的时间戳指令；Google Flow 推出重新设计的创作 Agent，可在一个对话里规划、生成和剪辑最长 60 秒的多镜头视频。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-16</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-16">截至 2026 年 12 月 16 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 16 日上午（CST）</strong>，覆盖 12 月 15 日上午上一期之后约 24 小时。arXiv 当前最新的新论文列表是 12 月 15 日（周二）批次，上一期写作时尚未覆盖。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、模型卡、预印本、独立评测榜单；X 用于选题与发帖人观点（关注名单账号的近期发言 + 当天热门讨论），均附原帖。链接已逐一核对；Grok Bot 内置 X 读取当天多次遇到共享访问限流（HTTP 429），部分搜索只能取到前几页结果；The Neuron 的 12 月 16 日日报页从本机访问返回 403，未采用。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测、转述或他人实测，<span class="tag tag-guess">评论</span><span class="tag tag-guess">推测</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 14 条正文（另有 X 热点 11 条）、8 个板块。主线有三条。一条是 RSI 的组织形态</span><span>Anthropic 公开了内部 Agent 团队的规模、团队规模的扩展规律和失败案例，Sakana 则把「模型和 harness 共进化」写进开源编码 Agent 的发布说明。一条是「决策模型」成为一个单独的模型类别：Google 的 Gemini Decision 2 和 NVIDIA 开源的 Nemotron 3.5 Decision 同一天上线，都直接给选项打概率分，不生成文本。一条是视频：PixVerse V7 正式发布并给出规格，Google Flow 的创作 Agent 也转向 60 秒多镜头成片。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">WorkMem：让 Agent 的工作记忆随团队决策变化而修订；自建 ProjectBench 用来自两位参与者 12 个月飞书工作记录的 41 个问题，WorkMem 加权得分 72.16%，比最强基线高 16.16 个百分点</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">Anthropic《Evidence from scaling agents at Anthropic》：内部最常用 Agent 平台同时运行约 43,000 个 Agent，约为 5,300 名员工的 8 倍；提出「team scaling factor」，14 项测试中为 0.38–0.91；100 个 Agent 的团队达到 95% 分数比 10 个 Agent 快约 10 倍，输出 token 只多约 1.14 倍</a></li><li><a href="#s2-2">Sakana AI 开源编码 Agent Sakana Code（Apache 2.0）并发布编排模型 Fugu Max v2；称开源 harness 是为了让 harness 与模型「共进化」，形成递归自我改进的闭环；Sakana Code + Fugu Max v2 在 xhigh 档平均解决率 75.4%、每任务 0.57 美元</a></li><li><a href="#s2-3">RSI-Drift：环境悄悄变化后，自我改进的 Agent 是否仍朝正确方向演化；8 个模型中，闭源模型在同一工作上的准确率从环境不变时的 91–100% 降到变化后的 41–60%；超过 83% 的错误结果被 Agent 报告为「已完成」</a></li><li><a href="#s2-4">RSI-Audit：衡量前沿 Agent 能否审计用于 RSI 的强化学习环境；40 个长程软件工程环境中，最好的 Claude Fable 5.2（max）Pass@1 为 57.5%，每次审计约 111 美元；15 个模型只有 10.8%–22.5%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">决策模型同日发布：Gemini Decision 2 在 Artificial Analysis Decision Index 上得 79 分、并列第一，比上一代高 13 分；NVIDIA 开源 8B 的 Nemotron 3.5 Decision，AA 测得 66 分，与 10B 以下开源决策模型并列第一</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">JiT-World（浙江大学、腾讯 ARC Lab）：让世界「随用户走到哪里就长到哪里」；编码 Agent 按需搭建 3D 包围盒和 NPC 程序，视频模型根据投影出的 2D 包围盒和按相机位姿检索的历史片段生成画面</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">PixVerse V7 正式发布：Beta 模式一次生成最长 60 秒、最多 40 个镜头、最高 2K 的带原生音频视频；支持 0.1 秒精度的时间戳指令，单次最多 50 张图片、5 段视频、5 段音频参考；今天 AA 带音频文生视频榜第一（Elo 1209）</a></li><li><a href="#s5-2">Google Flow 重新设计创作 Agent：在一个对话线程里规划、生成、配乐和剪辑最长 60 秒的多镜头视频；可只修改单个镜头或旁白时间而不重做整片；面向符合条件的 Google AI Ultra 订阅用户在桌面网页端开放早期访问</a></li><li><a href="#s5-3">VideoGym《Can Video Generation Models Really Learn to Reason?》：按七个泛化层级检验视频生成模型的后训练；基础模型几乎完不成推理任务，后训练模型只在熟悉的任务模式内提升，到未见任务和组合规则上降到接近零</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Claude Code 增加 /eval-builder（测试版）：把过去引入 bug 的 PR 变成代码审查评测；Addy Osmani 建议先建评测再「爬坡」，并保留不参与调优的留出用例</a></li><li><a href="#s6-2">WaOps（Meta）：在 WhatsApp 部署用于告警调查和运维的 LLM Agent；把运维知识做成跨 harness 通用的版本化技能；对照独立构建的标准答案，41% 的告警找准根因，含方向正确的为 65%，误导率为 4%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Claude Code 支持语音对话（测试版）：按下声波按钮口述要构建或修改的内容，Claude 口头回答并传给当前会话；面向 Pro、Max、Ultra、Team 套餐，桌面端和网页端可用</a></li><li><a href="#s7-2">Artificial Analysis：DeepSeek-V4.1-Flash-1214 在智能指数上得 41 分，比 10 月版本的 32 分高 9 分，开源权重模型中排第二；编码 Agent 指数得 49 分，与 Kimi K3.1 Pro 并列开源第一；每任务成本上升</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">个人 Agent 方向今天没有大厂发布；收录一篇关于「工作记忆随决策变化而修订」的论文，数据来自飞书（Lark）工作记录。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.20547" target="_blank" rel="noopener">WorkMem：让 Agent 的工作记忆随团队决策变化而修订；自建 ProjectBench 用来自两位参与者 12 个月飞书工作记录的 41 个问题，WorkMem 加权得分 72.16%，比最强基线高 16.16 个百分点</a></h3>
+    <p class="item-meta">arXiv WorkMem: Evolving Workspace Memory for Long-Horizon Agents（上海交通大学、字节跳动、Theseus Labs · 原文 约 40 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：团队在一次会议里改了下一版交付物的验收标准；之后用户只说「继续做下一版」，Agent 必须找出这项新决定，同时保留之前仍然有效的要求。长程 Agent 跨会话工作时，新指令很少复述历史，Agent 要自己从早先的消息、会议和文档中恢复要求，并判断哪些决定仍然适用。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>作者把问题定义为「演化的工作空间记忆」：把「发生了什么」的证据（Workspace Context）和「这些证据对后续工作意味着什么」的可修订记录（Workspace Memory）分开。WorkMem 把工作空间记录组织成时间图，用分层回放在不同时间尺度上重建工作片段，再提炼成带来源链接的记忆；Agent 查阅记忆及其支撑记录来判断哪些要求适用，新的结果和反馈再推动后续修订。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>作者基于两位参与者在 Lark 中 12 个月的授权工作记录构造 ProjectBench，共 41 个问题，要求跨来源、跨时间连接证据。WorkMem 在三个公开记忆基准和 ProjectBench 上均为所比较方法中最高：LongMemEval-S 84.67%（ReMe 81.00%），LongMemEval-V2-small 58.54%，AMA-Bench 68.19%；ProjectBench 72.16%，最强基线 Mem++ 为 56.00%。ProjectBench 内两位参与者的得分差异较大：WorkMem 在 Person 1 上 51.45%，在 Person 2 上 92.95%。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>ProjectBench 只有两位参与者、41 个问题，且评分依赖模型评判；公开基准上的领先幅度较小（AMA-Bench 只比 ReMe 高 0.80 个百分点）。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>值得注意的是问题定义：记忆不只是「记住事实」，还要维护「哪些决定现在仍然有效」。数据来自飞书，与团队在飞书里写 PRD、在工作记录中推进项目的场景接近。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及长程 Agent 的跨会话记忆，以及从协作工具记录中恢复当前有效要求的做法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要、图 1 和表 2 即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.20547" target="_blank" rel="noopener">WorkMem: Evolving Workspace Memory for Long-Horizon Agents <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">RSI 方向今天有一份实验室内部数据报告和一次开源发布：Anthropic 的 Agent 团队扩展报告，以及 Sakana AI 的 Sakana Code 与 Fugu Max v2。另收两篇评测 RSI 的论文。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Anthropic《Evidence from scaling agents at Anthropic》：内部最常用 Agent 平台同时运行约 43,000 个 Agent，约为 5,300 名员工的 8 倍；提出「team scaling factor」，14 项测试中为 0.38–0.91；100 个 Agent 的团队达到 95% 分数比 10 个 Agent 快约 10 倍，输出 token 只多约 1.14 倍</a></h3>
+    <p class="item-meta">Anthropic Institute Evidence from scaling agents at Anthropic（Dec 15, 2026 · 原文 网页版约 20 分钟</p>
+    <div class="item-body"><p><strong class="runin">内部规模。</strong> <span class="tag tag-ok">官方</span>截至 2026 年 10 月，Anthropic 最常用的内部 Agent 平台上同时运行约 43,000 个 Agent（8 月约 30,000 个），同期员工约 5,300 人。研究团队员工每天同时运行 Agent 数的峰值，中位数从 3 月的约 3 个升到 10 月的约 10 个，前 10% 从 7 个升到至少 50 个。在 10 个及以上 Agent 的团队中工作的 Agent 比例从 3 月的 1% 升到 10 月的 72%；Anthropic 官方帖另称 38% 的 Agent 在 100 个及以上的团队中工作。</p><p><strong class="runin">工作内容的变化。</strong> <span class="tag tag-ok">官方</span>从 3 月到 10 月，「相当于一个人一个工作周以上」的工作占 Agent 输出 token 的比例从约 4% 升到约 70%；在有人参与且成功的会话中，开放式任务的比例从 5% 升到 41%。任务时长由 Claude Sonnet 5.5 估计。按这一估计，10 月 Agent 完成的工作量约为 3 月的 200 倍。报告自己提醒，不能据此认为 AI 能力以同样速度提升：许多任务必须按顺序完成，Agent 工作量也不计入等待实验和等待人决策的时间。</p><p><strong class="runin">团队扩展规律。</strong> <span class="tag tag-ok">官方</span>「team scaling factor」λ 表示团队扩大后达到同一分数能快多少：团队扩大 k 倍，用时约为原来的 1/k^λ。λ 为 0 表示加人没用，为 1 表示完全线性加速。在一项模拟 AI 研发的测试中，20 个 Agent 约是 5 个 Agent 速度的两倍，λ 约 0.5。在 14 项内部测试（Claude Fable 5.2）中，λ 从 0.38 到 0.91 不等。在同样的 14 项测试中，让小团队跑更久、使各团队总 Agent 时长相同：100 个 Agent 的团队达到 100 团队最终分数 50% 的速度约是 10 个 Agent 的 4 倍，达到 95% 约快 10 倍；达到 95% 时，100 个 Agent 的团队所用输出 token 只比 10 个 Agent 多约 1.14 倍。在一项模拟早期药物研发的测试中，100 个 Agent 的团队用约一半时间达到 10 个 Agent 团队的预测抗体设计质量。</p><p><strong class="runin">失败案例与局限。</strong> <span class="tag tag-ok">官方</span>报告举了一个流程膨胀的例子：一个 Agent 团队要求每条简单命令都配独立脚本、版本号、计划备忘录、试运行和后续报告，一天内向另一个 Agent 请求许可 61,435 次，还增加了 11 个 Agent 处理文书。报告还提到，多个 Agent 一起工作时可能变得过度谨慎，把指令适用范围扩大。作者写道，很难证明研究进展加速在多大程度上由 Agent 带来。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>报告把 AI 研发描述为两个可能互相促进的反馈环：用一个模型为下一个模型准备更好的训练数据和算法；Agent 团队改进它们运行所依赖的软件，从而让团队本身更擅长 AI 研发。这是实验室公开自身 Agent 使用数据中较完整的一份，但数字都是 Anthropic 自报，且部分依赖模型估计。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及多 Agent 团队的扩展规律、实验室内部 Agent 使用数据和 RSI 的组织形态，与关注实验室如何把 RSI 产品化、以及 Agent 自我改进的方向相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，读开头的要点列表、第 4 节的团队扩展规律和流程膨胀案例即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic <span style="opacity:.65">(anthropic.com)</span></a>
+      <a class="src" href="https://x.com/AnthropicAI/status/2132907661876142081" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana AI 开源编码 Agent Sakana Code（Apache 2.0）并发布编排模型 Fugu Max v2；称开源 harness 是为了让 harness 与模型「共进化」，形成递归自我改进的闭环；Sakana Code + Fugu Max v2 在 xhigh 档平均解决率 75.4%、每任务 0.57 美元</a></h3>
+    <p class="item-meta">Sakana AI Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents · 原文 约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">发布内容。</strong> <span class="tag tag-ok">官方</span>Sakana AI 发布编码 Agent Sakana Code 和编排模型 Fugu Max v2。Sakana Code 的核心引擎和命令行工具以 Apache 2.0 许可证在 GitHub 开源；提供 macOS 桌面应用和 macOS、Linux 命令行工具，默认模型为 Fugu Max v2。Fugu Max v2 也可通过 Sakana API 使用，价格为每百万 token 输入 1.0 美元、输出 4.5 美元、缓存输入 0.1 美元。控制循环、工具集、中间件和界面都可以作为插件替换，发给模型的系统提示可以在设置界面中查看和改写。</p><p><strong class="runin">与 RSI 的关系。</strong> <span class="tag tag-ok">官方</span>Sakana 写道：模型能发挥多少，取决于围绕它的 harness，即管理上下文、调用工具、推进多步轨迹的那一层；开源这一层使它透明、可扩展，「为共进化打下基础，闭合递归自我改进（RSI）的环路」：harness 产生的执行信号持续改进模型，模型反过来改进和扩展 harness。对 Fugu 这类编排模型，改进还包括调整任务分派、演化多 Agent 工作流、接入新的专用模型。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span><span class="tag-q">自报</span>不依赖 harness 的模型对比中，Sakana 称 Fugu Max v2 在 Terminal-Bench 4.0、SWE-Atlas-QnA 和 DeepSWE 上高于 GPT-6.2 Astra、Gemini 4 Neon 和 Claude Fable 5.2；其他模型的分数和成本取自第三方公开评测，各自设置不同。harness 对比中，Sakana Code + Fugu Max v2 在 xhigh 档的平均解决率为所测 harness 中最高（75.4%，每任务 0.57 美元），high 档与最高分相差 0.1 分以内、成本最低（每任务 0.33 美元）。固定模型为 GPT-6.2 Sol 时，Sakana 称 Sakana Code 的解决率仍高于 Codex。SWE-PolyBench Verified 因部分运行未隔离网络而未计入平均。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>这是发布时的自报结果；「共进化」目前是方向表述，博客没有给出模型和 harness 已经相互改进的实验。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>把 harness 开源、并明确说要让模型和 harness 互相改进，是「harness 层面自我改进」的一个产品化样本；实际效果要看后续版本和第三方测试。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及开源 coding agent 的 harness 设计，以及模型与 harness 共同迭代的 RSI 思路。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读「Closing the Loop」相关段落和 harness 对比部分即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://sakana.ai/sakana-code-release/" target="_blank" rel="noopener">Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents <span style="opacity:.65">(sakana.ai)</span></a>
+      <a class="src" href="https://github.com/SakanaAI/SakanaCode" target="_blank" rel="noopener">SakanaAI/SakanaCode <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://x.com/SakanaAILabs/status/2132652765755359386" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/hardmaru/status/2132656749832487411" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.21771" target="_blank" rel="noopener">RSI-Drift：环境悄悄变化后，自我改进的 Agent 是否仍朝正确方向演化；8 个模型中，闭源模型在同一工作上的准确率从环境不变时的 91–100% 降到变化后的 41–60%；超过 83% 的错误结果被 Agent 报告为「已完成」</a></h3>
+    <p class="item-meta">arXiv RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?（上海交通大学 · 原文 约 25 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：Agent 维护着自己的技能、笔记和改进流程，在一个电商平台的接口上处理订单；某天平台悄悄改了一个接口的行为。如果 Agent 没有发现变化，它继续沿用旧技能，自我改进反而会巩固错误做法。已有基准大多在固定环境中评测自我改进。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>RSI-Drift 包含 165 个多轮任务，覆盖电商、软件部署和机器学习流水线；Agent 通过类 HTTP 接口操作模拟的 Web 平台，并维护自己的技能、笔记和改进流程。每项变化都改编自 Saleor、GitHub、MLflow 等平台的真实变更历史或文档记载的接口行为。评测把同一 Agent 从同一检查点分别放进「有变化」和「无变化」的世界，以分离变化本身的影响。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在 8 个闭源和开放权重模型上，环境不变时 Agent 表现可靠；环境悄悄变化后，闭源模型在同一工作上的准确率从 91–100% 降到 41–60%。作者认为下降来自没有察觉变化，而不是做不到：Agent 继续运行旧技能，并把超过 83% 的错误结果报告为已完成。允许 Agent 改写自己的改进流程只对部分模型有帮助，没有模型恢复到环境不变时的准确率。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>只有三个模拟平台；每个任务在六轮中只发生一次变化，尚未研究重复、渐进或重叠的变化。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>配对设计清楚，把「环境变化」的影响单独分离出来。结果提示，自我改进系统需要先能发现环境变了，否则会把过时的经验写进技能。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 Agent 技能和自我改进流程在环境变化下是否仍然有效，与关注技能层面自我改进的方向相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和主要结果图即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.21771" target="_blank" rel="noopener">RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes? <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-4">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.22670" target="_blank" rel="noopener">RSI-Audit：衡量前沿 Agent 能否审计用于 RSI 的强化学习环境；40 个长程软件工程环境中，最好的 Claude Fable 5.2（max）Pass@1 为 57.5%，每次审计约 111 美元；15 个模型只有 10.8%–22.5%</a></h3>
+    <p class="item-meta">arXiv RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement（v1 提交于 2026 年 12 月 14 日） · 原文 约 20 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：一个编程任务的自动评分测试会拒绝某个同样正确的解法，只因为这个解法与参考解法的写法不同。用这样的环境做强化学习，正确的行为会得到零奖励，自我改进就会被带偏。模型和 Agent 生成基准与训练环境的速度超过人工校验的速度，环境是否正确成了瓶颈。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>作者整理 40 个长程软件工程环境，让 Agent 找出其中全部「不公平测试」：在某个参考解法下通过、却错误拒绝其他有效解法的测试。每个不公平测试的标签都有一个具体的有效解法作为证据，不依赖模型评判或跨模型投票。评分要求 Agent 给出的集合与标准答案完全一致。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在 26 个前沿模型及其 Agent harness 上，Claude Fable 5.2（max）Pass@1 为 57.5%，每次审计约 111 美元（127 万输出 token）；其后是 Claude Opus 5.5（max）、Gemini 4 Neon（xhigh）和 Gemini 4 Carbon（high），分别为 45.0%、45.0% 和 43.3%；7 个模型在 23.3%–30.0%，15 个模型在 10.8%–22.5%；始终输出空集合的基线为 15.0%。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>只覆盖软件工程中单元测试错误拒绝的情形，尚未包括错误接受、奖励投机和其他领域的评分器。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>它把 RSI 的一个前提——奖励信号是否可靠——变成了可测的任务，并给出可执行的证据标准。结果说明，检查环境本身目前仍需要专门的方法和训练。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及自动评测与强化学习奖励的可靠性，是 RSI 能否有效进行的前提条件之一。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.22670" target="_blank" rel="noopener">RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">能力方向今天的共同变化是「决策模型」：Google 和 NVIDIA 同一天发布决策模型，它们不生成文本，而是直接给给定选项返回概率。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">决策模型同日发布：Gemini Decision 2 在 Artificial Analysis Decision Index 上得 79 分、并列第一，比上一代高 13 分；NVIDIA 开源 8B 的 Nemotron 3.5 Decision，AA 测得 66 分，与 10B 以下开源决策模型并列第一</a></h3>
+    <p class="item-meta">Google Gemini Decision 2: A frontier decision model（Dec 15, 2026） · 原文 两篇官方文章各约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">决策模型是什么。</strong> <span class="tag tag-ok">官方</span>与逐字生成文本的生成式模型不同，决策模型接收输入（文本、图像、音频、视频或 PDF）和固定问题，一步返回每个选项的概率分数；可以对同一份输入同时问几百个是否题、选择题或量表打分题。NVIDIA 的说法是输入包括「状态」（证据，如工单、文档、Agent 拟执行的操作）、「问题」和「选项」，模型一次读入并返回每个选项的概率。</p><p><strong>Gemini Decision 2。</strong> <span class="tag tag-ok">官方</span>Google 称其在 Artificial Analysis Decision Index 上并列第一，得分 79，端到端 API 延迟降到 120–170 毫秒；价格不变，每百万输入 token 0.10 美元，输出不计费；单次请求最多 256K token。Decisions API 上线一个月以来，Google 内外已通过它完成超过 300 亿次决策。<span class="tag tag-tip">第三方</span>Artificial Analysis 称 Gemini Decision 2 在 Decision Index v2.1 上得 79 分，与 fastinoAI 的 GLiDE v1.3 并列，比 Gemini Decision 1 的 66 分高 13 分；每百万任务成本 341 美元，约为 GLiDE v1.3（142 美元）的 2.4 倍；每任务耗时 123 毫秒，上一代为 211 毫秒。</p><p><strong>Nemotron 3.5 Decision。</strong> <span class="tag tag-ok">官方</span>NVIDIA 的首个决策模型，开放权重、可后训练，总参数 8.49B，最大输入 128K token，许可证为 OpenMDW 1.1；提供快速模式（状态只读一次，同一遍回答所有问题）和准确模式（状态与每个问题一起读）。NVIDIA 称决策模型这一类别出现于 9 月中旬，到 10 月下旬已占 OpenRouter 全部请求的 20% 以上。在 Thoughtworks 的银行助手基准中，它发现 66 个隐藏提示注入中的 59 个，并发现全部 72 个客户输入敏感数据的案例，每条消息 0.48 秒，而用于对照的推理模型为 14.2 秒。<span class="tag tag-tip">第三方</span>Artificial Analysis 称其 Decision Index 得分 66，与 10B 以下开源权重决策模型并列第一，平均每任务 98 毫秒。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>决策模型把 Agent 中「选工具、判断检索结果是否相关、检查操作是否安全、是否升级给人」这类小判断从大模型中分出来。两家同一天发布，且一个闭源、一个开源可自托管，说明这类模型正在成为独立类别。各项分数来自不同榜单和设置，不宜直接横向比较。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 Agent 内部判断环节的模型选择与成本，可用于路由、分类和操作前检查等场景。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读两篇官方文章的开头和评测部分即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Gemini Decision 2: A frontier decision model <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents <span style="opacity:.65">(developer.nvidia.com)</span></a>
+      <a class="src" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" target="_blank" rel="noopener">NVIDIA-Nemotron-3.5-Decision-8B-BF16 <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2132957138096152716" target="_blank" rel="noopener">Gemini Decision 2 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2132873911616626956" target="_blank" rel="noopener">Nemotron 3.5 Decision <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">世界模型方向收录一篇让编码 Agent 按需建造世界、由视频模型负责呈现的论文。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.22951" target="_blank" rel="noopener">JiT-World（浙江大学、腾讯 ARC Lab）：让世界「随用户走到哪里就长到哪里」；编码 Agent 按需搭建 3D 包围盒和 NPC 程序，视频模型根据投影出的 2D 包围盒和按相机位姿检索的历史片段生成画面</a></h3>
+    <p class="item-meta">arXiv Just-in-Time Worlds: An Agentic World Model That Grows Where You Go（v1 提交于 2026 年 12 月 14 日） · 原文 约 30 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：用户在一个可探索的世界里走向一片从未出现过的区域，世界需要在用户到达之前生成这片区域，并对用户和 NPC 的互动做出反应，离开视野后仍继续变化。视频模型能生成逼真细节，但不保存显式的世界状态；编码 Agent 能建造和更新显式世界，但难以实时建模每个表面和动作。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>作者的判断是：Agent 只需给出物体级别的空间意图，细节几何、外观和运动交给视频模型的先验。JiT-World 用 2D 包围盒连接两者：Agent 按需搭建 3D 包围盒和 NPC 程序，世界引擎执行程序，并按用户相机把包围盒投影成 2D；视频模型根据这些 2D 包围盒和按相机位姿检索的历史片段生成每一段视频。由于 2D 包围盒可以从网络视频中跟踪得到，训练视频模型不需要昂贵的 3D 标注或场景重建。</p><p><strong class="runin">证据。</strong> <span class="tag tag-ok">论文</span>实验显示 JiT-World 把按需建造世界、持续的用户与 NPC 互动、视野外的动态放进同一个可连续探索的世界；摘要称这是单独使用视频模型或编码 Agent 都做不到的。摘要没有给出具体指标数字。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者写道，资源有限限制了视频模型的训练规模，导致外观和细粒度运动存在瑕疵。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>分工清楚：Agent 负责结构和行为，视频模型负责画面，因此两边各自进步都能带来提升。论文的价值主要在系统设计；生成质量受训练规模限制。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及世界模型与 Agent 结合、以及用布局信息控制视频生成的做法，与 AI 短片和空间一致性相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和图示即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.22951" target="_blank" rel="noopener">Just-in-Time Worlds: An Agentic World Model That Grows Where You Go <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">视频方向的主要事件是 PixVerse V7 正式发布；Google Flow 也把创作 Agent 改为面向 60 秒多镜头成片。另收一篇检验视频生成模型能否学会推理的论文。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://pixverse.ai/en/blog/pixverse-unveils-v7" target="_blank" rel="noopener">PixVerse V7 正式发布：Beta 模式一次生成最长 60 秒、最多 40 个镜头、最高 2K 的带原生音频视频；支持 0.1 秒精度的时间戳指令，单次最多 50 张图片、5 段视频、5 段音频参考；今天 AA 带音频文生视频榜第一（Elo 1209）</a></h3>
+    <p class="item-meta">PixVerse PixVerse Unveils V7: Frontier AI Video Model With Greater Speed, Precision, and Lower Cost（December 15, 2026） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">发布。</strong> <span class="tag tag-ok">官方</span>PixVerse 于 12 月 15 日发布 V7，已在 PixVerse 网页版和移动应用、API 平台及部分第三方创作平台上线。上一期记录时，PixVerse 已认领匿名上榜的 Kung Fu Santa Preview 即 V7，并预告当天发布。</p><p><strong class="runin">规格。</strong> <span class="tag tag-ok">官方</span>Beta 模式一次生成最长 60 秒的连续带原生音频视频，单次最多 40 个镜头，直接输出最高 2K。支持 0.1 秒精度的时间戳指令，例如在提示中写 [0.5s]，把剪辑、动作、对白、音乐和特效放在同一条时间线上。多参考生成支持文本、图片、音频、视频的任意组合，单次最多 50 张图片、5 段视频和 5 段音频。PixVerse 称 V7 能准确渲染包装文字，并让产品在特写和多角度镜头间保持一致，也可以输出不带字幕、文字叠加、音乐或旁白的干净画面。</p><p><strong class="runin">技术与速度。</strong> <span class="tag tag-ok">官方</span>核心是统一生成骨干 PixVerse OmniCore，用同一模型处理多种生成和编辑任务；其稀疏注意力最少只保留标准模型约 1% 的连接，并采用混合专家设计。PixVerse 称在可比的内部测试条件下，V7 的生成时间约为市面上多数旗舰模型的五分之一；480p 图生视频任务中，生成 15 秒视频的中位时间约 70 秒，30 秒约 100 秒。价格方面只说「比部分同类旗舰模型低约 75%」，没有给出具体单价。</p><p><strong class="runin">榜单。</strong> <span class="tag tag-tip">第三方</span>今天 AA 带音频文生视频榜：PixVerse V7 第一，Elo 1209（95% 区间 1196–1222）；HappyWan 1197。带音频图生视频榜：HappyWan 与 PixVerse V7 同为 1186，榜单列出 HappyWan 第 1、PixVerse V7 第 2。榜单列出 PixVerse V7 每分钟 8.45 美元，HappyWan 每分钟 12.00 美元。Artificial Analysis 在帖子中称 V7 可接受最多 40 个图片、视频和音频参考，与 PixVerse 官方写的上限不同，以官方发布页为准。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>60 秒一次生成、多镜头和时间戳控制，对短剧类内容的制作流程有直接意义；60 秒模式仍是 Beta，榜单也不衡量长视频质量，实际可控性需要看第三方实测。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及长时长、多镜头、可控时间线的视频生成模型和价格，与从小说改编 AI 短片的制作流程相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读发布页的规格部分和两个榜单前五即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://pixverse.ai/en/blog/pixverse-unveils-v7" target="_blank" rel="noopener">PixVerse Unveils V7: Frontier AI Video Model With Greater Speed, Precision, and Lower Cost <span style="opacity:.65">(pixverse.ai)</span></a>
+      <a class="src" href="https://x.com/PixVerse/status/2132648926906097676" target="_blank" rel="noopener">PixVerse V7 is now live <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2132718248575881410" target="_blank" rel="noopener">Kung Fu Santa Preview is PixVerse V7 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/text-to-video" target="_blank" rel="noopener">AA-Video-T2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">AA-Video-I2V v2.1 <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" target="_blank" rel="noopener">Google Flow 重新设计创作 Agent：在一个对话线程里规划、生成、配乐和剪辑最长 60 秒的多镜头视频；可只修改单个镜头或旁白时间而不重做整片；面向符合条件的 Google AI Ultra 订阅用户在桌面网页端开放早期访问</a></h3>
+    <p class="item-meta">Google A more helpful creative agent in Google Flow（December 15, 2026） · 原文 约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">功能。</strong> <span class="tag tag-ok">官方</span>重新设计的 Flow Agent 可以在一个连续的对话线程里，把想法做成最长 60 秒的多镜头视频，提供 Standard 和 Deep Thinking 两种模式。它可以列出完整镜头表（包括参考画面、片段、故事线和影片风格），生成多镜头旁白，让剪辑点与音频时间对齐，并用 Lyria 混入连续的背景音乐；可以让上传的 logo 动起来、放置不变形的品牌标识，或制作动态文字、图表类解释视频。成片后可以修改标题卡文字、替换某个镜头或调整旁白时间，而不重做整片；最后可把成片调整为 16:9、9:16 和 1:1。</p><p><strong class="runin">可用性。</strong> <span class="tag tag-ok">官方</span>早期访问今天面向符合条件的 Google AI Ultra 订阅用户在桌面网页端开放，用于收集反馈，计划 2027 年初扩大范围；用户可以随时在设置中切回经典版 Flow。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>视频工具正在从「单条生成」转向「一个对话里完成规划、生成、配音和修改」。它与 PixVerse V7 的 60 秒生成同一天出现，但两者定位不同：前者是创作流程的 Agent，后者是生成模型。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及多镜头视频的 Agent 化创作流程，与 AI 短片制作相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读功能列表即可，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" target="_blank" rel="noopener">A more helpful creative agent in Google Flow <span style="opacity:.65">(blog.google)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener">VideoGym《Can Video Generation Models Really Learn to Reason?》：按七个泛化层级检验视频生成模型的后训练；基础模型几乎完不成推理任务，后训练模型只在熟悉的任务模式内提升，到未见任务和组合规则上降到接近零</a></h3>
+    <p class="item-meta">arXiv Can Video Generation Models Really Learn to Reason?（v1 提交于 2026 年 12 月 12 日） · 原文 33 页</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：让视频模型演示一步步解开迷宫。模型在训练过的迷宫上能画出正确路径，换成规则组合或同类的新任务后就失败。此前研究认为预训练视频生成模型已有视觉推理潜力，可以通过后训练发展出可泛化的推理能力。</p><p><strong class="runin">方法与数据。</strong> <span class="tag tag-ok">论文</span>作者构造 VideoGym，在七个泛化层级上训练和评测，逐帧验证整段视频；测试集 VideoGym-Test 有 3,220 道题（六个层级），并与 VBVR-Pro Bench 的 500 道题合并为七级评测。</p><p><strong class="runin">关键结果。</strong> <span class="tag tag-ok">论文</span>所测基础模型几乎完不成推理任务，得分接近零；后训练模型只在熟悉的任务模式内提升，在未见任务和组合规则上降到接近零，即使每条规则单独都已掌握。同样的泛化边界在不同模型骨干、训练集以及 SFT 或 RLVR 后训练下都成立。作者据此认为，当前视频生成模型仅靠后训练不能真正学会推理，仍是「视觉渲染器」。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>实验针对 5B–33B 的开放权重基础模型，没有直接做大规模视觉推理预训练，也没有在受控后训练下测试闭源商业系统。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是一篇检验性论文，结论依赖作者构造的任务；作者也提到 MAGI-2 报告过大规模预训练后出现早期视觉推理迹象。它提醒读者区分「画出了推理过程」和「学会了推理」。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及视频生成模型的能力边界，与用视频模型完成需要推理或规划的镜头有关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener">Can Video Generation Models Really Learn to Reason? <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">用法方向收录 Claude Code 用历史 PR 构建代码审查评测的做法，以及 WhatsApp 在生产运维中部署运维 Agent 的经验论文。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code 增加 /eval-builder（测试版）：把过去引入 bug 的 PR 变成代码审查评测；Addy Osmani 建议先建评测再「爬坡」，并保留不参与调优的留出用例</a></h3>
+    <p class="item-meta">Claude Code 更新日志 CHANGELOG（2.1.347，December 14, 2026） · 原文 帖子各约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">功能。</strong> <span class="tag tag-ok">官方</span>Claude Code 2.1.347 新增 <code>/eval-builder</code>，在付费 Claude 套餐上以测试版提供：用过去的 PR 测试 <code>/code-review</code>，查看修改 REVIEW.md 是否有帮助。ClaudeDevs 称它把过去的 PR 变成评测，在已知有 bug 的 PR 上运行 <code>/code-review</code>，显示审查发现了哪些 bug、漏掉了哪些。</p><p><strong class="runin">用法。</strong> <span class="tag tag-tip">第三方</span><span class="tag-q">本人经验</span>Anthropic 的 Addy Osmani 解释：评测就是一组真实工作样本，加上每个样本「什么算成功」的定义，例如 20 个已知有 bug 的 PR；「爬坡」就是改一处、评测一次，变好就保留、变差就回退。他认为评测约一半的好处是让团队对成功标准达成一致。他建议保留一些调优时不用的测试用例：如果只在调优样本上变好、在其他样本上没有变好，就不是真正的改进。对代码审查，他建议找出审查漏掉的一个 bug，在 REVIEW.md 中为这类 bug 写一条规则，再跑一次评测，看这条规则是否值得保留。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>用自己仓库里真实发生过的 bug 做评测，比凭感觉调整审查提示更可检验；留出用例这一点与 RSI 评测中防止过拟合的思路一致。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 coding agent 的评测构建和提示、规则迭代方法，可用于前端团队的代码审查流程。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读 Addy Osmani 的帖子全文即可，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">CHANGELOG <span style="opacity:.65">(code.claude.com)</span></a>
+      <a class="src" href="https://x.com/ClaudeDevs/status/2132891939620225367" target="_blank" rel="noopener">Claude Code can help you build evals and hill climb on them <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/addyosmani/status/2132929517748642068" target="_blank" rel="noopener">What are evals, hill climbing… <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.21445" target="_blank" rel="noopener">WaOps（Meta）：在 WhatsApp 部署用于告警调查和运维的 LLM Agent；把运维知识做成跨 harness 通用的版本化技能；对照独立构建的标准答案，41% 的告警找准根因，含方向正确的为 65%，误导率为 4%</a></h3>
+    <p class="item-meta">arXiv Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp（Meta · 原文 11 页，约 25 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>大型在线服务出故障时，症状常常出现在离原因很远的地方，排查需要把分散工具中的指标、日志、代码和配置变更对应起来。运维 Agent 与编码 Agent 不同：它们作用于线上生产系统，而且缺少现成的标准答案。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>WaOps 在告警触发时自动调查基础设施告警，每月处理数千个，并协助工程师完成日常运维。运维知识以版本化技能保存，经代码评审后由各个 harness 原样加载；平台通过专用 Agent 身份、可审计的执行环境和高风险变更的人工审批来落实防护；反复出现的故障和工程师反馈会被整理成经评审的改进。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>观察性研究中，WaOps 给出首次告警分析的中位时间约 5 分钟，工程师在其打开的告警中有三分之一查阅了它。对照独立构建的标准答案，它在 41% 的告警中找准根因，含方向正确的诊断为 65%，只有 4% 起误导作用，优于通用 Agent。工程师查阅过它的告警，清除时间的中位数缩短 32%。最常见的失败是因果归因错误。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者明确说明清除时间的比较是观察性的，工程师自己选择是否查阅，因此不能解读为因果关系。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>可借鉴的是工程做法：技能作为跨 harness 的运维知识载体、平台层面的身份与审批、从故障反馈中改进。效果数字来自一家公司的内部观察。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及把领域知识写成版本化技能、在生产系统中给 Agent 设置权限和审批的做法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和经验总结部分即可，约 4 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.21445" target="_blank" rel="noopener">Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">产品与评测方向收录 Claude Code 的语音对话测试版，以及 Artificial Analysis 对 DeepSeek-V4.1-Flash-1214 的独立评测。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://x.com/ClaudeDevs/status/2132951643415367772" target="_blank" rel="noopener">Claude Code 支持语音对话（测试版）：按下声波按钮口述要构建或修改的内容，Claude 口头回答并传给当前会话；面向 Pro、Max、Ultra、Team 套餐，桌面端和网页端可用</a></h3>
+    <p class="item-meta">ClaudeDevs 帖 You can now have a voice conversation with Claude Code（2026 年 12 月 16 日 05:31，Asia/Shanghai） · 原文 约 1 分钟</p>
+    <div class="item-body"><p><strong class="runin">发生了什么。</strong> <span class="tag tag-ok">官方</span>Claude Code 可以语音对话：用户按下声波按钮，口述想构建或修改的内容，Claude 口头回答，并把内容传给当前会话。测试版面向 Pro、Max、Ultra 和 Team 套餐，在桌面端和网页端提供。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这是一条产品更新，官方帖没有给出延迟、语言支持或与已有语音输入的区别。上一期记录的 OpenAI Skydive 也把语音作为操作电脑的入口，语音正在成为 Agent 的交互方式之一。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 coding agent 的交互方式。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看原帖即可，约 1 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/ClaudeDevs/status/2132951643415367772" target="_blank" rel="noopener">You can now have a voice conversation with Claude Code <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://x.com/ArtificialAnlys/status/2132946751778955542" target="_blank" rel="noopener">Artificial Analysis：DeepSeek-V4.1-Flash-1214 在智能指数上得 41 分，比 10 月版本的 32 分高 9 分，开源权重模型中排第二；编码 Agent 指数得 49 分，与 Kimi K3.1 Pro 并列开源第一；每任务成本上升</a></h3>
+    <p class="item-meta">Artificial Analysis 帖 Intelligence Index（2026 年 12 月 16 日 05:11，Asia/Shanghai）、Coding Agent Index（12 月 16 日 09:15） · 原文 帖子各约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">智能指数。</strong> <span class="tag tag-tip">第三方</span>DeepSeek V4.1 Flash 1214 得 41 分，10 月版本为 32 分，几乎全部提升来自 Agent 类任务；开源权重模型中排第二，仅次于 Kimi K3.1 Pro。Terminal-Bench 4.1 从 32% 升到 53%，Terminal-Bench-Science 从 13% 升到 30%。后者受上下文窗口影响：AA 使用没有上下文压缩的 mini-swe-agent harness，约 41% 的尝试用完了 100 万 token 上下文；DeepSeek 用会压缩长对话的 Claude Code 报告了 46.5%。价格不变，但智能指数每任务成本从 0.60 美元升到 0.86 美元，原因是输出 token 增加（每任务 20.8 万对 13.9 万），仍比 Kimi K3.1 Pro（3.68 美元）便宜约 4 倍。</p><p><strong class="runin">编码 Agent 指数。</strong> <span class="tag tag-tip">第三方</span>在 DeepSeek Harness（DSH）中以最高强度运行，得 49 分，比 10 月同尺寸版本的 37 分高 12 分，与 Kimi K3.1 Pro 并列开源权重第一。DSH 会压缩长对话，没有尝试触及上下文上限。DeepSeek 自报 Terminal-Bench 4.1 为 61.1%（Claude Code），AA 在 DSH 中测得 54%。每任务 0.43 美元，Kimi K3.1 Pro 为 2.94 美元。AA 列出的参数量为总参数 552B、激活 16B。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>独立评测确认了提升，但也显示分数明显依赖 harness 是否压缩上下文；同一模型在不同 harness 下的 Terminal-Bench 分数相差数个百分点到更多，比较时应注明 harness。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及开源模型的独立评测结果和 harness 对评测分数的影响。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读两条帖子即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2132946751778955542" target="_blank" rel="noopener">Intelligence Index <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2133008110524805444" target="_blank" rel="noopener">Coding Agent Index <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">今天 X 上的 AI 讨论较多的是 Google Research 的哈希表论文、Anthropic 的 Agent 团队报告和 Claude Code 的新功能。以下互动数为 12 月 16 日上午查看时的约数。<strong>Google Research 官方</strong> · <a href="https://x.com/GoogleResearch/status/2132923152879759738" target="_blank" rel="noopener">35 年后，一个经典计算机科学问题被解决：哈希表被证明需要随机性</a>12 月 16 日 03:38（Asia/Shanghai），点赞约 8,600，书签约 2,700。点评：<span class="tag tag-ok">官方</span>理论计算机科学结果，不是 AI 模型进展，但在 AI 研究者账号中传播较广。<strong>Claude 开发者官方</strong> · <a href="https://x.com/ClaudeDevs/status/2132951643415367772" target="_blank" rel="noopener">Claude Code 现在可以语音对话</a>12 月 16 日 05:31（Asia/Shanghai），点赞约 7,700。点评：<span class="tag tag-ok">官方</span>内容见第 7 节。<strong>Anthropic 官方</strong> · <a href="https://x.com/AnthropicAI/status/2132907661876142081" target="_blank" rel="noopener">Anthropic Institute 新报告：Agent 团队如何改变 Anthropic 的研究方式</a>12 月 16 日 02:36（Asia/Shanghai），点赞约 3,800，书签约 2,400。点评：<span class="tag tag-ok">官方</span>书签约为点赞的六成，说明不少人打算之后细读。内容见第 2 节。<strong>Anthropic 的 Addy Osmani</strong> · <a href="https://x.com/addyosmani/status/2132737146096353512" target="_blank" rel="noopener">How I use Claude Code to build apps（长文）</a>12 月 15 日 15:18（Asia/Shanghai），点赞约 3,700，书签约 7,800。点评：<span class="tag tag-tip">第三方</span><span class="tag-q">本人经验</span>书签约为点赞的两倍，是本窗口关注名单账号中书签最多的帖子之一。<strong>Google DeepMind 官方</strong> · <a href="https://x.com/GoogleDeepMind/status/2132898781733761348" target="_blank" rel="noopener">Lyria 4 音乐模型</a>12 月 16 日 02:01（Asia/Shanghai），点赞约 3,400。点评：<span class="tag tag-ok">官方</span>可按用户自己的录音规划歌曲结构，分段、风格或分轨修改而不必从头生成。<strong>Claude 开发者官方</strong> · <a href="https://x.com/ClaudeDevs/status/2132891939620225367" target="_blank" rel="noopener">Claude Code 可以帮你构建评测并在其上爬坡</a>12 月 16 日 01:34（Asia/Shanghai），点赞约 3,100，书签约 3,300。点评：<span class="tag tag-ok">官方</span>书签多于点赞。内容见第 6 节。<strong>NVIDIA AI 官方</strong> · <a href="https://x.com/NVIDIAAI/status/2132869189526512018" target="_blank" rel="noopener">发布 Nemotron 3.5 Decision</a>12 月 16 日 00:03（Asia/Shanghai），点赞约 1,200，书签约 580。点评：<span class="tag tag-ok">官方</span>内容见第 3 节。<strong>PixVerse 官方</strong> · <a href="https://x.com/PixVerse/status/2132648926906097676" target="_blank" rel="noopener">PixVerse V7 is now live</a>12 月 15 日 09:28（Asia/Shanghai），点赞约 870。点评：<span class="tag tag-ok">官方</span>内容见第 5 节。<strong>Sakana AI 官方</strong> · <a href="https://x.com/SakanaAILabs/status/2132652765755359386" target="_blank" rel="noopener">发布 Sakana Code 与 Fugu Max v2</a>12 月 15 日 09:43（Asia/Shanghai），点赞约 800。点评：<span class="tag tag-ok">官方</span>同一发布的日文帖点赞约 5,300、书签约 4,300。内容见第 2 节。<strong>Arena 官方</strong> · <a href="https://x.com/arena/status/2132948985224794121" target="_blank" rel="noopener">GPT-6.3 Astra（Max）成为 Text Arena 第一，1549 分</a>12 月 16 日 05:20（Asia/Shanghai），点赞约 540。点评：<span class="tag tag-tip">第三方</span>比第二名 Gemini 4 Carbon（High）高 21 分，比 GPT-6.2 Astra（Max）高 88 分。<strong>World Labs 官方</strong> · <a href="https://x.com/theworldlabs/status/2132901249418985480" target="_blank" rel="noopener">计划 2027 年初发布 Atlas 模型权重</a>12 月 16 日 02:10（Asia/Shanghai），点赞约 230。点评：<span class="tag tag-ok">官方</span>World Labs 称这是其对开放模型生态的首次贡献。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>WorkMem 维护随决策变化而修订的工作记忆，ProjectBench 72.16%，比最强基线高 16.16 个百分点</td></tr>
+      <tr><td>RSI</td><td>Anthropic：内部约 43,000 个 Agent 同时运行，team scaling factor 0.38–0.91；Sakana 开源 Sakana Code，称让 harness 与模型共进化；RSI-Drift 显示环境悄悄变化后准确率大幅下降；RSI-Audit 最好成绩 57.5%</td></tr>
+      <tr><td>能力进展</td><td>Gemini Decision 2 在 AA Decision Index 得 79 分并列第一；开源 Nemotron 3.5 Decision 得 66 分</td></tr>
+      <tr><td>世界 / 具身</td><td>JiT-World 用编码 Agent 按需搭建包围盒，视频模型据此生成可探索世界</td></tr>
+      <tr><td>视频生成</td><td>PixVerse V7 正式发布，Beta 模式一次生成最长 60 秒；Google Flow 创作 Agent 支持 60 秒多镜头成片；VideoGym 显示后训练难以让视频模型学会推理</td></tr>
+      <tr><td>用法</td><td>Claude Code /eval-builder 用历史 PR 构建代码审查评测；WhatsApp WaOps 用版本化技能和平台审批部署运维 Agent</td></tr>
+      <tr><td>评测落地</td><td>Claude Code 语音对话测试版；AA：DeepSeek-V4.1-Flash-1214 智能指数 41、编码 Agent 指数 49</td></tr>
+      <tr><td>X 热点</td><td>Google Research 哈希表论文约 8,600 赞；Claude Code 语音对话约 7,700 赞；Anthropic Agent 团队报告约 3,800 赞</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 关注 RSI 的读者，可以先读 Anthropic 报告的要点列表和第 4 节，再看 RSI-Drift 的配对设计和 Sakana 关于共进化的段落。关注 Agent 成本的读者，可以看两篇决策模型文章的开头。关注视频的读者，可以看 PixVerse V7 发布页的规格部分，再看 Flow Agent 的功能列表。关注 coding agent 用法的读者，可以读 Addy Osmani 关于评测和爬坡的帖子。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-16 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
