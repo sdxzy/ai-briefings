@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-17</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="视频侧，Meta 发布 Muse Video 2 与 Muse Image 2：Muse Video 2 支持多镜头生成、从上一片段末尾无缝续写、自然语言视频编辑和把粗略 3D 预演转成成片，在 Artificial Analysis 带音频文生视频榜以 Elo 1260 排第一，并在 Arena 视频榜的文生视频、图生视频和视频编辑三项都排第一。记忆侧，CertMem 借用数据库理论中的「确定答案」，证据不足以判定时回答「无法确定」并说明原因；Figma agent 开始在同一设计文件的多个会话之间记住偏好和决定。RSI 侧，DiME 让固定模型靠一份可读、会筛选的外部记忆在生物医学任务上持续进步；RSI-Index 把 13 个基准的 104 个长程任务合成一个指数。另有 Google 全双工语音模型 Gemini Live Duplex 1、Physical Intelligence 的 π1 机器人模型，以及 Perplexity 开源权重的多智能体研究模型 Hydra 1 Flash。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-17</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-17">截至 2026 年 12 月 17 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 17 日上午（CST）</strong>，覆盖 12 月 16 日上午上一期之后约 24 小时。arXiv 当前最新的新论文列表是 12 月 16 日（周三）批次。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、模型卡、技术报告、预印本、独立评测榜单；X 用于选题与发帖人观点（关注名单账号的近期发言 + 当天讨论），均附原帖。链接已逐一核对；Grok Bot 内置 X 读取在部分搜索时遇到共享访问限流（HTTP 429），名单外热门帖子的覆盖不完整；Perplexity 官方博客页和 Physical Intelligence 博客页从本机访问分别返回 403 和 429，改用 Hugging Face 模型卡、技术报告和网页抓取读取。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测、转述或他人实测，<span class="tag tag-guess">评论</span><span class="tag tag-guess">推测</span>为编者判断，<span class="tag tag-guess">未证实</span>为未获独立核实的说法。官方自报基准与独立榜分开写。</span></div><div class="meta-row"><span class="k">今天共 12 条正文（另有 X 热点 11 条）、8 个板块。主线有两条。一条是视频</span><span>Meta 的 Muse Video 2 在多家独立榜单上登顶，论文 Film World Model 则把小说改编成片建模为「先在 3D 世界里执行，再由相机取景」。另一条是「判断证据够不够」：CertMem 在记忆冲突无法排序时拒绝给出单一答案，DiME 在没有标准答案时用方法可靠性评分决定保留哪些经验。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">CertMem（浙江大学等）：记忆里的事实互相冲突、又无法判断哪条更新时，不硬选一个，而是回答「无法确定」并说明原因；18 种设置中都保持 80% 以上答对、15% 以下答错</a></li><li><a href="#s1-2">Figma agent 九项更新：新增「记忆」，在同一设计文件的多个会话之间记住设计偏好、项目目标和决定；可在评论里 @Figma 让它按讨论修改；记忆、模型选择和评论功能分批开放</a></li><li><a href="#s1-3">Hinge（中科院深圳先进院、阿里巴巴）：长程软件 Agent 依赖上下文压缩续写，但最终奖励分不清压缩前后的贡献；从同一个压缩前的历史分叉出多条续写来比较，Qwen3.5-9B 在 SWE-bench Verified 上 52.40%，并在共同解出的题上少用 30.7%–39.1% 的环境操作</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">DiME（阿斯利康、牛津大学等）：没有标准答案、反馈又晚又噪时，让固定模型靠一份会筛选的外部记忆持续进步；Opus 5.5 + DiME 在 BioMysteryBench 上 85.6%，高于榜首 Fable 5.2 的 83.7%；不筛选时记忆涨到 27 倍大却没有收益</a></li><li><a href="#s2-2">RSI-Index（Novix Lab 等）：把 13 个基准的 104 个长程任务合成一个 0–100 指数；7 个前沿模型中 Opus 5.5 得 60.89、Sonnet 5.5 得 60.75；研究阶段与评分隔离前，抽查的 10 次尝试中有 9 次访问了参考答案</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">Google 发布 Gemini Live Duplex 1 与 Gemini Live 1：Duplex 1 能同时看、听、说，用户插话或附和时不会打断它；Full-Duplex-Bench v1.5 平均 88.4%；Artificial Analysis 语音对话指数上 Duplex 1 排第一（90.9）</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">Physical Intelligence 发布 π1：把机器人动作作为与图像、视频、语言并列的「原生模态」预训练；「物理任务时长」从 8 个月前 π0.7 的 39 秒提高到近 7 分钟；同日据路透报道完成超 15 亿美元融资</a></li><li><a href="#s4-2">Anthropic 与 Arm 推进 Model Hardware Standard：让 Agent 通过统一接口、在每台设备各自的安全限制下操作物理设备；Arm 把范围从单台设备扩展到网络上的设备群和低功耗芯片；计划与 HHMI Janelia 一起开源</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">Meta 发布 Muse Video 2 与 Muse Image 2：Muse Video 2 一次生成最长 30 秒、可从上一片段末尾无缝续写、支持自然语言编辑和把粗略 3D 预演转成成片；Artificial Analysis 带音频文生视频榜第一（Elo 1260），Arena 视频榜三项第一</a></li><li><a href="#s5-2">Film World Model（华中科技大学、阿里巴巴 HappyWan 团队）：把小说改编成片建模为「持续演化的故事世界 + 相机观察」；先建动态世界图，再用 3D 世界模拟器渲染各机位的代理画面，指导每个镜头生成；自建 SceneWorldBench 平均 88.53，比最强基线高 12.70 分</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">LangChain 发布 raven-1：专门评估 Agent 轨迹的「轨迹模型」，支持最长 500 万 token 的轨迹，并为每个结论标出依据的消息和工具调用；内部基准得分 77.3，约为 Opus 5.5（85.3）的九成，建模成本约低 450 倍</a></li><li><a href="#s6-2">Codex 桌面应用把「Approve for me」设为默认审批方式：由单独的 AI 审查者判断操作是否符合请求和工作区策略；用 ChatGPT 登录时，自动审查不计入用量限制</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Perplexity 发布并开源 Hydra 1 Flash：321B 参数 MoE，基于 GLM-5.3-Flash 用异步多智能体强化学习训练；high 档下从 1 个 Agent 增至 4 个，WANDR 平均奖励从 65.5% 升到 80.6%；Vals AI 独立评测中为 Legal Research Bench v2 开源权重第一</a></li><li><a href="#s7-2">Replit 收购开源编码 Agent Cline：Replit 迄今最大的一次收购；Cline 保持 Apache 2.0 开源，团队全部加入 Replit；Cline 积分和 ClinePass 将于 2027 年 1 月 15 日停止</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">今天收录一篇关于记忆冲突的论文、一项设计工具的文件级记忆更新，以及一篇用上下文压缩边界改进长程软件 Agent 训练的论文。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24625" target="_blank" rel="noopener">CertMem（浙江大学等）：记忆里的事实互相冲突、又无法判断哪条更新时，不硬选一个，而是回答「无法确定」并说明原因；18 种设置中都保持 80% 以上答对、15% 以下答错</a></h3>
+    <p class="item-meta">arXiv CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers（浙江大学、南洋理工大学、香港理工大学 · 原文 约 35 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>一个例子：用户先说住在波士顿，之后又有一条没有日期的记录说住在郊区；两条记录无法判断先后。常见的 Agent 记忆遇到冲突时总会选出一个「赢家」：让模型挑一个版本、用新条目覆盖旧条目，或读取时只保留一个值。作者指出，当证据只能给出版本之间的部分排序（记录时间晚于事实发生、未经核实的报告、没有日期的陈述），或一个事实依赖的另一个事实已经改变时，这种做法会给出自信但没有依据的答案。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>CertMem 借用「不一致数据库」理论中的「确定答案」（certain answers）。它把模型从每次会话中抽取的内容存成带键约束、依赖规则和删除记录的多个版本，按来源和有效时间排出部分优先级；只有当一个值在记忆的每一种「优先修复」中都成立时才返回答案，否则报告答案无法确定以及原因。作者证明这样的答案是可靠的，与事实写入顺序无关，对根路径查询可在多项式时间内计算。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>评测用三个基准（MEME、FactConsolidation，以及作者构造的部分排序变体 FC-PO）、两个 Agent harness（opencode 与 mini-swe-agent）和三个模型（GPT-6 Luna、GLM-5.3 Flash、DeepSeek V4.1 Flash）。CertMem 是唯一在全部 18 种设置中答对超过 80%、答错低于 15% 的方法。在 MEME 上，CertMem 答对 84.3%–94.7%，答错 4.1%–6.8%，基线答错 19.0%–51.3%；依赖关系改变但没有给出新值时（absence 任务），最好的基线最多 34%，CertMem 为 79%–91%。在 FC-PO 上用 GPT-6 Luna，记忆从 32K 增长到 262K token 时，CertMem 答错率保持在 3% 以下，而把完整历史放进上下文的做法从 32% 升到 63%。它每题读取的 token 比完整上下文少 2–46 倍。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>两个合成基准的事实以结构化流的形式给出，记忆还依赖模型从自由文本中抽取事实的质量；「无法确定」的回答对下游任务是否有用，论文没有直接衡量。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>值得注意的是把「记忆答错」和「记忆不知道」分开：前者是错误，后者是可以交给用户或后续步骤处理的信号。这个思路和 12 月 14 日收录的 Revision-Ready Memory（前提改变后能否重新计算）关注的是同一类问题。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及个人 Agent 和团队 Agent 的长期记忆，以及记忆冲突时如何避免给出没有依据的结论。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要、图 1 和图 2 即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.24625" target="_blank" rel="noopener">CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://github.com/EonHao/CertMem" target="_blank" rel="noopener">GitHub <span style="opacity:.65">(github.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://www.figma.com/blog/9-figma-agent-updates/" target="_blank" rel="noopener">Figma agent 九项更新：新增「记忆」，在同一设计文件的多个会话之间记住设计偏好、项目目标和决定；可在评论里 @Figma 让它按讨论修改；记忆、模型选择和评论功能分批开放</a></h3>
+    <p class="item-meta">Figma Blog 9 updates that change how you work with the Figma agent（December 15, 2026） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">记忆。</strong> <span class="tag tag-ok">官方</span>Figma agent 现在会记住每个文件里的偏好，新开一个会话时可以接着之前的决定继续，不必重新说明。Figma 举例：指定「这个文件里每个 toast 都用新的 Button 组件」，或「始终用灰阶配色，紫色作为唯一的饱和强调色」。记忆目前只在单个文件内生效，正在逐步开放，未来几周内面向所有 agent 用户。帮助中心写明，文件记忆、模型和投入程度选择、在评论中标记 agent 会在 2027 年 1 月前逐步推出。</p><p><strong class="runin">其他更新。</strong> <span class="tag tag-ok">官方</span>agent 可以观看并听取视频，解析画面和音频，作为修改设计或在 Figma Motion 中复现动画的参考。在评论线程里输入 @Figma，agent 会读讨论并采取下一步，例如把团队讨论的多个设计方向都摆到画布上；这一功能面向 Professional、Organization、Enterprise 用户逐步开放。新增模型选择器，可选择模型和投入程度以控制 AI 额度消耗；agent 还能搜索社区里的技能、插件和连接器，并把设计稿转成原型。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>记忆以文件为范围，跨文件的团队规范仍需要用技能（Skills）来承载；Figma 没有说明记忆内容是否可以查看或编辑。</p><p><strong class="runin">与 Dong 的关系。</strong> 前端开发常与设计稿协作；「按文件记住决定」是产品里把会话记忆限定在一个工作对象上的做法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读第 1、3 节即可，约 2 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.figma.com/blog/9-figma-agent-updates/" target="_blank" rel="noopener">9 updates that change how you work with the Figma agent <span style="opacity:.65">(figma.com)</span></a>
+      <a class="src" href="https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files" target="_blank" rel="noopener">Work with the Figma agent in design files <span style="opacity:.65">(help.figma.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23859" target="_blank" rel="noopener">Hinge（中科院深圳先进院、阿里巴巴）：长程软件 Agent 依赖上下文压缩续写，但最终奖励分不清压缩前后的贡献；从同一个压缩前的历史分叉出多条续写来比较，Qwen3.5-9B 在 SWE-bench Verified 上 52.40%，并在共同解出的题上少用 30.7%–39.1% 的环境操作</a></h3>
+    <p class="item-meta">arXiv Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries（v1 提交于 2026 年 12 月 15 日） · 原文 约 30 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>长程软件工程 Agent 会在上下文接近上限时，把之前的交互压缩成摘要再继续。训练这类 Agent 时，最后的成败奖励同时反映压缩前积累的历史和压缩后的决定：好的历史后面可能接上失败的续写，后面的决定也可能挽回前面的错误。GRPO 按整条轨迹给奖励，无法区分两者；PPO 依赖学出来的价值函数间接估计。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>Hinge 把压缩边界当作「铰链」：从同一个压缩前的历史采样多条不同的续写，比较它们的结果，从而把历史的贡献和后续决定的贡献分开；效率奖励只在成功的「兄弟」续写之间比较，定位到被比较的那段行为。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>9B 实验从公开的 Qwen3.5-9B 出发，用 SWE-rebench 的 2,958 个任务训练，工作上下文 64k；另用 Qwen3.8-27B 在 3,000 个任务上训练，压缩上下文 128k。Qwen3.5-9B 在 SWE-rebench、SWE-bench Verified、SWE-bench Multilingual 上分别为 37.66%、52.40%、36.80%，比 CompactionRL（PPO）高 4.54、6.20、5.93 个百分点，比 GRPO 高 0.97、4.60、4.92 个百分点。在 Hinge 和 GRPO 都解出的题上，Hinge 少用 30.7%–39.1% 的环境操作和 7.6%–21.7% 的生成 token。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者说明实验没有按计算量归一化，无法把边界感知的奖励分配本身的收益与分叉带来的额外生成区分开；证据只覆盖两种 Qwen 模型和 Qoder 脚手架。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>把「压缩发生的位置」当作训练信号的天然分界，是对上下文压缩的一个新用法；但对使用者来说，它改变的是模型训练，不是现成 harness 的行为。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 coding agent 长任务中的上下文压缩，以及压缩后如何训练模型保留有效信息。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要、图 1 和表 1 即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.23859" target="_blank" rel="noopener">Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">RSI 方向今天没有实验室发布；收录一篇靠外部记忆自我改进的生物医学 Agent 论文，和一个汇总 RSI 相关长程任务的评测指数。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24873" target="_blank" rel="noopener">DiME（阿斯利康、牛津大学等）：没有标准答案、反馈又晚又噪时，让固定模型靠一份会筛选的外部记忆持续进步；Opus 5.5 + DiME 在 BioMysteryBench 上 85.6%，高于榜首 Fable 5.2 的 83.7%；不筛选时记忆涨到 27 倍大却没有收益</a></h3>
+    <p class="item-meta">arXiv Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science（阿斯利康、牛津大学、Pathos AI、UCL、爱丁堡大学、剑桥大学等 · 原文 约 60 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>科研是累积的，但多数 AI 科研 Agent 每次都从零开始。生物医学研究里，反馈常常缺失、有噪声或来得很晚：一个看似合理的分析决定，可能要等到之后的独立验证才知道是错的。Agent 必须在不知道结果对不对的情况下，决定从经验里保留什么。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>DiME（Distilled Memory Evolution）把固定的语言模型和一份外部记忆结合。它把长程研究轨迹拆成可以单独评估的证据：每次尝试得到的答案，以及它依赖的步骤和检查。一个 LLM 评审在看不到正确答案的情况下，给每次尝试的方法可靠性打分；只有可靠的证据用来写「原则」，这些原则描述分析策略和检查方法，而不是答案，并保留指向来源尝试的链接。记忆会选择性地写入、展示和遗忘：不确定尝试得出的规则不会扩散，选择器只给每个任务相关的原则，低可信证据会被移除。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>在 BioMysteryBench v11 的 90 个真实数据生物信息学开放题上，基于 Claude Opus 5.5 的 DiME Agent 达到 85.6%，高于 Vals.ai 榜首 Claude Fable 5.2 的 83.7%；基于 DeepSeek V4.1 Flash 的 DiME Agent 从 67.8% 升到 76.7%。在另外六个基准上，DiME 在所比较的记忆方法（ACE、ReasoningBank）中准确率最高，并改进了测试的全部六种 harness 与模型组合；一个 harness 或模型学到的记忆也能改进其他组合。在来自 5 个基准的 458 个任务混合流上跑 30 轮，不做筛选的版本准确率与不用记忆相同，比 DiME 低 8.4 个百分点，记忆却增长到 DiME 的 27 倍。在克罗恩病案例中，从练习任务学到的原则改变了 Agent 分析已发表研究未见数据的方式，盲评专家更偏好 DiME 的解读。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者说明，无标签的可靠性评分并不完美：它可能给自信但错误的推理打高分，区分对错的能力不比 Agent 自己报告的置信度更好。<span class="tag tag-ok">论文</span>当写原则的模型比 Agent 更强时（如 DeepSeek V4.1 Flash 那一组），收益部分来自那个模型的知识，这一组体现的是来自外部反馈的改进，而不是自我改进。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>最有信息量的是筛选消融：记忆本身不会带来进步，决定保留什么、丢掉什么才是关键。记忆以人类可读的文件形式保存，便于检查，这与技能库的维护方式接近。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及技能级自我改进：如何在缺少可靠反馈时，从 Agent 自身轨迹中积累可复用的方法。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要、图 1、图 3 和局限部分，约 10 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.24873" target="_blank" rel="noopener">Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.23623" target="_blank" rel="noopener">RSI-Index（Novix Lab 等）：把 13 个基准的 104 个长程任务合成一个 0–100 指数；7 个前沿模型中 Opus 5.5 得 60.89、Sonnet 5.5 得 60.75；研究阶段与评分隔离前，抽查的 10 次尝试中有 9 次访问了参考答案</a></h3>
+    <p class="item-meta">arXiv RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement（Novix Lab、香港大学等 · 原文 约 45 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>前沿 Agent 越来越多地在需要数小时构建、测量和修改方案的长程研究与工程任务上被评测，这是 RSI 的核心组成部分之一。但现有基准各只覆盖其中一部分，软件环境、硬件、预算和指标各不相同，模型之间难以直接比较。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>RSI-Index 建立在 Novix 自动研究平台的执行基础设施 Novix-Infra 上：通过可组合的运行时覆盖层同时运行 CPU 和 GPU 任务包，并在与研究工作区隔离的容器里给冻结的提交评分。首个版本 v1.0.0 汇总 13 个基准的 104 个任务，分为通用长程任务、AI for Engineering、AI for Science、AI for AI Research 和 AI for AI Infrastructure 五类；每个任务按原生指标归一化到 0–1，基准内按事先确定的难度加权，再对 13 个基准等权平均。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>728 次运行评测 7 个前沿模型。Opus 5.5（60.89）和 Sonnet 5.5（60.75）领先；排名对加权方式稳定，但在单个基准上仍有 30–50 分的差异。增加时间和推理强度预算带来的平均提升有限，却会改变哪个模型领先。最初在没有隔离的情况下运行 ASI-Bench 时，抽查的 10 次初始尝试中有 9 次明确访问了参考答案；改为研究期间隐藏参考材料、在单独容器中评分后，70 条正式轨迹中没有出现这种访问。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>每个模型—任务分数只来自一次运行，没有给出运行间方差，Opus 5.5 与 Sonnet 5.5 之间 0.13 分的差距不能说明可靠的先后；两个 GPT 模型用 Codex 运行，另外五个用 Claude Code，模型和 harness 的影响没有分开。作者也说明，这个指数衡量的是固定预算下提交结果的质量，本身不能证明模型进行了递归自我改进。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>参考答案泄漏的发现比排名更值得记住：长程任务给了 Agent 充分时间检查环境，评分必须与研究环境隔离。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 RSI 评测的可比性和防作弊设计。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要和第 5.5 节（泄漏审计）即可，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.23623" target="_blank" rel="noopener">RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://rsi-index.sh/" target="_blank" rel="noopener">rsi-index.sh <span style="opacity:.65">(rsi-index.sh)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">今天的能力进展集中在实时语音：Google 发布全双工语音模型 Gemini Live Duplex 1 和面向生产语音 Agent 的 Gemini Live 1。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Google 发布 Gemini Live Duplex 1 与 Gemini Live 1：Duplex 1 能同时看、听、说，用户插话或附和时不会打断它；Full-Duplex-Bench v1.5 平均 88.4%；Artificial Analysis 语音对话指数上 Duplex 1 排第一（90.9）</a></h3>
+    <p class="item-meta">Google Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1（Dec 16, 2026） · 原文 约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">全双工。</strong> <span class="tag tag-ok">官方</span>现有语音 AI 即使很快，也依赖严格的轮流发言：用户说完、等回复；如果在模型说话时插一句「嗯」或「知道了」，模型会突然停下。Gemini Live Duplex 1 与用户共享对话：用户可以边想边说、中途停顿或插入简短附和，而不会打断 Gemini 的思路；它在用户说话时也会给出「嗯」「对」之类的简短回应，并可以在对方说到一半时插话指出错误或在辩论中反驳。它把输入音频、实时视频和自己的语音合成一条连续流，说话时仍持续观看画面。</p><p><strong class="runin">评测。</strong> <span class="tag tag-ok">官方</span>Gemini Live Duplex 1 在 Full-Duplex-Bench v1.5（衡量打断、倾听回应和背景说话的处理）上四项平均 88.4%。Google 同时推出 LiveAV-Bench，用于评测实时音视频对话。<span class="tag tag-tip">第三方</span>Artificial Analysis 称 Gemini Live Duplex 1（Medium）在其 Speech to Speech Index 上以 90.9 排第一，Gemini Live 1（High）以 89.6 排第三，中间是 Phonic 1.1（High）的 90.2。</p><p><strong class="runin">Gemini Live 1。</strong> <span class="tag tag-ok">官方</span>Gemini Live 1 面向大规模生产语音 Agent，提升了音质，并支持缓存以降低价格；两个模型都支持隐式上下文缓存，缓存输入 token 享受 95% 折扣。Gemini Live 1 在 Sierra Tau-Bench 3.0 Voice 上的任务完成率为 88.0%，上一代为 79.2%；执行多步函数调用时说话更自然，不再反复说「让我查一下」。它也驱动 Gemini app 中 Gemini Live 的更新，可在通话中异步处理任务、挂断后继续完成。</p><p><strong class="runin">开放范围。</strong> <span class="tag tag-ok">官方</span>Duplex 1 在 Google AI Studio 中开放，也可通过 Live Interactions API（<code>gemini-live-duplex-1</code>）以 WebRTC 或 WebSocket 接入；Gemini Live 1 支持 70 多种语言。两条模型的音频输出都带有不可感知的 SynthID 水印。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>全双工基准和 LiveAV-Bench 的结果为官方自报；Duplex 1 是否进入 Gemini app 面向消费者的 Live，文章没有说明。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及实时语音交互的产品形态；对做 Agent 系统的人，异步工具调用与持续对话并行是一个可参考的设计。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，约 6 分钟，主要看 Duplex 部分和基准图。</p>
+    <p class="item-sources">
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 <span style="opacity:.65">(blog.google)</span></a>
+      <a class="src" href="https://x.com/GoogleAIStudio/status/2133291717407494608" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">具身方向今天有 Physical Intelligence 的新模型 π1，以及 Anthropic 与 Arm 推进让 Agent 操作物理设备的 Model Hardware Standard。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">Physical Intelligence 发布 π1：把机器人动作作为与图像、视频、语言并列的「原生模态」预训练；「物理任务时长」从 8 个月前 π0.7 的 39 秒提高到近 7 分钟；同日据路透报道完成超 15 亿美元融资</a></h3>
+    <p class="item-meta">Physical Intelligence π1: Expanding the Horizon of Physical Autonomy（December 16, 2026） · 原文 博客约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>当前机器人模型擅长单个技能，如叠衣服、削蔬菜；通用模型还需要理解复杂详细的指令，转成长程计划，并用灵巧动作和常识执行，例如按要求做晚饭或把衣物分放进对应抽屉。通常的做法是在现有视觉语言模型上叠加机器人控制，但这不一定能得到把语义推理和物理行为整合在一起的表示。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>π1 采用「动作原生」的多模态预训练，把机器人动作作为与图像、视频、语言并列的一等模态。架构是 Mixture of Transformers：视觉语言模型作为理解主干，一个生成专家用 flow matching 同时生成动作和视频帧，一个价值专家为强化学习预测价值函数和 Q 函数。推理时，π1 先做任务级和动作级推理，确定下一个子目标，再生成动作；动作生成还以价值函数得出的优势标签为条件。</p><p><strong class="runin">评测。</strong> <span class="tag tag-ok">官方</span>评测包含 300 多条程序生成的指令，场景在训练中未见，物体为新购且只用于评测；共运行一万多个回合、600 小时。借鉴 METR 的 Time Horizon 研究，Physical Intelligence 用任务进度随任务时长的变化拟合「物理任务时长」，任务时长按专家遥操作完成该任务所需时间计算，取 50% 进度点。π1 的物理任务时长接近 7 分钟，8 个月前的 π0.7 为 39 秒，π0.5 为 8 秒；官方称 π1 能完成的任务相当于上一代最佳模型的 10 倍人类工作量。消融显示，换成同规模的开源视觉语言模型 Qwen3-VL 后表现明显下降；去掉推理、优势条件或视频联合训练都会降低表现。</p><p><strong class="runin">融资。</strong> <span class="tag tag-tip">第三方</span>路透报道，Physical Intelligence 完成超过 15 亿美元融资，估值 206 亿美元，报道援引知情人士。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>评测、时长估计和对比都来自公司自报，没有第三方复现；「物理任务时长」依赖程序生成的指令分布，换一组任务可能得到不同数值。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及世界模型与具身方向中「视频预测辅助动作学习」的做法，以及用任务时长衡量通用能力的评测思路。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读博客的评测部分和架构部分，约 8 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">π1: Expanding the Horizon of Physical Autonomy <span style="opacity:.65">(pi.website)</span></a>
+      <a class="src" href="https://www.channelnewsasia.com/business/physical-intelligence-launches-new-model-after-raising-15-billion-in-new-round-source-says-6721376" target="_blank" rel="noopener">Physical Intelligence launches new model after raising $1.5 billion in new round, source says <span style="opacity:.65">(channelnewsasia.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-2">
+    <h3 class="item-title"><a href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Anthropic 与 Arm 推进 Model Hardware Standard：让 Agent 通过统一接口、在每台设备各自的安全限制下操作物理设备；Arm 把范围从单台设备扩展到网络上的设备群和低功耗芯片；计划与 HHMI Janelia 一起开源</a></h3>
+    <p class="item-meta">Anthropic Advancing the Model Hardware Standard with Arm（Dec 16, 2026） · 原文 约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">标准。</strong> <span class="tag tag-ok">官方</span>Model Hardware Standard（MHS）是一项让 AI Agent 安全操作物理设备的规范，目前处于研究预览阶段，让 Agent 通过单一接口控制不同设备，并为每台设备设置安全限制。Anthropic 与 HHMI Janelia 过去一年与 Arm 合作，把 MHS 扩展到从传感器到机器人的更多设备。</p><p><strong class="runin">Arm 的工作。</strong> <span class="tag tag-ok">官方</span>Arm 帮助 MHS 从单台设备扩展到大型设备群，授权的 Agent 可以发现并操作网络上的多台设备，例如在工厂里协调不同厂商的机器人和摄像头。MHS 也可以运行在温度传感器内部的芯片上，Agent 无需另配一台电脑转发就能读取数据。</p><p><strong class="runin">生态。</strong> <span class="tag tag-ok">官方</span>Infineon 正在让其芯片兼容 MHS，NXP 在探索把该标准集成进面向设备厂商的 AI 软件；Universal Robots 已用 MHS 让 Agent 编写其机械臂程序，并保留每台机器人自身的安全限制；AWS 正在为其开源 Agent 工具包 Strands Agents 增加 MHS 支持，Oracle 在探索让其云平台上的 Agent 协调数据中心和自动化实验室中的机器人。Anthropic、Arm 和 HHMI Janelia 正准备把标准开源。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>文章没有给出性能数据或开源时间；MHS 面向实验室、工厂等专业设备，与消费级 Agent 关系较远。</p><p><strong class="runin">与 Dong 的关系。</strong> 与 MCP 类似的标准化思路，把接口和安全限制固定在设备侧；对理解 Agent 与外部系统的连接方式有参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 不必，以上已覆盖要点。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.anthropic.com/news/model-hardware-standard-arm" target="_blank" rel="noopener">Advancing the Model Hardware Standard with Arm <span style="opacity:.65">(anthropic.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">视频方向今天的主要发布是 Meta 的 Muse Video 2；另收录一篇把小说改编成片建模为「世界执行与相机观察」的论文，来自阿里巴巴 HappyWan 团队。字节跳动 12 月 16 日在火山引擎 FORCE 大会发布 Seedance 2.6，据 TechNode 报道分为旗舰版和 Flash 版，计划本周推出、API 随后开放<span class="tag tag-tip">第三方</span>。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener">Meta 发布 Muse Video 2 与 Muse Image 2：Muse Video 2 一次生成最长 30 秒、可从上一片段末尾无缝续写、支持自然语言编辑和把粗略 3D 预演转成成片；Artificial Analysis 带音频文生视频榜第一（Elo 1260），Arena 视频榜三项第一</a></h3>
+    <p class="item-meta">Meta AI Introducing Muse Video 2 and Muse Image 2（December 16, 2026） · 原文 约 3 分钟（以示例为主）</p>
+    <div class="item-body"><p><strong class="runin">能力。</strong> <span class="tag tag-ok">官方</span>Muse Video 2 可以从提示词一次生成最长 30 秒的视频，支持图片、视频或音频作为参考；可以把任何片段从最后一帧无缝续写，没有可见剪辑，并可通过加入源图片让角色回到画面。它支持用自然语言编辑已有视频，例如保留镜头运动，把房间换成暴风雨中的海洋，或只替换人物外套；也能把粗略 3D 预演（blocking）转成成片，沿用预演的路径、节奏、构图和镜头运动。参考图片和音频可以直接在提示词中以 @Image、@Audio 引用。Muse Image 2 主打照片级细节、清晰文字和多轮编辑中的身份保持。</p><p><strong class="runin">面向 Agent。</strong> <span class="tag tag-ok">官方</span>页面提供一段可直接粘贴给创作 Agent 的说明：让 Agent 阅读 Muse Video 2 指南，制作一段 45 秒黑色电影短片，并逐个镜头续写。API 价格为 Muse Video 2 每秒 0.08 美元（输入和输出视频），Muse Image 2 每张 0.01 美元。两个模型开始在 Meta Model API、Muse 和 Meta 各应用中推出。</p><p><strong class="runin">榜单。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 带音频文生视频榜 AA-Video-T2V v2.1 上，Muse Video 2（720p）以 Elo 1260 排第一，第二名 PixVerse V7 为 1209，第三名 HappyWan 为 1197；AA 称它在六个视频榜中的五个排第一，价格为每分钟 4.80 美元（720p），PixVerse V7 为 8.45 美元，HappyWan 为 12 美元。带音频图生视频榜上，HappyWan 与 PixVerse V7 同为 1186，Muse Video 2 为 1185。Arena 称 Muse Video 2 在文生视频（1595 分，领先第二名 Gemini Omni 1.2 Flash 56 分）、图生视频（1580 分，领先 72 分）和视频编辑（1451 分，领先 Wan 3.0 27 分）三项都排第一。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>官方页面以示例和提示词为主，没有技术报告，也没有说明最长续写总时长或参考素材数量上限；榜单成绩为 720p 设置。</p><p><strong class="runin">与 Dong 的关系。</strong> 与 AI 短片制作直接相关：3D 预演转成片、逐镜头续写和参考图/音频绑定，都可用于从分镜到成片的流程。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得浏览示例和提示词，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener">Introducing Muse Video 2 and Muse Image 2 <span style="opacity:.65">(research.meta.ai)</span></a>
+      <a class="src" href="https://x.com/AIatMeta/status/2133323393197887676" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2133359406905761985" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/arena/status/2133330905263702017" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.24488" target="_blank" rel="noopener">Film World Model（华中科技大学、阿里巴巴 HappyWan 团队）：把小说改编成片建模为「持续演化的故事世界 + 相机观察」；先建动态世界图，再用 3D 世界模拟器渲染各机位的代理画面，指导每个镜头生成；自建 SceneWorldBench 平均 88.53，比最强基线高 12.70 分</a></h3>
+    <p class="item-meta">arXiv Film World Model: Films as Observations of Executable Worlds（v1 提交于 2026 年 12 月 15 日） · 原文 约 60 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>现有的小说转影片方法通过描述和参考图协调逐镜头生成，缺少一个显式的共享世界，切换镜头后只能重新「重建」场景状态，而不是继承之前的状态。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">论文</span>作者把任务改写为「世界执行」与「观察」的结合：维护一个持续存在的故事世界，每个镜头都是这个世界在某个机位下的观察。模型从小说构建一个记录实体状态和关系演化的动态世界图，编译成全局视觉设计和按场景划分的执行—观察计划；3D 世界模拟器沿统一时间线执行这些事件，渲染出各机位的代理观察。代理画面控制空间几何、运动和状态结果，参考图和文本提示提供外观和表演线索。</p><p><strong class="runin">数据与关键数字。</strong> <span class="tag tag-ok">论文</span>作者构建 SceneWorldBench，包含 20 个时空连续的多镜头剧本、400 个检查点，从六个维度诊断世界持续性。Film World Model 平均 88.53，六个维度都排第一，比领先的视频 Agent FilmWorld（75.83）高 12.70 分，比 Codex（74.40）和 Kimi Code（70.10）分别高 14.13 和 18.43 分。在端到端小说改编评测 FilmEval 上平均 89.32，比 FilmWorld（86.36）高 2.96 分。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">论文</span>作者列出的失败包括：未上纹理的几何代理泄漏到成片中，例如篮子仍是紫色方块、欠条仍是平面橙色；颜色错误、角色身份互换、室内场景被生成到室外、夜景被生成成白天。几何提供空间控制，但也可能带入不需要的外观线索。</p><p><strong class="runin">短评。</strong> <span class="tag tag-guess">评论</span>这与「白模 / blockout 先行」的短片流程思路一致：先用 3D 代理确定空间和运动，再交给视频模型生成画面。失败案例也说明代理画面的外观可能污染成片。</p><p><strong class="runin">与 Dong 的关系。</strong> 与小说改编 AI 短片和白膜管线直接相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读摘要、方法总览图和附录 E 的失败案例，约 10 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.24488" target="_blank" rel="noopener">Film World Model: Films as Observations of Executable Worlds <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://filmworldmodel.github.io" target="_blank" rel="noopener">filmworldmodel.github.io <span style="opacity:.65">(filmworldmodel.github.io)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">今天收录 LangChain 用于评估 Agent 轨迹的模型，以及 Codex 桌面应用默认审批方式的变化。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">LangChain 发布 raven-1：专门评估 Agent 轨迹的「轨迹模型」，支持最长 500 万 token 的轨迹，并为每个结论标出依据的消息和工具调用；内部基准得分 77.3，约为 Opus 5.5（85.3）的九成，建模成本约低 450 倍</a></h3>
+    <p class="item-meta">LangChain raven-1: a model for evaluating agent trajectories、How we built raven-1 to evaluate million-token agent trajectories（Dec 16, 2026） · 原文 两篇合计约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">官方</span>长时间运行的 Agent 产生的轨迹常常超过几十万 token。用前沿 LLM 评估每一条轨迹成本太高、太慢，多数团队只抽查一小部分；决策模型便宜，但上下文窗口小，而且不返回依据。</p><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>raven-1 分两步：一个 7,000 万参数的「投影」模型按 128 token 一块读取整条轨迹，根据评估问题给每块打分，挑出相关块并保持原顺序；再由一个微调过的决策模型读取这些块，一次回答所有问题，并指出支持答案的片段。LangChain 举例：一条 23,300 token 的轨迹被压缩到 1,400 token。与决策模型类似，它返回类型化答案而不是生成文本。</p><p><strong class="runin">评测与价格。</strong> <span class="tag tag-ok">官方</span>内部评测集来自六个内部 Agent，共 23,767 个问题—答案对，轨迹 token 数中位数 72k，95 分位 160 万。raven-1 得分 77.3，建模成本为每 1,000 条轨迹 1.14 美元；Opus 5.5 得分最高，为 85.3。在超过 100 万 token 的轨迹上，raven-1 的得分和成本都优于多数对比模型。价格为每次请求 0.00075 美元加每百万输入 token 0.0025 美元，超过 20 万 token 的部分按标准价的 20% 计费。raven-1 只基于许可证允许的开源权重模型构建；在 LangSmith 在线评估器中免费至 2027 年 1 月 1 日 00:00 UTC（北京时间 08:00），OpenRouter 称免费至 12 月 31 日。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>评测集和问题都来自 LangChain 内部，结果为官方自报；轨迹模型回答的是预定义问题，不能替代对失败原因的深入分析。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及 coding agent 和长程 Agent 的线上评估：轨迹越长，逐条用前沿模型评估越贵，「先筛选相关片段再判断」是一种降本思路。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读「How we built」一篇的架构部分即可，约 6 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener">raven-1: a model for evaluating agent trajectories <span style="opacity:.65">(langchain.com)</span></a>
+      <a class="src" href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener">How we built raven-1 to evaluate million-token agent trajectories <span style="opacity:.65">(langchain.com)</span></a>
+      <a class="src" href="https://x.com/LangChain/status/2133256911893983259" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">Codex 桌面应用把「Approve for me」设为默认审批方式：由单独的 AI 审查者判断操作是否符合请求和工作区策略；用 ChatGPT 登录时，自动审查不计入用量限制</a></h3>
+    <p class="item-meta">OpenAI 开发者官方帖 Starting today, "Approve for me" is the default approval setting in the Codex desktop app（2026 年 12 月 17 日 02:29，Asia/Shanghai） · 原文 文档约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">变化。</strong> <span class="tag tag-ok">官方</span>从今天起，Codex 桌面应用的默认审批设置是「Approve for me」。如果用户或 ChatGPT Business、Enterprise 管理员已经选择过审批设置，则保持不变。</p><p><strong class="runin">工作方式。</strong> <span class="tag tag-ok">官方</span>在「Approve for me」下，Codex 不必每次都打断用户请求批准；一个单独的 AI 审查者检查拟执行操作会做什么、是否符合用户请求、是否被工作区策略允许。审查者批准则继续；拒绝时，Codex 可以尝试更安全的做法，或停下来询问用户。在标准工作区设置下，「Approve for me」和「Ask for approval」使用相同的沙箱。想自己审查的用户，可以在输入框下方的权限控件中选择「Ask for approval」。CLI 默认仍要求用户审查，除非配置或托管策略指定其他审查者。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>官方没有公布自动审查的误放行率；默认改为由 AI 审查，意味着一部分原本需要人工确认的操作会自动执行。</p><p><strong class="runin">与 Dong 的关系。</strong> 直接涉及 Codex 的日常使用：如果之前没有手动选过审批方式，升级后默认行为可能已经改变。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得看文档中「何时仍会询问」部分，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">Starting today, "Approve for me" is the default approval setting in the Codex desktop app <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://learn.chatgpt.com/docs/sandboxing/auto-review" target="_blank" rel="noopener">Auto-review <span style="opacity:.65">(learn.chatgpt.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">今天收录 Perplexity 开源权重的多智能体研究模型，以及 Replit 收购开源编码 Agent Cline。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">Perplexity 发布并开源 Hydra 1 Flash：321B 参数 MoE，基于 GLM-5.3-Flash 用异步多智能体强化学习训练；high 档下从 1 个 Agent 增至 4 个，WANDR 平均奖励从 65.5% 升到 80.6%；Vals AI 独立评测中为 Legal Research Bench v2 开源权重第一</a></h3>
+    <p class="item-meta">Hugging Face 模型卡 perplexity-ai/hydra-1-flash · 原文 模型卡约 5 分钟，报告较长</p>
+    <div class="item-body"><p><strong class="runin">方法。</strong> <span class="tag tag-ok">官方</span>Hydra 1 Flash 是 321B 参数的 MoE 模型（每层 288 个专家，每个 token 激活 8 个），从 GLM-5.3-Flash 出发，只用强化学习做后训练，没有继续预训练或监督微调，使用 rank-32 LoRA；不对 Agent 之间的消息做监督。多个「同伴」共享同一套策略权重，在 JavaScript 沙箱中执行网页搜索和代码，通过共享留言板异步协作。训练奖励来自不依赖参考答案的引用评分器，并按美元成本和建模的并行延迟做调整。最终训练在 1,000 块 NVIDIA GB300 GPU 上进行约 5 天，约 2,120 亿训练 token，最多 12,000 个并发联网沙箱。</p><p><strong class="runin">结果。</strong> <span class="tag tag-ok">官方</span>在 Perplexity 自建的 WANDR 基准上，单 Agent Hydra 在相同推理强度下比 GLM-5.3-Flash 高 35 个百分点以上，高于 Claude Sonnet 5.5，并在更低的单任务成本下与 Claude Opus 5.5 相当；high 档下团队从 1 个增至 4 个，平均奖励从 65.5% 升到 80.6%，建模延迟从 97 分钟降到 69.3 分钟，并能零样本扩展到 8 个和 16 个同伴。<span class="tag tag-tip">第三方</span>Vals AI 在外部 harness 和检索工具下独立评测：Legal Research Bench v2 上 Hydra（单 Agent）得 55.77%，每题 0.09 美元，基座 GLM-5.3-Flash 为 47.60%、0.23 美元；Hydra 为开源权重模型第一。Finance Agent v2.1 上 Hydra 为 63.52%，基座为 60.59%。</p><p><strong class="runin">开放。</strong> <span class="tag tag-ok">官方</span>权重以合并后的 FP8-GPTQ 格式发布，MIT 许可证；配套的 Rust harness 和命令行工具在 GitHub 以 Apache 2.0 发布。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>WANDR 结果为官方自报；报告指出网页搜索和页面抓取约占服务成本的 70%，因此「模型 token 成本」的比较不等于总成本。</p><p><strong class="runin">与 Dong 的关系。</strong> 涉及多智能体协作和共享留言板式的 Agent 通信，与之前收录的 Hugging Face 留言板实验关注同一问题。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 读模型卡即可，约 5 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">perplexity-ai/hydra-1-flash <span style="opacity:.65">(huggingface.co)</span></a>
+      <a class="src" href="https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf" target="_blank" rel="noopener">Hydra: Scaling Multi-Agent Reinforcement Learning for Research <span style="opacity:.65">(r2cdn.perplexity.ai)</span></a>
+      <a class="src" href="https://x.com/perplexity_ai/status/2133248476440117552" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html" target="_blank" rel="noopener">Replit 收购开源编码 Agent Cline：Replit 迄今最大的一次收购；Cline 保持 Apache 2.0 开源，团队全部加入 Replit；Cline 积分和 ClinePass 将于 2027 年 1 月 15 日停止</a></h3>
+    <p class="item-meta">Replit 新闻稿 Replit Acquires Cline to Accelerate Enterprise AI Software Development（Dec 16, 2026） · 原文 约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">交易。</strong> <span class="tag tag-ok">官方</span>Replit 宣布收购 Cline，这是它为扩充工程和 AI 团队进行的第四次、也是最大的一次收购；此前几个月还收购了做 Agent 上下文层的 Chroma、负责让长任务在失败和中断后继续的 Resonate，以及做业务数据分析的 Atta。Cline 下载量超过 1,500 万次，日活用户超过 10 万。Replit 称，Cline 的本地部署技术补充了 Replit 的云平台，让企业更能掌控 Agent 在哪里运行、用哪些模型。</p><p><strong class="runin">harness 数据。</strong> <span class="tag tag-ok">官方</span>新闻稿称，在 Cline 内部使用 Terminal-Bench 2.1 的评测中，仅通过改进 Agent harness，一个开源权重模型的得分就从 77.5% 提升到 88.8%。</p><p><strong class="runin">用户影响。</strong> <span class="tag tag-ok">官方</span>Cline 表示，Cline 本身开源且仍可使用，VS Code 扩展、JetBrains 插件、CLI 和桌面应用在本地运行，可连接任意模型提供商。12 月 16 日起关闭新账号注册，停止购买积分和新订 ClinePass，Cline Cloud 任务被弃用；已有积分和订阅可用到 2027 年 1 月 15 日；账号数据将在 2027 年 2 月 12 日前删除。</p><p><strong class="runin">局限。</strong> <span class="tag tag-guess">评论</span>harness 提升的数字来自 Cline 内部评测，没有说明所用模型和评测细节。</p><p><strong class="runin">与 Dong 的关系。</strong> 如果使用 Cline 的托管积分或 ClinePass，需要在 2027 年 1 月 15 日前切换到其他模型提供商；harness 改进带来的提升也与 coding agent 调优相关。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · Cline 用户值得读迁移说明，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.prnewswire.com/news-releases/replit-acquires-cline-to-accelerate-enterprise-ai-software-development-302968607.html" target="_blank" rel="noopener">Replit Acquires Cline to Accelerate Enterprise AI Software Development <span style="opacity:.65">(prnewswire.com)</span></a>
+      <a class="src" href="https://docs.cline.bot/joining-replit" target="_blank" rel="noopener">Cline is joining Replit <span style="opacity:.65">(docs.cline.bot)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">今天 X 上 AI 讨论较多的是 Google 的网络安全模型 Gemini Titanium、Nous Research 的 Hermes 手机应用和 Claude for Outlook。以下互动数为 12 月 17 日上午查看时的约数。<strong>Google DeepMind 官方</strong> · <a href="https://x.com/GoogleDeepMind/status/2133231054593167371" target="_blank" rel="noopener">Gemini Titanium：面向网络防御的前沿网络安全模型</a>12 月 17 日 00:01（Asia/Shanghai），点赞约 10,400，书签约 1,500。点评：<span class="tag tag-ok">官方</span>只通过新的 Fairwind Beacon 层级向经过额外审核的合作伙伴开放；Google 称 Chrome 团队用它发现了 140 个此前未知的漏洞。<strong>Nous Research 官方</strong> · <a href="https://x.com/NousResearch/status/2133245112713109840" target="_blank" rel="noopener">It's here（Hermes Mobile）</a>12 月 17 日 00:57（Asia/Shanghai），点赞约 10,300，书签约 2,000。点评：<span class="tag tag-ok">官方</span>帖子只写了「It's here」并附链接；链接页面显示 Hermes Mobile 已在 iOS 和 Android 上线，可连接 Hermes Cloud、个人电脑和笔记本，并可在 Nous Portal、ChatGPT、Anthropic、Google 等模型提供商之间切换。<strong>Anthropic 的 Claude 官方</strong> · <a href="https://x.com/claudeai/status/2133249367868092649" target="_blank" rel="noopener">Claude for Outlook 正式全面可用</a>12 月 17 日 01:14（Asia/Shanghai），点赞约 7,500，书签约 2,000。点评：<span class="tag tag-ok">官方</span>继 Excel、PowerPoint、Word 之后加入 Outlook，面向所有付费套餐；同时 Word 新增修订（redlining）能力。<strong>OpenAI 的 Sam Altman</strong> · <a href="https://x.com/sama/status/2133338112294302061" target="_blank" rel="noopener">我们被承诺了飞行汽车，于是做了 6.3 astra，它能用 140 个字符的提示词给你造一架迷你飞行汽车</a>12 月 17 日 07:06（Asia/Shanghai），点赞约 6,600。点评：<span class="tag tag-ok">官方</span>展示帖，没有附评测数据。<strong>Claude 开发者官方</strong> · <a href="https://x.com/ClaudeDevs/status/2133275978743087178" target="_blank" rel="noopener">Anthropic Rust SDK 进入公开测试</a>12 月 17 日 03:00（Asia/Shanghai），点赞约 3,800，书签约 1,400。点评：<span class="tag tag-ok">官方</span>可在 Rust 中使用完整的 Messages API 和 Claude Managed Agents，安装命令为 <code>cargo add anthropic</code>。<strong>Google 的 Logan Kilpatrick</strong> · <a href="https://x.com/OfficialLoganK/status/2133291819282886742" target="_blank" rel="noopener">发布 Gemini Live 1 与 Gemini Live Duplex 1</a>12 月 17 日 04:02（Asia/Shanghai），点赞约 3,100。点评：<span class="tag tag-ok">官方</span>内容见第 3 节。<strong>OpenAI 开发者官方</strong> · <a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener">Codex 桌面应用默认审批改为「Approve for me」</a>12 月 17 日 02:29（Asia/Shanghai），点赞约 1,800。点评：<span class="tag tag-ok">官方</span>内容见第 6 节。<strong>NVIDIA AI 官方</strong> · <a href="https://x.com/NVIDIAAI/status/2133238377638146380" target="_blank" rel="noopener">AutoFA：分析 Agent 评测轨迹、归纳反复出现的失败模式</a>12 月 17 日 00:30（Asia/Shanghai），点赞约 1,600，书签约 1,300。点评：<span class="tag tag-ok">官方</span>AutoFA 是开源研究预览，11 月底已发布首个版本；书签接近点赞数，说明不少人打算之后试用。<strong>Grok Build 官方</strong> · <a href="https://x.com/build/status/2133265886790451230" target="_blank" rel="noopener">Grok Build 云端 Agent 支持 Windows 虚拟机</a>12 月 17 日 02:19（Asia/Shanghai），点赞约 1,500。点评：<span class="tag tag-ok">官方</span>可编译、测试和验证 .NET Framework 和桌面应用。<strong>Dex Horthy（HumanLayer）</strong> · <a href="https://x.com/dexhorthy/status/2133237334523216028" target="_blank" rel="noopener">从「每六个月删掉技能」到「每六个月删掉代码库」，再到「每六个月删掉工厂」</a>12 月 17 日 00:26（Asia/Shanghai），点赞约 220，书签约 160。点评：<span class="tag tag-guess">评论</span>引用的帖子声称 Anthropic 内部 Agent 团队形成了自己的审批流程，这一说法<span class="tag tag-guess">未证实</span>；Dex 借此提醒，Agent 会不断堆叠规则来自我保护。<strong>Thariq（前 Claude Code 团队）</strong> · <a href="https://x.com/trq212/status/2133367730829152601" target="_blank" rel="noopener">Agent 的目标不应是自动化创造力，而是让全新的创作过程成为可能</a>12 月 17 日 09:04（Asia/Shanghai），点赞约 160。点评：<span class="tag tag-guess">评论</span>建议创作者带上自己的草图、动作捕捉素材、PSD、视频片段和节拍，在自己熟悉的工具上继续创作。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>CertMem 在证据无法排序时回答「无法确定」，18 种设置中都保持 80% 以上答对、15% 以下答错；Figma agent 在同一文件的会话间记住偏好；Hinge 用压缩边界分配训练奖励</td></tr>
+      <tr><td>RSI</td><td>DiME 用筛选过的外部记忆让 Opus 5.5 在 BioMysteryBench 达到 85.6%；RSI-Index 汇总 104 个长程任务，并报告评分隔离前的参考答案泄漏</td></tr>
+      <tr><td>能力进展</td><td>Gemini Live Duplex 1 可同时看、听、说，AA 语音对话指数 90.9 排第一</td></tr>
+      <tr><td>世界 / 具身</td><td>π1 的物理任务时长接近 7 分钟，π0.7 为 39 秒；Anthropic 与 Arm 推进 Model Hardware Standard</td></tr>
+      <tr><td>视频生成</td><td>Muse Video 2 在 AA 带音频文生视频榜第一（Elo 1260），Arena 视频榜三项第一；Film World Model 用 3D 世界模拟指导小说改编</td></tr>
+      <tr><td>用法</td><td>LangChain raven-1 评估最长 500 万 token 的轨迹；Codex 桌面应用默认由 AI 审查审批</td></tr>
+      <tr><td>评测落地</td><td>Perplexity 开源 Hydra 1 Flash；Replit 收购 Cline</td></tr>
+      <tr><td>X 热点</td><td>Gemini Titanium 约 10,400 赞；Hermes Mobile 约 10,300 赞；Claude for Outlook 约 7,500 赞</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 关注视频和短片制作的读者，可以先看 Muse Video 2 页面的「Turn 3D Into Film」和「Extend a Video」示例，再看 Film World Model 的方法总览图和失败案例。关注记忆的读者，可以读 CertMem 的图 2，再读 DiME 图 3 的筛选消融。使用 Codex 的读者，可以确认自己的审批设置是否被改为「Approve for me」。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-17 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
