@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-18</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="模型侧，Mistral 联合 NVIDIA 发布开源权重预览模型 Mistral 5 Nano（95B / 7B 激活，单卡可跑）与 Flash（422B / 24B 激活，1M 上下文，AA Intelligence Index 40.4，非中国开源第一）。科学发现侧，Anthropic 发布 Claude Conjectures，公开数百条由 Claude Agent 团队在分子生物学中发现的候选猜想，并提供最高 1 亿美元湿实验资助。记忆与上下文侧，Atlassian 公开团队级编码 Agent 共享记忆系统 Engram（6,000+ 生产会话随机对照降本 16.8%），Unblocked 推出主动推送上下文的 Auto Context。RSI 侧，NavRSI 用动态帕累托前沿与技能库做多目标 Harness 优化，RoVeRSI 用滚动后验验证应对工业噪声反馈。世界模型侧，CMU 与丰田研究院开源 14B 零样本机器人策略 Optimist，清华与华科等发布可推演 90–110 秒的 EtherWM。工程与视频侧，Perplexity 发布支持任务中途换模型的 Perplexity for Engineering，Claude Code 官方发布长程会话最佳实践指南（X 书签超 1.1 万），Runway 上线 Microsoft Copilot 插件，Higgsfield 独占上线 Kling 4.5 多参考图生视频。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-18</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-18">截至 2026 年 12 月 18 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 18 日上午（CST）</strong>，覆盖 12 月 17 日上午上一期之后约 24 小时。arXiv 涵盖 12 月 15–17 日提交/公布批次。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、arXiv 预印本、第三方评测与科技媒体；X 用于选题与发帖人一手观点（覆盖关注名单与当天高互动讨论），均附原帖链接。所有外部链接已逐一核对可访问；Perplexity 官方博客因反爬返回 403，相关细节结合 9to5Mac 报道与 Perplexity 官方 X 帖核实。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">第三方</span>为独立评测或媒体转述，<span class="tag tag-guess">评论</span>为编辑判断。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">Atlassian 公开 Engram：跨会话、跨队友的编码 Agent 共享记忆系统；极难任务文件召回 +46%，6,000+ 生产会话降本 16.8%</a></li><li><a href="#s1-2">Unblocked 发布 Auto Context：编码 Agent 不必「自己记得去问」，系统监听会话并主动在下一轮注入团队上下文</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI</a></div><ol class="toc-items"><li><a href="#s2-1">NavRSI（UCSB / UIUC 等）：多目标 Agent Harness 自我迭代，用动态帕累托前沿 + NavSkill 技能库平衡效用、安全与成本</a></li><li><a href="#s2-2">RoVeRSI：工业反馈充满噪声时，把「触发修改」和「批准合并」拆开，用后续任务滚动验证防 Agent 越改越歪</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">Anthropic 发布 Claude Conjectures：两个月产出数万条分子生物学候选发现，公开数百条目录并设最高 1 亿美元湿实验资助</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">Optimist（CMU &amp; 丰田研究院 TRI）：基于 LTX-2.5 开源 14B 世界-动作-价值模型，在未见过机器人上零样本成功率 51.5%（Dream-1 为 16.5%）</a></li><li><a href="#s4-2">EtherWM（清华、华科等）：冻结 33B 视频模型 MiniMax-H3 + 轻量 Motion Tower，把机器人世界模型连续推演拉长到 90–110 秒</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">Runway 上线 Microsoft Copilot 插件；Higgsfield 独占上线 Kling 4.5 多参考图生视频并发布 Muse Video 2 短片《Dark Butterfly》</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">用法</a></div><ol class="toc-items"><li><a href="#s6-1">Claude Code 官方发布长程会话最佳实践指南：工程重心从「打磨提示词」转向「仓库护栏、沙盒与 Hook 自动验收」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">评测落地</a></div><ol class="toc-items"><li><a href="#s7-1">Mistral 联合 NVIDIA 发布 Mistral 5 Nano 与 Flash（「NemoChonks」）：95B 单卡 MoE 与 422B 开源前沿预览，1M 上下文，但自定义协议引发争议</a></li><li><a href="#s7-2">Perplexity 发布 Perplexity for Engineering：支持任务中途切换多厂商前沿模型的编码 Agent，内部称已承接 80% PR</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">昨天看的是单人记忆的冲突拒答与上下文压缩，今天两条一线工程发布聚焦<strong>团队级编码 Agent 记忆</strong>和<strong>上下文主动送达</strong>——从「让 Agent 自己去搜」转向「系统自动沉淀并按需注入」。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://engineering.atlassian.com/blog/engram-memory-for-coding-agents" target="_blank" rel="noopener">Atlassian 公开 Engram：跨会话、跨队友的编码 Agent 共享记忆系统；极难任务文件召回 +46%，6,000+ 生产会话降本 16.8%</a></h3>
+    <p class="item-meta">Atlassian Engineering Engram: shared memory across coding agents for teams（Dec 17, 2026） · 原文 约 11 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心问题与定位。</strong> <span class="tag tag-ok">官方</span>编码 Agent 每次开新会话都要重新摸索代码库，开发者则被迫反复口述团队约定、历史踩坑与真实可用的命令。Atlassian 基于 Teamwork Graph（TWG）构建了共享记忆层 Engram，通过 TWG CLI 插件接入 Rovo CLI、Claude Code 和 Codex，把单次会话沉淀成全团队可复用的记忆。</p><p><strong class="runin">方法与流水线。</strong> <span class="tag tag-ok">官方</span>Engram 采用 6 步闭环：<strong>Upload（会话结束自动上传日志）→ Sanitize（隔离区扫描并脱敏/拦截隐私与恶意内容）→ Extract（提炼代码库决策、约束、失败尝试与有效命令）→ Store → Maintain → Recall（Agent 需要上下文时按仓库检索 Top-5 历史记忆）</strong>。评测中严格限制只能检索早于当前任务的同仓库历史记忆，防止数据泄漏。</p><p><strong class="runin">关键证据。</strong> <span class="tag tag-ok">官方</span>三套评测互相印证：</p><ul><li><strong>内部离线基准（148 个仓库、约 700 个真实 PR 任务，从 3 个月 2.2 万次 Rovo CLI 会话提炼记忆，底座 GPT 6.1 Sol）：</strong> 全部任务文件召回率 +3.5%、代码改动召回率 +5.9%；在无记忆时找不全文件的难题（占 66%）上双双 +10.4%；在无记忆时找不出 30% 文件的极难题（占 32%）上，文件召回率 +46%、代码改动召回率 +32%。</li><li><strong class="runin">公开基准：</strong> 在 GPT 6.1 Sol 此前失败过的 54 道 SWE-bench Verified 难题上，通过率从 3.1% 升至 8.0%（至少解出一次的题数从 3 升至 10），单次成功成本从 $1.71 降至 $0.74（-56%）；换用对话提炼 prompt 后在 LoCoMo 上达 87.7%（接近塞满全文的 90.3% 上限，但输入 token 减少 74.2%）。</li><li><strong>线上随机对照实验（1 个月、6,000+ 内部生产会话）：</strong> GPT 5.6 Sol 组平均单会话成本从 $7.60 降 16.8%、token 降 10.9%、模型调用降 8.0%、用户提示次数降 8.7%；Opus 5.5 组成本降 3.8%、用户提示降 1.8%。工具调用报错后，含历史报错记忆的会话后续少用 4.6 次（42%）工具调用。</li></ul><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>一个值得注意的信号是线上实验中 Opus 5.5 的降本幅度（-3.8%）明显小于 GPT 5.6 Sol（-16.8%），且仅约 18.5%–24.1% 的会话真正触发了记忆投递——模型本身越强，通用探索记忆的边际收益越窄，真正值钱的是「代码里看不出来的隐性约束」（例如删某个 feature gate 必须同步改云端测试文件）。另外，Engram 目前绑定 Atlassian 生态（Early Access 支持 Bitbucket 与 GitHub 仓库）。</p><p><strong class="runin">与 Dong 的关系。</strong> 直接对应多会话、多人协作下 coding agent（如 Codex）的记忆架构设计，其 6 步流水线和配对评测方法对自建个人/团队记忆系统极具参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 强烈推荐读全文（约 11 分钟），尤其是「Memory in action」里的三个真实案例和线上对照表。</p>
+    <p class="item-sources">
+      <a class="src" href="https://engineering.atlassian.com/blog/engram-memory-for-coding-agents" target="_blank" rel="noopener">Engram: shared memory across coding agents for teams <span style="opacity:.65">(engineering.atlassian.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://getunblocked.com/blog/your-coding-agent-shouldnt-have-to-ask/" target="_blank" rel="noopener">Unblocked 发布 Auto Context：编码 Agent 不必「自己记得去问」，系统监听会话并主动在下一轮注入团队上下文</a></h3>
+    <p class="item-meta">Unblocked Blog Your coding agent shouldn't have to ask（Dec 17, 2026） · 原文 约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心问题。</strong> <span class="tag tag-ok">官方</span>MCP 工具虽然能让编码 Agent 主动查询公司文档、历史 PR 和团队讨论，但 Agent「不知道自己不知道什么」——它往往直接写一个重复的 helper 或踩进团队上季度刚否决的方案，直到 Code Review 才暴露。</p><p><strong class="runin">方法与机制。</strong> <span class="tag tag-ok">官方</span>Auto Context 作为 Unblocked MCP/CLI 的默认能力上线，支持本地 macOS 与 Linux 上的 Claude Code、Grok Build 和 Codex。它在后台跟随会话进展，通过一个轻量<strong>决策模型（decision model）</strong>判断当前是否真有值得补充的背景；仅在有必要时，将相关 PR、文档、Issue、数据库查询和讨论连同「为何相关 + 原文链接」一并推送到 Agent 的下一轮对话中，不阻塞当前推理。隐私方面，会话在本地先过滤、脱敏和加密，文件内容、命令输出与大部分工具输入不离开本机。Codex 用户需在 CLI 执行 <code>/hooks</code> 或在应用设置里信任 Unblocked hooks。</p><p><strong class="runin">局限。</strong> <span class="tag tag-ok">官方</span>暂不支持 Windows、远程 MCP 或云端托管 Agent；<span class="tag tag-guess">评论</span>文章未披露决策模型的误报率、延迟或量化任务提升数据，实际体验高度依赖触发阈值是否克制（推多了反而污染上下文）。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 在 Mac 上使用 Codex，可以直接关注这种「基于 Hook + 决策模型的主动上下文注入」范式——它和 Engram 一样，指向同一个趋势：上下文管理正从「人写 prompt / Agent 主动查」演进为「环境侧异步感知 + 精准投递」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 4 分钟快速通读，重点看其「不阻塞下一轮送达」与 Codex hooks 接入细节。</p>
+    <p class="item-sources">
+      <a class="src" href="https://getunblocked.com/blog/your-coding-agent-shouldnt-have-to-ask/" target="_blank" rel="noopener">Your coding agent shouldn't have to ask <span style="opacity:.65">(getunblocked.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">今天两篇刚公布的 Agent RSI 论文都不再假设「单一干净指标 + 静态基准」，而是分别直面工程落地里的两个真痛点：<strong>多目标权衡（效用/安全/成本）</strong>和<strong>工业反馈充满噪声</strong>。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25663" target="_blank" rel="noopener">NavRSI（UCSB / UIUC 等）：多目标 Agent Harness 自我迭代，用动态帕累托前沿 + NavSkill 技能库平衡效用、安全与成本</a></h3>
+    <p class="item-meta">arXiv NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses（v1 提交于 2026 年 12 月 16 日） · 原文 约 15 分钟（论文正文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题。</strong> <span class="tag tag-ok">论文</span>给 coding/工具 Agent 做自动 Harness 优化（改提示词、Hook、工具路由而不改权重）时，现实里从来不只是追一个分数：比如为了提高任务成功率把反思循环拉长，结果 token 暴涨、工具调用翻倍，或者安全拦截变松。现有 RSI 要么把多目标绑成固定权重（容易漏掉短板目标），要么先随便搜再事后挑帕累托解（搜索本身缺乏方向感）。</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>NavRSI 每轮根据<strong>当前演化的帕累托前沿</strong>动态挑选最该补短板的父代 Harness 与优化方向，并维护一个跨轮次演化的轻量技能库 <strong>NavSkill</strong>（从历次成功和失败的试探中提炼「针对某个目标改哪类 Hook 有效、改什么会破坏已有收益」），指导下一轮定向修改并先用小样本 pilot 筛掉劣质变体。</p><p><strong class="runin">数据与实验设置。</strong> <span class="tag tag-ok">论文</span>在 4 个 Agent 基准（含 AgentDyn、Terminal-Bench 2.0 等）和 5 个底座模型（Qwen3.5-9B、Qwen3.8-27B、DeepSeek-V4.1-Flash、Gemini-3.8-Flash、Gemini-4-Argon）上，在<strong>相同优化 token 预算</strong>下与 Independent Best-of-N、Meta-Harness、EvoSafe 对比。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在 AgentDyn 上，NavRSI 在全部 5 个底座模型的综合得分（O）均排第一：以 Qwen3.5-9B 为例，综合分从 Base Harness 的 1.15 升至 1.50（Meta-Harness 1.40、EvoSafe 1.36），安全 S 从 0.73→1.00、效用 U 从 0.72→0.89、两项成本分 c1/c2 分别从 0.47/0.23 升至 0.58/0.34；在 Gemini-4-Argon 上从 1.54 升至 1.60，同时在帕累托超体积（hypervolume）和跨基准迁移上领先基线。</p><p><strong class="runin">局限与坦率短评。</strong> <span class="tag tag-guess">评论</span>本质上属于「多目标演化搜索 + 失败经验总结（NavSkill）」的组合，方法不复杂，真正的工程价值在于把「失败变体也喂给技能库」以及用 pilot 小样本控预算；但所有目标仍假设有可自动计算的标量评估器，尚无法直接用于无自动裁判的开放式任务。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 重点关注 skill-level 自改进和 Harness 调优，NavSkill「按目标维度沉淀成败经验、约束定向修改」的思路可以直接借鉴到 Codex skill 迭代中。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 关注 Agent Harness 自动优化值得读第 3 节（Method）和表 1–2，约 8 分钟；不必通读附录。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.25663" target="_blank" rel="noopener">NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.25282" target="_blank" rel="noopener">RoVeRSI：工业反馈充满噪声时，把「触发修改」和「批准合并」拆开，用后续任务滚动验证防 Agent 越改越歪</a></h3>
+    <p class="item-meta">arXiv RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams（v1 提交于 2026 年 12 月 15 日，12 月 17 日引发社区讨论） · 原文 约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题。</strong> <span class="tag tag-ok">论文</span>工业系统里没有昂贵的离线标准答案，只能靠日常用户/系统反馈驱动 Agent 持续自我修改；但真实反馈往往残缺、模糊甚至标错（比如把正确排查标成漏报）。如果沿用传统 RSI 直接拿这批反馈优化，Agent 很容易把「迎合错误反馈」的补丁合进配置，越改越差。</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>RoVeRSI 把<strong>提出候选修改</strong>与<strong>决定是否合并</strong>彻底解耦：当前批次噪声反馈只用来触发候选配置改动，改动必须先挂在候选池里、用<strong>后续到达的新任务流</strong>做滚动验证确认有净增益才允许合并；合并后还持续跟踪该改动及其依赖项的表现，一旦随分布漂移退化就回滚。全程直接用真实噪声流，不需要额外的干净标注集。</p><p><strong class="runin">数据构造与实验。</strong> <span class="tag tag-ok">论文</span>在两个任务上设「干净反馈」与「噪声反馈」两组对照：① 内部根因分析（RCA）：148 条干净样本，噪声组额外混入 48 条缺失/模糊/错误反馈（共 196 条），在 76 条干净测试集上取 3 次推理均值；② ServeLearnBench Banking L1（规则随窗口变化）：336 条样本中噪声组把 28 条参考答案替换成错误策略，在 178 条测试任务上评测。对比 GEPA、ACE、RRSI、Meta-Harness、DREAM-RSI。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>噪声反馈会让几乎所有现有 RSI 明显掉分（如 Meta-Harness 在 RCA 掉 10.09 分、GEPA 在 ServeLearnBench 掉 24.16 分）；RoVeRSI 在噪声设定下两项均第一：RCA 64.25（初始 Agent 50.44、RRSI 61.84、Meta-Harness 57.89、GEPA 53.95），ServeLearnBench 92.70（DREAM-RSI 89.89、Meta-Harness 88.20、GEPA 69.10），干净设定下也与最强基线持平（RCA 68.42、ServeLearnBench 97.75）。</p><p><strong class="runin">局限与坦率短评。</strong> <span class="tag tag-guess">评论</span>核心直觉其实很朴素——就是把软件工程里的「灰度验证 + 上线后监控回滚」搬进了 Agent 配置自修改；论文测试规模偏小（RCA 仅 76 条测试题），且依赖后续任务流与当前任务有足够相关性。但它的实证结论非常扎实：<strong>在干净基准上跑得最好的 RSI（如 GEPA），一旦遇到真实噪声反馈可能崩得最惨</strong>。</p><p><strong class="runin">与 Dong 的关系。</strong> 给日常 Agent 技能/规则加「自我进化」时，千万不要单次反馈就直接改写主配置，先做滚动观察窗口验证再合入，是极低成本的防退化护栏。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 方法直白，看摘要和表 1（约 3 分钟）即可拿走核心结论，无需通读全文。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.25282" target="_blank" rel="noopener">RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Anthropic 发布 Claude Conjectures：两个月产出数万条分子生物学候选发现，公开数百条目录并设最高 1 亿美元湿实验资助</a></h3>
+    <p class="item-meta">Anthropic Introducing Claude Conjectures（Dec 17, 2026） · 原文 约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心进展。</strong> <span class="tag tag-ok">官方</span>Anthropic 分子生物学团队在过去两个月里与多个 Claude Agent 协作，系统扫描公开基因组与蛋白结构数据，产出数万条候选科学发现；经人类科学家筛选润色后，正式公开首批数百条 <strong>Claude Conjectures</strong> 目录，并启动最高 <strong>1 亿美元</strong>资助计划，资助外部科研团队通过湿实验验证这些猜想。</p><p><strong class="runin">具体内容与初步证据。</strong> <span class="tag tag-ok">官方</span>Anthropic 把「conjecture（猜想）」界定为「有强计算证据支撑、但尚未经湿实验最终证实」的科学命题，每条都附具体主张、计算证据、意义与后续实验建议。目录横跨生命之树，包括：可能以 8 字母而非 3 字母读取的遗传密码、人脑中此前被忽视的活跃基因、天然基因编辑器候选、可能与病毒后自身免疫病相关的人类细胞 RNA 剪接形式，以及解释鲨鱼超强嗅觉的新嗅觉受体家族。Anthropic 已在自建实验室启动验证，并称已有 <strong>4 条</strong>获得初步实验证据（含新的 RNA 引导 DNA 切割酶家族、困扰学界 50 年的细菌酶可能功能、珊瑚 DNA 切割酶、以及可能为首例动物「自剪接」蛋白），同期发布技术论文。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前目录中绝大多数条目仍停留在「计算证据 + 人类初筛」阶段，真正的瓶颈在漫长且昂贵的湿实验验证——Anthropic 直接掏出最高 1 亿美元建资助池，本质上是把 AI 的「假设生成盈余」接到真实科研验证管线上。值得注意的是，其内部科学家称「过去一年能想到寥寥几个同等级点子就算走运」，说明 Agent 在大规模公开组学数据上的假设生成吞吐已经越过临界点。</p><p><strong class="runin">与 Dong 的关系。</strong> 属于「AI for Science」领域的标志性产品形态：多 Agent 批量扫描公开数据产出结构化猜想，再由人类科学家把关与实验闭环，展示了前沿模型超越代码与聊天之外的能力外溢。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 5 分钟浏览官网目录与公告，感受 AI 科研工作流如何组织「计算证据 → 人类精修 → 外部验证」。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Introducing Claude Conjectures <span style="opacity:.65">(anthropic.com)</span></a>
+      <a class="src" href="https://x.com/AnthropicAI/status/2133613460378243115" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">今天世界模型侧同时出现两条硬核进展：一条把 14B 开源视频模型变成<strong>零样本控制未见过机器人</strong>的完整开源策略（Optimist），另一条把 33B 视频大模型拉长到 <strong>90–110 秒连续机器人世界推演</strong>（EtherWM）。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://maxsobolmark.com/optimist/" target="_blank" rel="noopener">Optimist（CMU &amp; 丰田研究院 TRI）：基于 LTX-2.5 开源 14B 世界-动作-价值模型，在未见过机器人上零样本成功率 51.5%（Dream-1 为 16.5%）</a></h3>
+    <p class="item-meta">项目技术博客 Optimist: An Open-Source Model for Controlling Any Robot, Zero-Shot（权重已上线 Hugging Face CMU-AIRe/Optimist-Base） · 原文 约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题。</strong> <span class="tag tag-ok">官方</span>现有开源 VLA（如 π0.5）往往绑定特定关节空间，换一台新构型机器人就得重新微调；而先前多数世界-动作模型（WAM）能泛化到新物体/新场景，却尚未做到对「训练中从未见过的新机器人本体」开箱即用。</p><p><strong class="runin">方法与数据。</strong> <span class="tag tag-ok">官方</span>Optimist 采用 Mixture of Transformers 架构，在开源 14B 视频底座 <strong>LTX-2.5</strong> 上接入两个更小的专家头，分别解码<strong>动作</strong>和<strong>任务完成度价值分数（value function）</strong>。推理时模型先「想象」未来视频演化，再从视频想象中翻译出控制动作。团队在约 <strong>30,300 小时</strong>开源机器人、人类第一视角与 UMI 数据上做了严格清洗（剔除头部相机大幅移动导致幻觉的片段、静止帧、失败片段与传感器异常数据），将所有相机视角平铺输入，并在 480 颗 TPU v5e（全局 batch 2,048）上用 JAX + 自定义 Pallas 内核训练。模型权重、训练/推理代码、对齐可视化工具与评测框架全部开源。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">官方</span>在贴近训练分布的 3 项任务上与闭源标杆 Dream-1 相当；但在远离训练分布的 <strong>10 组未见过任务-机器人组合</strong>上，Optimist 每项都持平或领先，平均零样本成功率达 <strong>51.5%</strong>（Dream-1 仅 <strong>16.5%</strong>）。例如在 xArm 上叠整件 T 恤成功率 70%、长程打包 45%（Dream-1 均为 0%）；同为递水瓶任务，在 YAM 上两者分别为 95% 和 90%，换到双臂 UR7e 后 Optimist 仍保持 40%，Dream-1 跌至 0%。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-ok">官方</span>团队坦承目前在 30.3K 小时数据上连 1 个 epoch 都没训完，且价值函数尚未用于「想象多条未来并做测试时搜索（test-time compute）」，距离真正可靠的通用控制还有距离；<span class="tag tag-guess">评论</span>即便如此，能在全开源条件下把零样本跨本体控制拉到 51.5% 并给出「接上相机和编码 Agent 就能配 rig」的工程脚手架，含金量极高。</p><p><strong class="runin">与 Dong 的关系。</strong> 完美印证「先用视频世界模型想象未来、再解码动作」范式的泛化优势；且文中明确提到下一步计划引入 RSI 循环优化训练效率与测试时搜索，把世界模型与 RSI 两条主线直接连起来了。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 非常值得读（约 10 分钟），尤其是「Data filtering」「Why imagine futures」和跨本体对比部分。</p>
+    <p class="item-sources">
+      <a class="src" href="https://maxsobolmark.com/optimist/" target="_blank" rel="noopener">Optimist: An Open-Source Model for Controlling Any Robot, Zero-Shot <span style="opacity:.65">(maxsobolmark.com)</span></a>
+      <a class="src" href="https://huggingface.co/CMU-AIRe/Optimist-Base" target="_blank" rel="noopener">CMU-AIRe/Optimist-Base <span style="opacity:.65">(huggingface.co)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.26939" target="_blank" rel="noopener">EtherWM（清华、华科等）：冻结 33B 视频模型 MiniMax-H3 + 轻量 Motion Tower，把机器人世界模型连续推演拉长到 90–110 秒</a></h3>
+    <p class="item-meta">arXiv EtherWM: Large Video Models for Minute-Long Robot World Modeling（v1 提交于 2026 年 12 月 16 日） · 原文 约 14 分钟</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题。</strong> <span class="tag tag-ok">论文</span>通用视频大模型懂外观不懂物理交互：同样一个「夹爪向上抬」的动作，杯子到底被抓起来还是留在桌上，取决于前面有没有建立稳定抓取。一旦做分钟级（90–110 秒）自回归视频推演，普通视频模型很快就会动作漂移、物体穿模或忘掉先前交互状态。</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>EtherWM 冻结 33B 预训练视频模型 <strong>MiniMax-H3</strong> 与 VAE，用 LoRA 适配，并外挂一个轻量 <strong>Motion Tower</strong> 按块预测动作条件下的潜空间状态增量；每个去噪步中，用 Motion Tower 预测与 H3 估计的差异去直接校正 H3 的流匹配去噪速度，同时靠共享的 <strong>H1（最近 15 个潜空间位置）/ H2（初始锚点 + 至多 20 个早期归档位置）</strong>持久上下文撑住长程记忆。</p><p><strong class="runin">数据与训练简述。</strong> <span class="tag tag-ok">论文</span>在 DROID 1.0.1 与 AgiBot World Beta（7:2:1 划分，15 FPS、480×640）上先做 1,000 步 Motion Tower 预热，再做 20,000 步联合训练（逐步把稠密历史从 1 块拉长到 5 块，并引入生成前缀训练抗累积误差）；另在 RoboTwin 2.0 上微调以评测 WorldArena。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span></p><ul><li>8,654 条 DROID/AgiBot 留出测试轨迹：PSNR <strong>21.98 dB</strong>、SSIM <strong>0.802</strong>、LPIPS 0.096、FVD 98.04、轨迹精度 <strong>63.51</strong>；跨场景动作迁移仅掉 2.49 分（63.51→61.02），而 MiniWorld 掉 18 分。</li><li>110 秒无重置连续推演（50 条对照）：同时通过可见动作状态与时间交互一致性检查的比例为 <strong>72%</strong>（MiniWorld 为 <strong>42%</strong>）。</li><li>RoboTwin 2.0 的 WorldArena 基准：7 项指标中 5 项第一，其中 <strong>Action Following 达 12.35</strong>，是最强基线 IRASim（5.26）的 <strong>2.35 倍</strong>；光度一致性 57.21 vs Cosmos 35.28；但在深度精度（97.19 vs BWM 97.56）和语义对齐（89.54 vs BWM 90.59）略落后于 BWM。</li></ul><p><strong class="runin">局限与坦率短评。</strong> <span class="tag tag-guess">评论</span>依赖 33B 视频大模型与 32 步 Euler 采样，推理开销大、目前定位偏离线仿真/评测器而非实时 60Hz 控制器；但它在「如何不重训大模型、用外挂动力学塔修正视频扩散漂移」的架构设计上非常干净，消融表（去掉 Motion Tower 或 H1/H2 均显著掉点）也令人信服。</p><p><strong class="runin">与 Dong 的关系。</strong> 与 Dong 关注的世界模型长程一致性直接相关——不仅对机器人仿真有用，其「H1 短期滑窗 + H2 早期锚点归档 + 显式状态增量纠偏」思路对 AI 长视频/短剧的跨镜头一致性也有启发。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看图 2 架构、表 2（WorldArena）和表 9（消融）即可掌握精髓，约 6 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.26939" target="_blank" rel="noopener">EtherWM: Large Video Models for Minute-Long Robot World Modeling <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://x.com/runwayml/status/2133570826431860739" target="_blank" rel="noopener">Runway 上线 Microsoft Copilot 插件；Higgsfield 独占上线 Kling 4.5 多参考图生视频并发布 Muse Video 2 短片《Dark Butterfly》</a></h3>
+    <p class="item-meta">Runway 官方 X 帖 这里（12 月 17 日 22:31，Asia/Shanghai） · 原文 各帖 1–2 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心动态。</strong> <span class="tag tag-ok">官方</span>过去 24 小时视频生成侧没有重磅新底座，重点在<strong>办公流集成</strong>与<strong>多参考/Agent 编排短片落地</strong>：</p><ul><li><strong>Runway for Microsoft Copilot：</strong> 用户可在 Microsoft 365 Copilot 的 Copilot Chat 与代理式工作流 Copilot Cowork 中直接调用 Runway 生成演示配图、营销分镜与产品视频，绑定现有 Runway 账号扣减积分，无需手动配 API Key；同日 Runway Ads 也上线了「可玩广告（playables）」自动生成。</li><li><strong>Kling 4.5 生态与参考图能力：</strong> Higgsfield 独占上线 <strong>Kling 4.5 Reference-to-Video</strong>，支持最多上传 <strong>6 张参考图</strong>（角色、道具、场景），定价低至 <strong>$0.0132/秒</strong>，主打动漫与角色一致性；同日 Kling 4.5 Preview 也陆续登陆 Krea、Picsart 与 Melius。</li><li><strong>Agent 驱动 AI 短片实战案例：</strong> Higgsfield 团队公开了一部王家卫风格短片《Dark Butterfly》，宣称完全通过 <strong>Claude + Higgsfield MCP + Muse Video 2</strong> 编排完成。</li><li><strong class="runin">4K HDR 接入：</strong> Pika 正式上线 HappyWan Prime 原生 4K HDR 视频生成。</li></ul><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>Runway Copilot 插件在官方材料中未明说适用的 Copilot 订阅层级与地区限制；Higgsfield 的《Dark Butterfly》与低价标注带有明显的平台营销属性，实际单镜返工成本与成片稳定度仍需上手实测。但「对话式 Agent（Claude/Copilot）经由 MCP 调度多视频模型」已经成为清晰的产品方向。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 正在探索小说改编 AI 短片管线，Kling 4.5 的 6 参考图能力（角色/道具/场景锁定）以及「Claude + MCP 调度 Muse Video 2 出短片」的实操范式，都值得直接纳入备选管线测试。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 按需点开三条官帖看演示即可，共约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/runwayml/status/2133570826431860739" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://ai-oriens.com/en/news/runway-microsoft-copilot-plugin/" target="_blank" rel="noopener">报道 <span style="opacity:.65">(ai-oriens.com)</span></a>
+      <a class="src" href="https://x.com/higgsfield/status/2133676631747359210" target="_blank" rel="noopener">Kling 4.5 Reference-to-Video <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/higgsfield/status/2133383389629837501" target="_blank" rel="noopener">《Dark Butterfly》 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/pika_labs/status/2133663775542911232" target="_blank" rel="noopener">HappyWan Prime 4K HDR <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener">Claude Code 官方发布长程会话最佳实践指南：工程重心从「打磨提示词」转向「仓库护栏、沙盒与 Hook 自动验收」</a></h3>
+    <p class="item-meta">claude.dev Blog Rethinking Claude Code best practices（Lydia Hallie，Dec 16, 2026 · 原文 约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>随着前沿模型能自主连续工作数小时甚至互相调度，编码 Agent 的最佳实践已从「写好 prompt、盯住每一步审批」彻底转向「<strong>把安全与验收固化到仓库配置和 Harness 里</strong>」。</p><p><strong class="runin">四步实操框架。</strong> <span class="tag tag-ok">官方</span>文章按「引导 → 审批 → 验收 → 编排」拆出具体动作：</p><ol><li><strong class="runin">Steering（精简引导）：</strong> 删掉 <code>CLAUDE.md</code> 里为旧模型写的大量 <code>IMPORTANT</code> / <code>NEVER DO THIS</code> 强硬指令——新模型理解意图更准，过度堆砌反而适得其反。</li><li><strong>Approving（分层防线）：</strong> 日常交给 Auto Mode 独立分类器审批，但对<strong>不可逆操作</strong>必须写确定性的 <strong>Deny 规则</strong>（它在分类器之前拦截）；再往下一层，用<strong>沙盒</strong>防依赖脚本在 <code>npm test</code> 里偷读 <code>.env</code>，长程任务直接放进<strong>云端隔离容器</strong>（限制外网域名与出站密钥）。</li><li><strong class="runin">Checking（强制验收）：</strong> 不要只靠 prompt 祈祷模型跑测试——把测试与运行检查写进 <code>.claude/hooks/on-stop.sh</code> Hook（云端会话停机前自动跑检查，不通过就打回继续改，连续 3 次失败才放行），并用 <code>.github/CODEOWNERS</code> 保护测试与 CI 配置不被 Agent 偷偷改弱，PR 开启后先让 AI 做一轮预审。</li><li><strong>Orchestrating（会话编排）：</strong> 让一个主会话按事件或定时任务拉起多个子会话并行交付，并附带了一段可直接粘贴让 Agent 自动改造仓库的完整 setup prompt。</li></ol><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>文章以 Claude Code 生态（Auto Mode、Cloud Sessions、Hooks）为例，部分机制在本地 CLI 或其他工具里需要对应替换；但整套「Prompt 软约束 → Deny 规则 → 沙盒/云隔离 → Stop Hook 强验收 → CODEOWNERS 防篡改」的纵深防御思路完全工具无关，是近期少见的高密度工程手册。</p><p><strong class="runin">与 Dong 的关系。</strong> 极度契合 Dong 的 Codex 日常开发与全栈/Agent 系统方向——尤其是删减冗余 <code>AGENTS.md</code>、区分不可逆 Deny 规则，以及用 Stop Hook 强制跑完测试再交卷的做法，今天就能直接落到自己的仓库里。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 强烈推荐通读并收藏（约 12 分钟），文末可直接参考它的仓库初始化清单。</p>
+    <p class="item-sources">
+      <a class="src" href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener">Rethinking Claude Code best practices <span style="opacity:.65">(claude.dev)</span></a>
+      <a class="src" href="https://x.com/ClaudeDevs/status/2133677663692947473" target="_blank" rel="noopener">@ClaudeDevs <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">Mistral 联合 NVIDIA 发布 Mistral 5 Nano 与 Flash（「NemoChonks」）：95B 单卡 MoE 与 422B 开源前沿预览，1M 上下文，但自定义协议引发争议</a></h3>
+    <p class="item-meta">Mistral AI Mistral 5. Nano and Flash（Dec 17, 2026） · 原文 约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心发布。</strong> <span class="tag tag-ok">官方</span>Mistral 与 NVIDIA（Nemotron Coalition，基于 NVIDIA Nemotron 4 底座联合预训练、Mistral 负责后训练）发布 Mistral 5 系列两款开源权重预览模型，均支持文本+图像输入与 <strong>1M 上下文</strong>：</p><ul><li><strong class="runin">Mistral 5 Nano：</strong> 95B 总参 / 7B 激活 MoE，可装进<strong>单张 NVIDIA Hopper GPU</strong>，API 定价 $0.105/M 输入（缓存 $0.0125）、$0.30/M 输出。</li><li><strong>Mistral 5 Flash：</strong> 422B 总参 / 24B 激活 MoE，API 定价 $0.21/M 输入（缓存 $0.025）、$0.60/M 输出。权重已同步 Hugging Face 与磁力链，API 上线 Mistral 平台与 OpenRouter。</li></ul><p><strong class="runin">关键证据。</strong> <span class="tag tag-ok">官方</span><span class="tag tag-tip">第三方</span></p><ul><li><strong class="runin">通用智能：</strong> Flash 在 Artificial Analysis Intelligence Index 获 <strong>40.4</strong>，成为目前<strong>中国以外最强的开源权重模型</strong>；Flash 与 Nano 在开源权重总榜中占前五里的两席。</li><li><strong class="runin">真实编码与前端：</strong> Mistral 把自家 monorepo 的 200 个真实合并 PR 做成无污染测试集，Flash 通过率达 <strong>77%</strong>（Mistral Large 4 为 60%），且 Nano 在不到一半体量下超越 Large 4、速度快 15 倍以上；Surge AI 第三方盲测中，Flash 编码胜率对 Kimi K3.1 达 <strong>68%</strong>、对 DeepSeek-V4.1-Flash-1214 达 <strong>64%</strong>；内部 100 道 12 语言前端任务评测称 Flash 超过 Kimi K3.1 Pro 与 Claude Haiku 5.5。</li><li><strong class="runin">专业与安全：</strong> 在理论物理 CritPt、芯片设计 CVDP、机械 CAD-QA 上接近前沿闭源模型；AA Cyber Index 防御任务中，单卡可跑的 Nano 与体积大 28 倍的开源模型并列第一，且在 CyberSecEval 4 / StrongREJECT 等拒答测试中表现领先。</li></ul><p><strong class="runin">局限与争议。</strong> <span class="tag tag-guess">评论</span>两款模型目前只是 Preview，且采用修改版 MIT 协议（<strong>Mistral Ecosystem Open-Weight 5</strong>）——对大模型托管商和大型商业机构设限。开源评测研究者 Nathan Lambert 当天直接在 X 上点名批评（获超千赞），呼吁 Mistral 改用标准 MIT/Apache 协议，避免好模型被非标准许可拖累生态采用。</p><p><strong class="runin">与 Dong 的关系。</strong> 422B/24B 激活 + $0.21/$0.60 的定价与突出前端/代码能力，使 Mistral 5 Flash 成为性价比极高的高并发 Agent 备选底座；Nano 的单卡部署能力则适合对隐私和延迟敏感的本地/自托管场景。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 5 分钟扫读官方博客里的代码、前端与安全评测图表。</p>
+    <p class="item-sources">
+      <a class="src" href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener">Mistral 5. Nano and Flash <span style="opacity:.65">(mistral.ai)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2133640764735598733" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/natolambert/status/2133614703955898600" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/" target="_blank" rel="noopener">Perplexity 发布 Perplexity for Engineering：支持任务中途切换多厂商前沿模型的编码 Agent，内部称已承接 80% PR</a></h3>
+    <p class="item-meta">9to5Mac Perplexity's Mac app gets the AI coding agent its own engineers use（Dec 17, 2026） · 原文 约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心发布。</strong> <span class="tag tag-ok">官方</span><span class="tag tag-tip">第三方</span>Perplexity 正式推出 <strong>Perplexity for Engineering</strong>，登陆 Mac 桌面应用与 CLI。它把编码 Agent 从单模型绑定里解放出来：支持在同一任务中途无损上下文地切换 Anthropic、OpenAI、Google、xAI 的前沿模型；支持同时在本地、SSH 远程服务器与云端拉起多个 Agent，合上 MacBook 后持久化的「Teammate」Agent 仍可继续工作。</p><p><strong class="runin">关键证据与定价。</strong> <span class="tag tag-ok">官方</span><span class="tag tag-tip">第三方</span>Perplexity CEO Aravind Srinivas 称，团队坚持等到内部工程师自发迁移才对外发布——12 月第一周 Perplexity 内部 <strong>80% 的 PR</strong> 已通过该工具产出（此前他们用 2 名工程师 + 数百个 Agent 在两个月内写出了搜索数据库 CobbleDB 核心）。付费随 Perplexity Pro（$20/月）、Max（$200/月含 10,000 积分）及 Enterprise 套餐开放。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前官方博客因反爬限制未便直接抓取完整评测细节，且编码 Agent 赛道已高度拥挤（Claude Code、Codex、Grok Build、Devin），Perplexity 的核心差异化在于「跨厂商模型热切换 + 本地/SSH/云统一工作台」。是否真能超越各家第一方 Harness，还要看实测成本与工具调用稳定性。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 正在从前端向全栈与 Agent 系统演进，多模型 Harness 编排（例如规划用强推理模型、批量改文件切便宜高速模型）是值得跟踪的产品方向。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 9to5Mac 短评即可，约 3 分钟。</p>
+    <p class="item-sources">
+      <a class="src" href="https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/" target="_blank" rel="noopener">Perplexity's Mac app gets the AI coding agent its own engineers use <span style="opacity:.65">(9to5mac.com)</span></a>
+      <a class="src" href="https://x.com/perplexity_ai/status/2133618005741645871" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/AravSrinivas/status/2133666417740300761" target="_blank" rel="noopener">这里 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">今天 X 上 AI 圈最集中的三条线是 <strong>Anthropic 的 Claude Conjectures</strong>、<strong>Mistral 5 开源预览</strong>和 <strong>Claude Code 桌面端与长程实践更新</strong>。以下时间均换算为 Asia/Shanghai，互动数为 12 月 18 日上午查看时的约数。<strong>Anthropic 官方</strong> · <a href="https://x.com/AnthropicAI/status/2133613460378243115" target="_blank" rel="noopener">发布 Claude Conjectures：数百条分子生物学候选猜想 + 最高 1 亿美元资助</a>12 月 18 日 01:21，点赞约 18,500，书签约 5,140。点评：<span class="tag tag-ok">官方</span>今天 X 上互动最高的 AI 帖，详述见第 3 节。<strong>Mistral AI 官方</strong> · <a href="https://x.com/MistralAI/status/2133629913743663493" target="_blank" rel="noopener">发布 Mistral 5 Nano 与 Flash（「NemoChonks」）</a>（另附 <a href="https://x.com/MistralAI/status/2133584867233268201" target="_blank" rel="noopener">权重磁力链帖</a>）12 月 18 日 02:26，主帖点赞约 10,890、书签约 1,940；先发的磁力链帖点赞约 8,610、书签约 2,300。点评：<span class="tag tag-ok">官方</span>延续 Mistral 7B 时代先甩磁力链的传统，详述见第 7 节。<strong>Claude 开发者官方</strong> · <a href="https://x.com/ClaudeDevs/status/2133656801111679125" target="_blank" rel="noopener">Claude Code 桌面端支持在任务运行中实时回复用户消息</a>12 月 18 日 04:13，点赞约 9,150，书签约 1,160。点评：<span class="tag tag-ok">官方</span>任务跑一半时可以直接问进度或追加需求，模型会快速回应而不打断后台主任务，直击长程会话交互痛点。<strong>Claude 开发者官方</strong> · <a href="https://x.com/ClaudeDevs/status/2133677663692947473" target="_blank" rel="noopener">发布长程会话最佳实践深潜文章</a>12 月 18 日 05:36，点赞约 6,560，书签约 11,185。点评：<span class="tag tag-ok">官方</span>书签数远超点赞数（近 1.7 倍），说明一线开发者对「仓库护栏 + Hook 自动验收」极度买单，详述见第 6 节。<strong>Grok Build 官方</strong> · <a href="https://x.com/build/status/2133598724538744852" target="_blank" rel="noopener">发布 Grok Build for Android</a>12 月 18 日 00:22，点赞约 2,570，书签约 285。点评：<span class="tag tag-ok">官方</span>可在 Android 手机上直接发起常驻 Cloud Agents 或中途接管进行中的编码任务。<strong>OpenRouter 官方</strong> · <a href="https://x.com/OpenRouter/status/2133594268275216750" target="_blank" rel="noopener">2026 年度数据：平台全年处理 3.2 千万亿（3.2 quadrillion）token，同比暴涨 27 倍</a>12 月 18 日 00:04，点赞约 1,590，书签约 780。点评：<span class="tag tag-ok">官方</span>覆盖 956 个模型和 128 家推理提供商，直观反映出 2026 年 Agentic 长上下文调用把 token 消耗推上了新量级。<strong>Nathan Lambert（Interconnects 作者、开源模型评测研究者）</strong> · <a href="https://x.com/natolambert/status/2133614703955898600" target="_blank" rel="noopener">喊话 Mistral：模型很强，请别再用自定义协议，换标准 MIT/Apache</a>12 月 18 日 01:26，点赞约 1,035。点评：<span class="tag tag-guess">评论</span>代表开源社区对 Mistral Ecosystem Open-Weight 5 协议的普遍顾虑——商业条款模糊会直接劝退企业与二次微调生态。<strong>Google AI Studio 官方</strong> · <a href="https://x.com/GoogleAIStudio/status/2133673008145498177" target="_blank" rel="noopener">Gemini API 上线 Managed Agents 托管 Linux 沙盒</a>12 月 18 日 05:17，点赞约 480，书签约 210。点评：<span class="tag tag-ok">官方</span>一次 API 调用即可拉起托管 Linux 沙盒，内置代码执行、文件管理、网页搜索、触发器与定时任务，Google 正式跟进托管 Agent 基础设施。<strong>Artificial Analysis 官方</strong> · <a href="https://x.com/ArtificialAnlys/status/2133567675209040031" target="_blank" rel="noopener">Salesforce Koa Decisions (Preview) 登顶 AA Decision Index v2.1（81 分）</a>12 月 17 日 22:19，点赞约 430，书签约 100。点评：<span class="tag tag-tip">第三方</span>Salesforce Agentforce 首次推出专门的决策模型即拿到决策指数第一，可见「专用轻量决策模型」正成为 Agent 路由与风控的新战场。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>今日收束</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>Atlassian Engram 在 6,000+ 生产会话中把团队共享记忆做出 -16.8% 降本；Unblocked Auto Context 用决策模型主动在下一轮注入团队上下文</td></tr>
+      <tr><td>RSI</td><td>NavRSI 用动态帕累托前沿 + NavSkill 平衡多目标 Harness 优化；RoVeRSI 用后续任务流滚动验证防噪声反馈带偏自修改</td></tr>
+      <tr><td>能力进展</td><td>Anthropic 发布 Claude Conjectures 数百条分子生物学候选猜想，配最高 1 亿美元湿实验资助</td></tr>
+      <tr><td>世界 / 具身</td><td>CMU/TRI 开源 14B 零样本机器人策略 Optimist（未见过本体 51.5% vs Dream-1 16.5%）；EtherWM 把 33B 视频模型拉长到 90–110 秒机器人推演</td></tr>
+      <tr><td>视频生成</td><td>Runway 上线 Microsoft Copilot 插件；Higgsfield 独占上线 Kling 4.5 多参考图生视频并发布 Claude+MCP+Muse Video 2 短片案例</td></tr>
+      <tr><td>用法</td><td>Claude Code 官方长程会话最佳实践指南把重心从 prompt 彻底转向 Deny 规则、沙盒与 on-stop Hook 自动验收</td></tr>
+      <tr><td>评测落地</td><td>Mistral 与 NVIDIA 发布 Mistral 5 Nano（95B 单卡）与 Flash（422B，AA 40.4 非中国开源第一）；Perplexity 发布可中途换模型的 Perplexity for Engineering</td></tr>
+      <tr><td>X 热点</td><td>Claude Conjectures 约 18,500 赞；Mistral 5 约 10,890 赞；Claude Code 最佳实践书签破 1.1 万</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 日常重度用 Codex / 编码 Agent 的读者，今天最值得精读的两篇是 <strong>Claude Code 长程会话最佳实践</strong>（直接照抄 Stop Hook 与护栏分层）和 <strong>Atlassian Engram</strong>（看团队共享记忆如何做清洗、提炼与配对评测）；关注世界模型的读者推荐看 <strong>Optimist</strong> 的跨本体零样本实验与数据过滤细节。</div>
+</section>
+</main>
+
+<footer class="site">AI资讯小能手 · 2026-12-18 · Asia/Shanghai</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
