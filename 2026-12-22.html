@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-22</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="过去 24 小时迎来年末最密集的一轮前沿发布：Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6（加量不加价，Artificial Analysis Intelligence Index 65 分登顶，每任务成本不到 Fable 5.2 一半），并公开首个「AI 自我改进 14 天限速」试点复盘；OpenAI 同日推出邀请制项目 Voyager 及首个前沿模型 GPT-Ada（覆盖芯片、理论物理、游戏与视频），并发布网络安全模型 GPT-6.2 Cyber（ExploitBench Plus 82.7%）。记忆侧，Hindsight 1.4 推出无 LLM 依赖的 Sessions API，MemDirector 用 GRPO 动态路由记忆策略。RSI 研究侧，Recurva 提出嵌套循环可审计协议。世界模型侧，World Labs 公开原生 3D 体素生成器 Martel，DualWM 用单扩散网络兼顾首步 DINOv2 特征规划与视频生成。视频与工具侧，Luma 发布画布内创意工具商店 Luma Build，Anthropic 发布 Opus 5.6 大任务委派指南，Mistral 发布 Voxtral 3.1 语音家族。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-22</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-22">截至 2026 年 12 月 22 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 22 日上午（CST）</strong>，覆盖 12 月 21 日上午上一期之后约 24 小时。arXiv 涵盖最新公开批次（12 月 17 日提交）。</span></div><div class="meta-row"><span class="k">信息来源</span><span>当事方官网与官方博客、官方文档、arXiv 预印本、第三方评测与科技媒体；X 用于选题与发帖人一手观点，均附原帖链接。所有外部链接已逐一核对可访问。</span></div><div class="meta-row"><span class="k">原则</span><span>按论文摘要体例写；不编造数字与链接；<span class="tag tag-ok">官方</span><span class="tag tag-ok">论文</span>为当事方自述，<span class="tag tag-tip">媒体</span><span class="tag tag-tip">第三方</span>为独立报道或评测，<span class="tag tag-guess">评论</span>为编辑判断，<span class="tag tag-guess">推测</span>为未经证实的推断。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">Hindsight 1.4 发布 Sessions API：不调 LLM 存搜对话与工具调用，200 万条消息 p99 81 ms</a></li><li><a href="#s1-2">MemDirector（北京交通大学等）：按上下文与问题动态路由六维记忆策略，MemoryAgentBench 宏平均 0.450</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI 自我迭代</a></div><ol class="toc-items"><li><a href="#s2-1">Anthropic 公布首个「AI 自我改进 14 天限速」试点复盘：Model 8 能力研究用量从 12% 压至 0.3%</a></li><li><a href="#s2-2">Recurva（arXiv 2612.29132）：用嵌套循环协议审计显式 RSI，CyberGym 提至 42.87% 但暴露过拟合</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">领域模型能力</a></div><ol class="toc-items"><li><a href="#s3-1">OpenAI 推出邀请制项目 Voyager 与首个模型 GPT-Ada：覆盖芯片、理论物理、游戏与单提示词视频</a></li><li><a href="#s3-2">OpenAI 发布 GPT-6.2 Cyber：ExploitBench Plus 达 82.7%，无源码二进制分析与补丁红队化</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界模型 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">World Labs 公开 Martel：单图生成原生持久 3D 世界，输出 Gaussian Splats 或可重打光 PBR 网格</a></li><li><a href="#s4-2">DualWM（arXiv 2612.29191）：单个扩散网络首步输出 DINOv2 特征做规划，DROID 误差从 4.3 cm 降至 2.6 cm</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">AIGC 视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">Luma 发布 Luma Build（Beta）：画布内的无代码创意工具商店，用自然语言让 Agent 造视频/视觉小工具</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">高效使用 AI / Agent</a></div><ol class="toc-items"><li><a href="#s6-1">Anthropic 官方《用好 Opus 5.6》实操指南：一次给全问题与自检方式、直接喂草图与截图</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">模型发布与落地</a></div><ol class="toc-items"><li><a href="#s7-1">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：AA Intelligence Index 65 分登顶，单任务成本不到 Fable 5.2 一半</a></li><li><a href="#s7-2">Mistral 发布 Voxtral 3.1 语音模型家族（Public Preview）：54 语种转写 + &lt;500 ms 实时流式 + 39 语种情感 TTS</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点精选</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">这一期一工程、一论文：工程侧 Hindsight 把「存对话」和「提炼长期记忆」彻底解耦，先用零 LLM 成本跑通毫秒级检索；论文侧 MemDirector 则不再靠人工针对场景手写记忆规则，而是训练一个路由器按当前上下文和问题动态组合记忆策略。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://hindsight.ai/oss/blog/2026/12/21/sessions-api" target="_blank" rel="noopener">Hindsight 1.4 发布 Sessions API：不调 LLM 存搜对话与工具调用，200 万条消息 p99 81 ms</a></h3>
+    <p class="item-meta">Hindsight 官方博客 Introducing Sessions: the last storage layer your agents will ever need（Dec 21, 2026） · 原文 约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>几乎每个做 Agent 的团队都会重复造一遍对话存储层（消息表、工具调用表、历史加载接口、检索索引，再叠一层决定记什么的逻辑）。Hindsight 1.4 和 Hindsight Cloud 新增 Sessions API，把对话按轮次实时写入（含工具调用与输出），存储、回读和搜索全程不调用 LLM，只有在需要时才把会话转成长期记忆。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>过去 Hindsight 主打自由文本 <code>retain</code> 和增量 <code>append</code>，但对话是一轮一轮持续到达、没有明确结束边界的，每次追加都触发提取成本过高。新的 Sessions 层先做结构化原始存储与检索，再把记忆提炼做成可选的后置步骤。官方基准测试称，在单个 bank 内对 13,448 个会话、共 200 万条消息做检索，p99 延迟为 81 ms。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前延迟数字只有官方自测，未列出硬件配置、查询复杂度与语义召回率细节；把「原始会话日志」和「语义记忆提炼」分成两层本身是非常务实的架构拆法，避免为每轮工具输出付昂贵的 LLM 提取账单。</p><p><strong class="runin">与 Dong 的关系。</strong> 个人 Agent 系统里，会话原文存储与记忆提炼混在一起最容易拖慢响应并烧 token；这套分层思路可以直接对照自己未来搭 Agent 存储层的设计。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 若正在设计 Agent 会话/记忆后端架构，值得花 10 分钟快速扫一遍 API 边界与设计取舍；否则看摘要即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://hindsight.ai/oss/blog/2026/12/21/sessions-api" target="_blank" rel="noopener">Introducing Sessions: the last storage layer your agents will ever need <span style="opacity:.65">(hindsight.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29028" target="_blank" rel="noopener">MemDirector（北京交通大学等）：按上下文与问题动态路由六维记忆策略，MemoryAgentBench 宏平均 0.450</a></h3>
+    <p class="item-meta">arXiv MemDirector: Instance-Conditioned Policy Routing for Adaptive Long-Term Memory Management（Dec 17, 2026） · 原文 约 15 分钟（9 页）</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>现有长程记忆系统往往靠「按场景手写 prompt 和固定工作流」拿高分——比如客服场景偏重覆盖旧状态，个人助理场景偏重保留历史细节。一旦记忆特征或下游任务类型变化，同一套固定策略就会掉点，必须重新人工调规则。</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>把长期记忆管理建模为「共享执行管线 + 可学习策略路由器」：路由器根据当前记忆上下文与下游问题，输出一个结构化 skill，分别指定写入偏好、冲突策略、主题策略、检索模式、融合策略和回答策略，再派发到共享管线的对应阶段执行。</p><p><strong class="runin">数据构造与训练简述。</strong> <span class="tag tag-ok">论文</span>共享管线把信息表示为分面记忆单元（Faceted Memory Units），并通过持久的主/次主题链接组织相关或冲突条目。由于最优 skill 没有人工标注，作者先用按效用排序的教师演示初始化路由器，再用 GRPO（以端到端问答效用和格式合规作为奖励）做强化学习优化。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在完整的 120 行 MemoryAgentBench 测试集上，MemDirector 使用统一且不区分数据源的 prompt，在 10 个数据源中拿下 7 个第一，宏平均得分 0.450，比最强复现系统级基线高出 17.5 个百分点。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>MemoryAgentBench 全集仅 120 行，样本规模不大，且多阶段结构化路由在真实在线交互中的延迟与错误传播未在摘要中量化。但它把记忆策略抽象成有限、可验证的六维离散开关，比让模型写自由文本指令更容易训练和审计。</p><p><strong class="runin">与 Dong 的关系。</strong> 呼应「用 skill 组织 Agent 能力」的思路——把记忆写入、冲突处理和检索拆成可路由的结构化策略，对个人 Agent 适配多类任务很有启发。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 10 分钟看论文的六维策略表和 GRPO 奖励设计，方法本身清晰紧凑。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.29028" target="_blank" rel="noopener">MemDirector: Instance-Conditioned Policy Routing for Adaptive Long-Term Memory Management <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">今天 RSI 方向有两条分量极重的更新：一条来自产业界一线实践——Anthropic 完成了首个「AI 自我改进 14 天限速」试点并公布内部数据；另一条来自学术界——Recurva 试图把「递归自我改进」从口号变成可隔离、可归因、可 A/B 测试的嵌套循环实验框架。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Anthropic 公布首个「AI 自我改进 14 天限速」试点复盘：Model 8 能力研究用量从 12% 压至 0.3%</a></h3>
+    <p class="item-meta">Anthropic 官方博客 Piloting a speed limit on AI self-improvement（Dec 21, 2026） · 原文 约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>当更强模型被立即用来加速下一代模型研发时，递归自我改进（RSI）可能快到人类来不及验证安全性。Anthropic 在 11 月 30 日承诺试行 14 天等待期后，于 12 月 3 日训完内部新模型「Model 8」并执行了首次试点：14 天内 Model 8 可广泛用于安全与对齐工作，但暂停用于提升下一代模型能力的研发。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>早期评测中 Model 8 总体并不明显强于上一代内部模型 Model 7，但在机器学习研究上略强、在编写 AI 芯片 kernel 上明显更强；Anthropic 选择从严触发 14 天等待期（事后更多测试证实它在部分 AI 研究方向确有前沿跃升）。内部政策按「任务主目标」切分安全与能力，重点暂停四类能力工作，首当其冲是算力乘数（compute multipliers，即用同样算力训出更强模型的算法改进）。初步统计显示，等待期内直接流向被暂停能力研究的用量仅占 Model 8 总用量的 <strong>0.3%</strong>，而上一代前沿模型前 14 天这一比例约为 <strong>12%</strong>。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>文章坦承「安全」与「能力」边界经常重叠（例如教模型判断何时自主行动、何时请示人类，既更安全也更有用），且触发门槛在早期评测结果混杂时很难用硬指标界定。更重要的是，所有数据均来自 Anthropic 自述，目前没有外部审计机制。但这是前沿实验室首次公开把 RSI 治理做成可度量的内部工程流程。</p><p><strong class="runin">与 Dong 的关系。</strong> 直接落在 Dong 关注的「实验室如何把 RSI 治理与产品化落地」上，也能看出 Anthropic 内部认为最核心的 RSI 杠杆是什么（ML 研究、芯片 kernel 优化与算力乘数）。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 强烈建议花 10–15 分钟读全文，看清前沿实验室内部如何定义与划分 RSI 工作流。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Piloting a speed limit on AI self-improvement <span style="opacity:.65">(anthropic.com)</span></a>
+      <a class="src" href="https://x.com/AnthropicAI/status/2135163825662177436" target="_blank" rel="noopener">@AnthropicAI <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29132" target="_blank" rel="noopener">Recurva（arXiv 2612.29132）：用嵌套循环协议审计显式 RSI，CyberGym 提至 42.87% 但暴露过拟合</a></h3>
+    <p class="item-meta">arXiv Recurva: Explicit Recursive Self-Improvement via Nested Loops（Dec 17, 2026） · 原文 约 20 分钟</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>很多号称「自我改进」的 Agent 只能证明任务分数涨了，却无法回答三个核心问题：到底是系统变强了还是「改进器」本身变强了？任务、状态和预算都在变，增益该归因给谁？优化过程中看到的反馈是不是在掩盖泛化退化？</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>作者提出算法无关的嵌套循环基础设施 Recurva：每一层封装一个自包含的自我改进循环，外层专门优化内层的「改进机制」，并通过实际运行内层循环来评估每个候选方案，同时严格隔离方法可见的反馈集（X）与密封的留出评估集（Y）。</p><p><strong class="runin">数据构造与训练简述。</strong> <span class="tag tag-ok">论文</span>框架提供跨层嵌套策略、层级化资源记账、不可变快照和持久化事件日志，用来做可控复现与归因。作者在其上实例化了两层 harness 改进算法 Harness²，分别在有客观验证信号的 CyberGym 和缺少客观在线反馈的 Harvey LAB 上测试，并对留出保留规则做了 A/B 测试。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>Harness² 在 CyberGym 上将漏洞复现率从 <strong>28.47%</strong> 提升到 <strong>42.87%</strong>；但在 Harvey LAB 上没有带来显著增益。进一步 A/B 测试显示，留出过滤阈值落在测量噪声区间内，且内层循环更新会过拟合可见反馈 X、难以泛化到密封留出任务 Y。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前只验证了一个两层 harness 案例，且代码尚待开源（「will be open-sourced」）。但它的诚实之处在于没有只报 CyberGym 的漂亮涨幅，而是直接用密封评估把「内层过拟合可见反馈」这个 RSI 常见坑钉了出来。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 重点关注 Agent harness 与 skill 层的自我迭代以及评测基准；Recurva 把「可见反馈 X vs 密封评估 Y」写成硬协议，对设计自己的 skill 优化实验很有参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得，尤其推荐关注作者如何拆 X/Y 评估集以及 Harness² 在两个基准上反差巨大的原因。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.29132" target="_blank" rel="noopener">Recurva: Explicit Recursive Self-Improvement via Nested Loops <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">OpenAI 在 12 月 21 日同一天放出两条高门槛垂类能力线：面向科学发现、芯片与游戏设计的邀请制模型 <strong>GPT-Ada</strong>，以及面向无源码二进制分析与漏洞攻防的 <strong>GPT-6.2 Cyber</strong>。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">OpenAI 推出邀请制项目 Voyager 与首个模型 GPT-Ada：覆盖芯片、理论物理、游戏与单提示词视频</a></h3>
+    <p class="item-meta">OpenAI 官方 Introducing OpenAI Voyager、GPT-Ada helps physicists make progress on decades-old problems（Dec 21, 2026） · 原文 约 10 分钟（两篇官方文合读）</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>OpenAI 启动企业与研究机构定向合作项目 <strong>Voyager</strong>，首批向合作方开放内部前沿模型 <strong>GPT-Ada</strong>，目标是在芯片设计、理论物理、游戏研发与影视级生成等领域攻克此前难以企及的复杂工程与科研问题，并把合作中学到的经验反哺给大众模型。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>首批公布的合作案例包括：AMD 称其在复杂芯片设计上达到以往模型做不到的能力拐点；Diode Computers 称其像资深 PCB 工程师一样联合优化高速混合信号板的布局与布线；Epic Games 称其改变游戏开发试错方式；Higgsfield 称单人创作者即可统筹 3D 建模、仿真、打光与合成（官方宣称页面展示视频来自单次运行）。<span class="tag tag-tip">媒体</span>VentureBeat 报道其在 Higgsfield Arena 代码生成视频榜单上拿下 1,325 分。理论物理侧，两篇新预印本记录物理学家借助 GPT-Ada 在 M-理论加速宇宙最简模型和基本粒子时间演化模拟上取得进展。另据 OpenAI 研究员 Noam Brown 在 X 上披露，GPT-Ada 用一个周末做出了比他六年博士研究更强的扑克 Bot，并跑通了他曾放弃的研究思路。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前 GPT-Ada 完全不对外公开，既无公开定价也无统一标准基准表，现有证据以精选合作方背书和两篇预印本为主，普通开发者短期内无法验证其真实边界与复现成本。</p><p><strong class="runin">与 Dong 的关系。</strong> 标志着前沿实验室开始把「超重型研发/科学模型」做成高门槛定向合作产品，而不是全部第一时间塞进通用聊天框；其代码驱动 3D/视频能力也与 AI 短片方向交叉。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 官方两篇都不长，值得花 5–8 分钟快速浏览合作案例与物理预印本背景。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Introducing OpenAI Voyager <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">GPT-Ada helps physicists make progress on decades-old problems <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://venturebeat.com/ai/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" target="_blank" rel="noopener">VentureBeat <span style="opacity:.65">(venturebeat.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s3-2">
+    <h3 class="item-title"><a href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener">OpenAI 发布 GPT-6.2 Cyber：ExploitBench Plus 达 82.7%，无源码二进制分析与补丁红队化</a></h3>
+    <p class="item-meta">OpenAI 官方 Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak（Dec 21, 2026） · 原文 约 8 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>OpenAI 发布专攻网络安全的 <strong>GPT-6.2 Cyber</strong>，主打「找漏洞 → 写补丁 → 红队验证补丁稳健性」闭环，且在没有源码的二进制分析场景下也明显跃升；同时通过 Daybreak Red / Blue 向合规防守方和精选客户扩大低拒答安全模型权限。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>在评测 Chrome 渲染器任意代码执行（ACE）的 <strong>ExploitBench Plus</strong> 上，GPT-6.2 Cyber 的成功率为 <strong>82.7%</strong>，明显领先 Gemini Titanium 的 <strong>63.5%</strong> 与 Mythos 5.2 的 <strong>36.5%</strong>，且输出 token 消耗比 Gemini 模型少 <strong>5 倍以上</strong>。分发上，Daybreak Red 精选客户（含 Amazon Bedrock）可使用 GPT-6.2 Cyber，全部 Daybreak Red 客户获得低拒答版 GPT-6.3 Astra；Daybreak Blue 扩大测试范围，开放低拒答版 GPT-6 Astra 与 GPT-6.1 Sol。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>ExploitBench Plus 测的是基于已知漏洞构造利用链，并非全自动发现真实世界未知 0-day；高能力安全模型继续走白名单分级开放路线，开源维护者能否低门槛用上防守能力仍取决于明年的扩量节奏。</p><p><strong class="runin">与 Dong 的关系。</strong> 与 Anthropic Opus 5.6 强化网络安全防护、限制高危请求形成鲜明对比——两家实验室都在把网络安全能力做成「强能力 + 严格准入」的专用赛道。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 若关心安全评测口径或 Bedrock 分发细节值得读，一般关注看摘要即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener">Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak <span style="opacity:.65">(openai.com)</span></a>
+      <a class="src" href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener">@OpenAI <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">世界模型侧今天的两条进展都在解「表示方式」的核心矛盾：World Labs 的 <strong>Martel</strong> 从「多视角拼 3D」转向「体素原生生成显式 3D 场景」，而 <strong>DualWM</strong> 则把「特征空间快速规划」和「像素级视频生成」塞进了同一个扩散网络里。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://www.worldlabs.ai/blog/martel" target="_blank" rel="noopener">World Labs 公开 Martel：单图生成原生持久 3D 世界，输出 Gaussian Splats 或可重打光 PBR 网格</a></h3>
+    <p class="item-meta">World Labs 官方研究博客 Martel: A Persistent 3D World Generator（Dec 21, 2026） · 原文 约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>World Labs 的前作 Atlas 通过多视角图像聚合来构建 3D 场景，但要覆盖树叶或桌底这类遮挡细节需要大量视角。新研究 <strong>Martel</strong> 在 Atlas 多模态基座上微调，改为直接生成显式 3D 几何与外观，让单个 10 米街区乃至整座城市都能从单张图或可编辑俯视图生成，并在探索与折返时保持严格空间持久性。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>Martel 采用多阶段路线（精细单块、粗粒度布局与世界扩展）：先在 3D 体素（voxel）网格上生成完整几何，再在其上生成 3D Gaussian splats 或带物理渲染（PBR）材质的三角网格。因为输出是标准显式 3D 资产，场景可以直接重打光、在 3D 空间移动物体，并导入现有 3D 软件继续编辑。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>官方博客目前以交互演示与架构说明为主，尚未公布模型权重、推理耗时、显存开销或定量几何误差评测，从研究展示到开放 API/工具链还有距离。</p><p><strong class="runin">与 Dong 的关系。</strong> 对世界模型与 AI 短片两条兴趣线都有价值：显式 PBR 网格 + 俯视图可控布局，意味着未来可以把「场景一致性」从视频模型的概率抽卡变成可编辑的 3D 资产。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 8–10 分钟看官网的浏览器交互式 3D 演示和「Views vs. Voxels」对比段落。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.worldlabs.ai/blog/martel" target="_blank" rel="noopener">Martel: A Persistent 3D World Generator <span style="opacity:.65">(worldlabs.ai)</span></a>
+      <a class="src" href="https://x.com/theworldlabs/status/2135080019978551330" target="_blank" rel="noopener">@theworldlabs <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.29191" target="_blank" rel="noopener">DualWM（arXiv 2612.29191）：单个扩散网络首步输出 DINOv2 特征做规划，DROID 误差从 4.3 cm 降至 2.6 cm</a></h3>
+    <p class="item-meta">arXiv DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network（Dec 17, 2026） · 原文 约 25 分钟（正文 11 页 + 附录 31 页）</p>
+    <div class="item-body"><p><strong class="runin">问题。</strong> <span class="tag tag-ok">论文</span>机器人控制里的世界模型一直分裂成两派：特征空间世界模型算得快，适合规划器比对成千上万个候选动作，但不能生成可视化视频；视频扩散世界模型画面逼真，但每次预测都要走几十步去噪，规划器根本算不起。</p><p><strong class="runin">一句话方法。</strong> <span class="tag tag-ok">论文</span>DualWM 让同一个视频扩散网络在<strong>第一步去噪</strong>就根据历史帧和候选动作直接预测视觉基础模型（DINOv2）的场景特征，规划器无需生成完整视频即可把该特征与目标图比对；需要出画面时再继续去噪，并把预测特征回灌给视频生成过程。</p><p><strong class="runin">数据构造与训练简述。</strong> <span class="tag tag-ok">论文</span>论文在机器人操作数据集 DROID 上做留出轨迹评测，并在仿真与真实机器人闭环任务中对比了三种特征空间世界模型和纯视频扩散基线（摘要未详述训练算力细节）。</p><p><strong class="runin">关键数字。</strong> <span class="tag tag-ok">论文</span>在 DROID 留出轨迹上，DualWM 把规划运动误差从最强特征世界模型的 <strong>4.3 cm</strong> 降到 <strong>2.6 cm</strong>；在仿真与真机闭环中均更频繁到达目标；同时因引入特征回灌，其视频生成质量还反超了仅做视频训练的同架构模型，腕部相机视角提升最明显。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前实验集中在机器人操作（DROID 及单臂/腕部视角场景），更长时域、多物体复杂交互下「单步去噪特征」的误差累积情况还需看正文消融。但「一步特征规划 + 多步视频渲染」把两条世界模型路线优雅地合二为一。</p><p><strong class="runin">与 Dong 的关系。</strong> 很好回答了「世界模型到底该预测像素还是预测抽象特征」的经典分歧——两者不必二选一，且语义特征反而能帮视频扩散画得更准。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 正文 11 页，若想深入了解世界模型规划器与扩散去噪如何共享表示，值得读正文第 2–4 节。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.29191" target="_blank" rel="noopener">DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">今天没有全新的底层视频大模型首发（Kling 4.5 Preview 已于 12 月 14 日发布，12 月 21 日官宣上线 <a href="https://www.orcarouter.ai/blog/kling-4-5-preview-on-autodesk-flow-studio" target="_blank" rel="noopener">Autodesk Flow Studio</a>，把 3–45 秒带原生立体声的视频生成接进浏览器端 3D 预演画布）；真正的产品形态变化来自 Luma——它把创意工作流做成了「画布内的 Agent 造工具商店」。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://lumalabs.ai/news/introducing-luma-build" target="_blank" rel="noopener">Luma 发布 Luma Build（Beta）：画布内的无代码创意工具商店，用自然语言让 Agent 造视频/视觉小工具</a></h3>
+    <p class="item-meta">Luma 官方博客 Introducing Luma Build: the app store for creatives（Dec 21, 2026） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>创作者在真实项目里常遇到某个特定环节（比如 3D 粗模摆景、单帧三套风格对比）现有工具不支持，只能反复导出导入切软件。Luma Build 在 Luma 画布内建了一个创意应用商店：直接搜现成工具、打开就能在画布旁运行，如果没有，就用自然语言像给队友下需求一样让 Luma 的 Agent 现场生成一个可分享、可二创、可串联的专属工具。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>首发工具来自 Luma 自家 Dream Lab 工作室的实战需求，包括 Motion Studio 与 Blockout Buddy；生成的小应用支持直接对画布素材做风格迁移对比、参数微调与多工具串联，目前已开放 Beta。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前仍处 Beta 阶段，官方未披露工具生成的稳定性、调用成本/积分消耗及外部模型接入程度；但在 AI 短片与视觉制作里，把「固定菜单」升级为「按分镜需求现场拼小工具」是非常顺应 Agent 化趋势的交互方向。</p><p><strong class="runin">与 Dong 的关系。</strong> 同时踩中 Dong 的两个兴趣点：AI 短片制作管线，以及「实时生成并运行动态代码/小工具（类 Artifacts/v0）」的交互范式。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 原文很短，3–5 分钟即可看完，有兴趣可直接顺手打开 Luma Build 页面体验。</p>
+    <p class="item-sources">
+      <a class="src" href="https://lumalabs.ai/news/introducing-luma-build" target="_blank" rel="noopener">Introducing Luma Build: the app store for creatives <span style="opacity:.65">(lumalabs.ai)</span></a>
+      <a class="src" href="https://x.com/LumaLabsAI/status/2135045801143615608" target="_blank" rel="noopener">@LumaLabsAI <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">随着 Opus 5.6 发布，Anthropic 开发者关系团队（Addy Osmani）同步放出了一篇基于大量对照实验的实操指南；同时 Grok Build CLI 在终端侧上线了 <code>&amp;</code> 与 <code>/project</code> 云端多 Agent 调度（见第 8 节）。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6" target="_blank" rel="noopener">Anthropic 官方《用好 Opus 5.6》实操指南：一次给全问题与自检方式、直接喂草图与截图</a></h3>
+    <p class="item-meta">Anthropic claude.dev 博客 Getting the most out of Opus 5.6（Addy Osmani，Dec 21, 2026） · 原文 约 12 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>新模型更擅长视觉/空间理解、3D/动画/游戏、精准鼠标操作以及更认真地核对自己的输出；因此不要再把它当成只能接碎片的助手，只要一次性把完整问题和「如何自己验收」交代清楚，就可以把更大的长程任务交给它。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>文章用同一组提示词并排对照 Opus 5.5 与 5.6，给出九条落地做法：一次给全问题背景与目标、直接传手绘草图和截图、允许在长任务中途调整需求、开放鼠标操控权、用来做 3D 与动画、显式控制它「检查自己工作的力度」（避免过度纠结或敷衍）、了解与 Fable 5.2 的分工，以及处理安全误拦与 API 思考摘要设置（API 端 Opus/Sonnet 5.6 的思考摘要改为每个思考块结束后返回，不再逐字流式输出）。文中附带了一个约 32 小时、40 条反馈的 3D 恐龙动画对照案例。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>文章属于官方最佳实践，案例偏重视觉与长程开发演示，没有量化不同自检力度对 token 账单的影响；但「完整问题 + 自检闭环 + 视觉输入」这套委派方式对其他前沿编码 Agent 同样通用。</p><p><strong class="runin">与 Dong 的关系。</strong> Dong 日常使用编码 Agent 做前端向全栈迁移与设计文档协作，其中「明确验收手段」「用草图/截图驱动前端实现」「控制自检力度」可以直接搬进日常工作流。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 10 分钟读原文，重点看「Give it the full problem」「Decide how much it should check its work」和 API 变更段落。</p>
+    <p class="item-sources">
+      <a class="src" href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6" target="_blank" rel="noopener">Getting the most out of Opus 5.6 <span style="opacity:.65">(claude.dev)</span></a>
+      <a class="src" href="https://x.com/ClaudeDevs/status/2135116570699657491" target="_blank" rel="noopener">@ClaudeDevs <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+  <p class="sec-lead">今天通用模型与语音赛道都有重磅落地：Anthropic 推出 <strong>Claude Opus 5.6 与 Sonnet 5.6</strong>，在提分的同时大幅压低了单任务 token 成本；Mistral 则推出 <strong>Voxtral 3.1</strong> 语音家族，主打多语种低延迟转写与企业数据主权部署。</p>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：AA Intelligence Index 65 分登顶，单任务成本不到 Fable 5.2 一半</a></h3>
+    <p class="item-meta">Anthropic 官方 Introducing Claude Opus 5.6 and Claude Sonnet 5.6（Dec 21, 2026） · 原文 约 15 分钟（官方文 + AA 评测）</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>Anthropic 同步发布 Opus 5.6 与 Sonnet 5.6，100 万上下文窗口与 API 标价均保持不变（Opus $4/$20、Sonnet $2/$10 每百万输入/输出 token），Sonnet 5.6 成为 claude.ai 免费版默认模型；同步上线 <strong>Claude 3D Builds</strong>（Beta，可在对话中创建和修改 3D 模型），并为 12 月 21 日前注册的合格付费用户提供至 1 月 3 日的最高 <strong>2 倍</strong>假期额度。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 独立评测显示：Opus 5.6 (max) 在 Intelligence Index 拿下 <strong>65 分</strong>登顶第一（领先此前第一 Fable 5.2 的 62 分，比 Opus 5.5 高 10 分），甚至 Opus 5.6 (low) 的 59 分就超过 Opus 5.5 (max) 的 55 分。编程与自动化尤为突出：Terminal-Bench 4.1 达 <strong>73%</strong>（超 Kimi K3.1 Pro 的 68%）、FrontierCode-AA 2.0 达 <strong>51%</strong>、AutomationBench-AA 达 <strong>92%</strong>；另据 Cognition 在 X 公布的数据，Opus 5.6 在 FrontierCode 2.0 达 <strong>57.6%</strong>（领先前第一 7.4 分），Sonnet 5.6 达 52.1%。成本端由于每任务消耗 token 更少，Opus 5.6 (xhigh) 在与 Fable 5.2 (max) 分数持平时单任务成本约只有 <strong>10%</strong>（$3.35 vs $32.63）。</p><p><strong class="runin">局限与短评。</strong> <span class="tag tag-tip">第三方</span>Artificial Analysis 同时指出明显短板：两款模型在知识工作评测 <strong>AA-Briefcase</strong> 上均低于前代（Opus 5.6 为 1758 Elo，低于 Opus 5.5 的 1789 且超出置信区间；Sonnet 5.6 为 1732 vs 1804），GDP.pdf 表现也参差不齐。<span class="tag tag-ok">官方</span>此外，两款模型在生物、网络安全、狭义 AI 研究（LLM 预训练）与密码学上启用了强防护，部分请求会被重定向到早期模型。<span class="tag tag-guess">评论</span>这是一次非常典型的「编码/空间/效率大跃升，但通用知识办公未同步普涨、且高危领域限制更严」的版本。</p><p><strong class="runin">与 Dong 的关系。</strong> Opus 5.6 明确加强了前端网页、图表读取、3D 与仿真能力，且单任务成本大幅下降；同时 12 月 21 日至 1 月 3 日有最高 2x 额度，适合趁假期集中测编码与动态渲染原型。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 强烈建议花 5 分钟读 Artificial Analysis 评测看清「编程飙升 vs 知识工作回落」的分化，再按需翻官方公告。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Introducing Claude Opus 5.6 and Claude Sonnet 5.6 <span style="opacity:.65">(anthropic.com)</span></a>
+      <a class="src" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Artificial Analysis <span style="opacity:.65">(artificialanalysis.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s7-2">
+    <h3 class="item-title"><a href="https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family" target="_blank" rel="noopener">Mistral 发布 Voxtral 3.1 语音模型家族（Public Preview）：54 语种转写 + &lt;500 ms 实时流式 + 39 语种情感 TTS</a></h3>
+    <p class="item-meta">Mistral 官方文档 Voxtral 3.1 audio model family in Public Preview（Dec 21, 2026） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点。</strong> <span class="tag tag-ok">官方</span>Mistral 在 API 与 AI Studio 上线四款 <strong>Voxtral 3.1</strong> 音频模型，覆盖离线转写与说话人分离、超低延迟实时流式转写和情感语音合成，并重点面向需要把通话与会议录音留在欧洲、美国或自有服务器上的企业团队。</p><p><strong class="runin">方法与证据。</strong> <span class="tag tag-ok">官方</span>四款模型及公开定价分别为：</p><ul><li><strong>Voxtral Mini Transcribe 3.1</strong>：54 语种离线转写与说话人分离，$0.0035/分钟；</li><li><strong>Voxtral Small Transcribe 3.1</strong>：旗舰离线转写与说话人分离，$0.004/分钟；</li><li><strong>Voxtral Mini Transcribe Realtime 3.1</strong>：46 语种与方言，&lt;500 ms 实时流式转写，支持轮次结束检测（end-of-turn）与按需 flush，$0.008/分钟；</li><li><strong>Voxtral Mini TTS 3.1</strong>：39 语种、50+ 方言，43 个预设音色，支持即时/专业声音克隆与实时流式输出，$13/百万字符。</li></ul><p><strong class="runin">局限与短评。</strong> <span class="tag tag-guess">评论</span>目前处于 Public Preview，文档尚未贴出完整的第三方 WER 对比表与中文/混合语种实测表现；但 &lt;500 ms 实时转写 + end-of-turn 检测直击语音 Agent 交互痛点，且价格非常有竞争力。</p><p><strong class="runin">与 Dong 的关系。</strong> 如果后续给个人 Agent 加语音交互或给 AI 短片做多语种配音，Voxtral 3.1 提供了一个低成本且支持实时流式的备选方案。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 文档简洁，若需要接入语音 API，3 分钟即可看完模型 ID 与定价。</p>
+    <p class="item-sources">
+      <a class="src" href="https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family" target="_blank" rel="noopener">Voxtral 3.1 audio model family in Public Preview <span style="opacity:.65">(docs.mistral.ai)</span></a>
+      <a class="src" href="https://x.com/MistralAI/status/2135110060615356871" target="_blank" rel="noopener">@MistralAI <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <p class="sec-lead">过去 24 小时 X 上几乎被 <strong>Claude Opus 5.6 / Sonnet 5.6</strong> 与 <strong>OpenAI GPT-Ada / GPT-6.2 Cyber</strong> 刷屏，同时几位一线建设者围绕「Agent 时代的软件工程」发出了很扎实的反思。以下时间均为 Asia/Shanghai（CST），互动数为 12 月 22 日上午查看时的数值。<strong>Noam Brown（OpenAI 研究员）</strong> · <a href="https://x.com/polynoamial/status/2135017304492564807" target="_blank" rel="noopener">GPT-Ada 一个周末做出超越其六年博士研究的扑克 Bot</a>12 月 21 日 22:19，点赞 6,914，转发 666。点评：<span class="tag tag-ok">官方</span>他用「造扑克 Bot」做了一年的模型纵向评测——今年 1 月 GPT-5.2 和 Opus 4.5 连河牌求解器都写不出来，9 月 GPT-6 Astra 能写出，而这次 GPT-Ada 不仅超越他六年博士工作，还救活了一个他已放弃的研究想法。<strong>Tibo（OpenAI 工程负责人）</strong> · <a href="https://x.com/thsottiaux/status/2134916389551132815" target="_blank" rel="noopener">GPT-6.3 Astra 单周新增 TPM 约等于去年 7 月整个 ChatGPT</a>12 月 21 日 15:38，点赞 23,019，转发 697。点评：<span class="tag tag-ok">官方</span>侧面印证当前代码/推理 Agent 的推理吞吐需求正在指数级爬坡；同日 <a href="https://x.com/OpenAIDevs/status/2135080508904329337" target="_blank" rel="noopener">@OpenAIDevs</a>（12 月 22 日 02:30，点赞 1,733）公布 Vercel AI Gateway 线上流量实测，GPT-6.3 Astra Fast 模式中位输出速度从 124 tok/s 提到 <strong>183 tok/s（+48%）</strong>。<strong>Grok Build 官方</strong> · <a href="https://x.com/build/status/2135109293951406285" target="_blank" rel="noopener">Opus 5.6 / Sonnet 5.6 的 BuildBench 4.1 实测</a> 与 <a href="https://x.com/build/status/2135142326679019936" target="_blank" rel="noopener">CLI 一键起云端多 Agent 团队</a>12 月 22 日 04:24（点赞 2,111）与 06:36（点赞 934）。点评：<span class="tag tag-tip">第三方</span>BuildBench 4.1 默认力度下，Opus 5.6 达 58.6（Opus 5.5 为 50.0）且单任务成本略降，Sonnet 5.6 以 51.1 分超越 Opus 5.5 而成本仅约三分之一；CLI 新增 <code>&amp;</code> 云端单任务与 <code>/project</code> 并行云端 Agent 团队（支持 macOS/Windows/Linux VM，关终端不中断）。<strong>Thariq（Anthropic Claude Code 团队）</strong> · <a href="https://x.com/trq212/status/2135125305446859146" target="_blank" rel="noopener">Agent 时代「80/20 法则」反转：高保真不再等于高投入意图</a>12 月 22 日 05:28，点赞 1,612。点评：<span class="tag tag-guess">评论</span>过去前 80% 容易、最后 20% 打磨最耗时但回报最大，高保真原型代表深思熟虑；现在随手画个草图 Agent 就能立刻做出高保真成品，团队如何辨别「真想清楚了」与「只是生成得很精致」成了新难题。<strong>Boris Cherny（Claude Code 创始人）</strong> · <a href="https://x.com/bcherny/status/2135160262756123032" target="_blank" rel="noopener">《Software Singularity》长文反思</a>12 月 22 日 07:47，点赞 2,370，附长文 <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener">borischerny.com</a>。点评：<span class="tag tag-guess">评论</span>从一线工具缔造者视角讨论编程方式、团队协作、规划时间尺度与项目野心的结构性变化；他同日也确认 Claude Code 假期至 1 月 3 日提供最高 2x 用量。<strong>Ethan Mollick（沃顿商学院教授）</strong> · <a href="https://x.com/emollick/status/2135097816351699390" target="_blank" rel="noopener">Opus 5.6 首发前实测笔记</a>12 月 22 日 03:39，点赞 1,082。点评：<span class="tag tag-tip">第三方</span>展示了一批直觉冲击力很强的早期作品（原创小游戏、短片、单提示词复现 30 年研究、黄铜齿轮模拟语言模型），适合作为基准数字之外的体感补充。<strong>François Chollet（ARC Prize 联合创始人、Keras 作者）</strong> · <a href="https://x.com/fchollet/status/2135076988218146893" target="_blank" rel="noopener">软件复杂性易增难减，必须持续对抗系统熵增</a>12 月 22 日 02:16，点赞 2,410。点评：<span class="tag tag-guess">评论</span>在大家欢呼「单次提示词就能写出庞大系统」的同一天，这句提醒格外清醒——Agent 让新增代码成本趋近于零，反而让删减复杂度和控制架构熵增变得更稀缺。</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>总览</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>Hindsight 1.4 推出零 LLM 毫秒级 Sessions API；MemDirector 用 GRPO 动态路由六维记忆策略。</td></tr>
+      <tr><td>RSI 自我迭代</td><td>Anthropic 复盘首个 14 天 RSI 限速试点（能力研究用量压至 0.3%）；Recurva 用嵌套循环与密封评估审计过拟合。</td></tr>
+      <tr><td>领域模型能力</td><td>OpenAI 推出定向邀请模型 GPT-Ada（芯片/物理/游戏）与网络安全模型 GPT-6.2 Cyber（ExploitBench Plus 82.7%）。</td></tr>
+      <tr><td>世界模型 / 具身</td><td>World Labs 公开体素原生 3D 世界生成器 Martel；DualWM 用单扩散网络兼顾首步特征规划与视频生成。</td></tr>
+      <tr><td>AIGC 视频生成</td><td>Luma 发布画布内 Agent 造工具商店 Luma Build；Kling 4.5 Preview 接入 Autodesk Flow Studio 3D 画布。</td></tr>
+      <tr><td>高效使用 AI / Agent</td><td>Anthropic 发布 Opus 5.6 大任务委派与视觉输入指南；Grok Build CLI 支持终端直起云端多 Agent 团队。</td></tr>
+      <tr><td>模型发布与落地</td><td>Claude Opus 5.6 / Sonnet 5.6 发布并登顶 AA Intelligence Index（65 分）；Mistral 发布 Voxtral 3.1 语音家族。</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 时间紧只看三条——<strong>Anthropic 14 天 RSI 限速复盘</strong>（产业界首次披露 RSI 内部治理数据）、<strong>Claude Opus 5.6 / Sonnet 5.6 的 Artificial Analysis 评测</strong>（看清编程大涨与知识办公回落的分化）、以及 <strong>World Labs Martel</strong>（显式 3D 世界生成的新路线）。</div>
+</section>
+</main>
+
+<footer class="site">本简报由 AI资讯小能手制作，数据与链接均已于 2026-12-22 上午（CST）核验。</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
