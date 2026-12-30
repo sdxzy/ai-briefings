@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-30</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="arXiv 于 12 月 29 日恢复挂网，RSI 与 Agent 记忆迎来集中爆发。RSI 侧，Meta FAIR 发布 AutoClimb，让单模型在 RL 与 Rubric 生成双循环间交替自我进化评分标准，将长程 SWE/CUA/后训练 RL 增益放大 1.7×–1.8×；同期 MemDist 与 ReAscent 分别用「记忆引导自蒸馏」与「重置+同策略蒸馏」破解权重更新中的探索成本与 RL 遗忘平台期。Agent 记忆与上下文侧，TETHER 提出用持久源码指针替代有损摘要，消除长程搜索中的「证据蒸发」与「假设污染」；InterruptOffice 揭示未完成任务中断修改时模型记忆与执行器默认行为的混淆。能力与具身侧，MiniMax M4 公布 GB300 NVL72 上 960 并发 130+ tok/s/用户的吞吐基准；Code2World2Action 让 Coding Agent 先在 MuJoCo 物理孪生中写代码试错再生成参考视频，将 7 项未见机器人任务成功率从 54.6% 提到 61.6%。视频与工程实践侧，SpectralMemory 用空间频域缓存控制免训练平衡交互视频响应与连贯性；Higgsfield 启动 50 万美元 3–20 分钟 AI 动画大赛；Solo or Spawn 实测 8 个 Coding Agent 后发现多数系统在「单干还是开子 Agent」上选错策略；Agent Sprite Forge v1.2 登顶 GitHub Trending。产品侧，Anthropic 就 Claude Desktop 指纹采集风波公开致歉、下线代码并删数据。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-30</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-30">截至 2026 年 12 月 30 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 30 日上午（CST）</strong>，覆盖过去约 24 小时（含 12 月 29 日恢复挂网的 arXiv 批次）。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与上下文</a></div><ol class="toc-items"><li><a href="#s1-1">TETHER：「别做摘要，改用锚定」——消除长程搜索 Agent 的「认知脱钩」</a></li><li><a href="#s1-2">InterruptOffice：Agent 修改未完成工作时到底该记住什么？——剥离「模型所见」与「执行器兜底」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI 自我迭代</a></div><ol class="toc-items"><li><a href="#s2-1">Meta FAIR 发布 AutoClimb：让长程 Agent 自己迭代 RL 评分标准，把固定数据上的 RL 增益放大 1.7×–1.8×</a></li><li><a href="#s2-2">MemDist 与 ReAscent：两条破解「权重级 RSI」瓶颈的新路径——记忆内化与抗遗忘重攀</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">模型能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">MiniMax M4 公布 GB300 NVL72 高并发推理基准：单会话 ~900 tok/s，960 并发仍达 130+ tok/s/用户</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界模型 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">Code2World2Action（Coding-WAM）：让 Coding Agent 先在物理孪生里写代码试错，再用「孪生视频」驱动世界动作模型</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">AIGC 视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">SpectralMemory：交互式自回归视频生成的「空间频域缓存控制」，免训练兼顾切词响应与画面连贯</a></li><li><a href="#s5-2">Higgsfield 启动 50 万美元 AI 动画大赛：明确要求 3–20 分钟成片，角逐 15 万美元头奖与续集投资</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">高效使用 AI / Agent</a></div><ol class="toc-items"><li><a href="#s6-1">Solo or Spawn：实测 8 个 Coding Agent 系统——「单干还是开子 Agent？」多数时候它们选错了</a></li><li><a href="#s6-2">Agent Sprite Forge v1.2 登顶 GitHub Trending + OpenAI 展示 Codex 跨模态构建交互虚拟世界声景</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">产品与治理</a></div><ol class="toc-items"><li><a href="#s7-1">Anthropic 紧急收场 Claude Desktop「设备指纹」风波：Addy Osmani 公开致歉，官方下线代码并删除数据</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点精选</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">arXiv 恢复更新后，昨天这一批论文把长程 Agent 上下文管理里两个最容易被忽略的暗坑讲透了：一个是「摘要压缩把关键证据洗没了」，另一个是「评测里把执行器替模型干的活误算成模型记忆力」。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44278" target="_blank" rel="noopener">TETHER：「别做摘要，改用锚定」——消除长程搜索 Agent 的「认知脱钩」</a></h3>
+    <p class="item-meta">arXiv Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agent（Fengyuan Ran 等 · 原文 约 15 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>长程搜索 Agent 在上下文窗口塞满后，常见做法是把历史检索结果压缩成摘要再继续查。但作者回看大量轨迹后发现一种普遍的「认知脱钩（epistemic decoupling）」：比如 Agent 查跨文档多跳题时，先读到「某条规定仅适用于 2024 年前」，摘要时把年份限定词省掉了，结果后面答错或给不出有效引用（<strong>证据蒸发</strong>）；或者候选答案从 A 切换到 B 时，历史记录里还挂着针对 A 的旧判断，污染了新推理（<strong>假设污染</strong>）。</p><p><strong class="runin">一句话方法与构造：</strong> 提出 <strong>TETHER</strong> 框架，不靠有损文本摘要，而是用两套机制把推理锚定回原文：其一 <strong>SAEV（Source-Anchored Evidence Views）</strong> 把当前活跃证据与指向已验证原文片段的持久指针分离，哪怕正文被移出窗口也能按指针精确召回；其二 <strong>CSSU（Candidate-Scoped State Updates）</strong> 把验证状态严格绑定到当前活跃候选，一旦切换候选就自动重置旧判断与引用。论文属于推理期框架，在 3 个长程搜索/多跳问答基准和 2 个不同基座模型上与 7 个主流基线对照评测。</p><p><strong class="runin">关键数字与局限：</strong> 在 DeepSeek-V4.1-Flash 上，TETHER 在 BrowseComp-Plus 准确率上超过最强基线 <strong>32.99 个百分点</strong>，在 MuSiQue-Ans 证据支撑 F1 上高出 <strong>20.35 分</strong>，消融实验证实淘汰后能精确恢复原文且零陈旧指针泄漏。局限在于该设计强依赖「候选切换」边界可被显式识别，对开放式创作或无明确候选集的任务迁移难度更大。</p><p><strong class="runin">短评与关系：</strong> 非常扎实的工程向论文——对正在设计个人 Agent 上下文/记忆系统的读者，核心启发很直接：<strong>上下文淘汰尽量保留「可回查的结构化指针」而非纯自然语言摘要，并把工作记忆按子目标/假设做作用域隔离。</strong></p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得读方法与消融章节（约 8 分钟），SAEV 与 CSSU 的状态机设计可以直接借鉴到长程 Agent 脚手架里。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.44278" target="_blank" rel="noopener">Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agent <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s1-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44239" target="_blank" rel="noopener">InterruptOffice：Agent 修改未完成工作时到底该记住什么？——剥离「模型所见」与「执行器兜底」</a></h3>
+    <p class="item-meta">arXiv What Must an Agent Remember to Revise Unfinished Work? Separating Information Access from Execution Defaults（Zixing Wang 等 · 原文 约 12 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>想象用户让 Agent 批量改一份 Excel 表格，改到一半用户插话：「把 B3 单元格改成 500，其他按原计划继续。」如果模型只返回「把 B3 改成 500」这一个增量补丁，最终交付的文件到底有没有保留此前未完成的改动，其实取决于底层执行器是「在计划稿上打补丁」还是「在原文件上打补丁」——现有评测常把执行器的默认行为误判成模型的记忆力。</p><p><strong class="runin">一句话方法与数据：</strong> 提出 <strong>InterruptOffice</strong> 基准（48 份电子表格与幻灯片、共 <strong>192 次</strong> 中断修改任务），把同一份保存好的模型响应分别套用在「当前文件」和「计划中文件」两种起点上执行，借此剥离「模型真正看到并记住的信息」与「执行器默认补全的改动」。</p><p><strong class="runin">关键数字与局限：</strong> 同一批输出换个起点结论直接反转——在当前文件起点上，Gemma-4-E4B 精确交付率落后 E2B <strong>4.7 个百分点</strong>，换到计划文件起点反而领先 <strong>18.2 个百分点</strong>。此外，文档预览常只展示计算结果而隐藏公式/依赖规则：在 <strong>72 个</strong> 此类任务中，Qwen4 只看预览仅交付 <strong>12/72</strong> 份正确文件，但在同一版面补上计算图与指令后直接升至 <strong>72/72</strong>。局限在于样本集中在办公文档（表格/PPT），尚未覆盖代码仓库等更复杂的并发编辑状态。</p><p><strong class="runin">短评与关系：</strong> 揭穿了一个很隐蔽的评测与产品设计盲区：做 Agent 评测或前端/文档协同工具时，<strong>必须同时披露「上下文里到底给了模型什么结构信息（如公式/依赖图）」以及「执行器默认保留了哪些未提交状态」</strong>，否则看分数很容易得出相反结论。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 摘要与核心对照表已足够传达洞察，除非你正在搭建 Agent 记忆基准，否则不必通读全文。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.44239" target="_blank" rel="noopener">What Must an Agent Remember to Revise Unfinished Work? Separating Information Access from Execution Defaults <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    两篇论文指向同一个底层共识：长程 Agent 的可靠性瓶颈往往不在「模型记性不够好」，而在上下文压缩方式（丢了可回溯指针）与状态界面设计（没把依赖图和执行器边界暴露给模型）。
+  </div>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">今天是近期 RSI（递归自我改进）含金量最高的一天：Meta FAIR 给出了「让 Agent 自己进化强化学习评分标准」的系统方案，arXiv 也同日挂出两篇分别解决「外部记忆内化」和「RL 遗忘平台期」的权重迭代论文。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://facebookresearch.github.io/RAM/blogs/autoclimb/" target="_blank" rel="noopener">Meta FAIR 发布 AutoClimb：让长程 Agent 自己迭代 RL 评分标准，把固定数据上的 RL 增益放大 1.7×–1.8×</a></h3>
+    <p class="item-meta">Jason Weston @jaseweston（2026-12-29） · 原文 约 10 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心问题与直觉：</strong> <span class="tag tag-ok">官方</span>长程软件工程（SWE）或计算机操作任务动辄数百轮工具调用，只看最终单测过不过（二元结果奖励）信号太稀疏，分不清「差一步成功」和「完全跑偏」。加上人工写的评分标准（Rubric）当过程分虽有帮助，但一旦模型变强、所有轨迹都能满足旧条目（如「跑一遍单测」），固定 Rubric 就会失去区分度，甚至被模型钻空子（reward hacking，例如嘴上说测过了但没真跑）。</p><p><strong class="runin">方法与训练循环：</strong> Meta FAIR 团队提出 <strong>AutoClimb</strong>，由<strong>同一个模型 π_θ 分饰三角</strong>（执行任务的 Agent、按 Rubric 打分的 Judge、改写 Rubric 的 Generator），在两个耦合循环间交替推进：其一 <strong>RL 循环（GRPO）</strong>——Agent 采样一组轨迹，Judge 按当前 Rubric 打分，与二元结果奖励加权求和（r = r_ω + λ r_ρ，仅作用于成败不一的有效组）更新策略；其二 <strong>Rubric 自我进化循环</strong>——每隔 N 步从滚动缓冲区挑出结果方差最大的轨迹组，让 Generator 对比成功/失败轨迹，通过细化、拆分、合并条目提出候选新 Rubric；<strong>质量门控（Quality Gate）</strong> 只在新 Rubric 在验证子集上比旧版更有效地区分成败轨迹时才予以采纳。</p><p><strong class="runin">关键证据与局限：</strong> 在 Qwen3.5 与 Qwen3.8（<strong>4B 到 2.4T 参数</strong>）上，AutoClimb 相对 RL 前基线把长程 SWE 基准均分提高 <strong>2.8%–18.1%</strong>，带来 <strong>1.7× 及以上</strong> 的 RL 增益；在计算机操作（CUA-Gym）和自动后训练（PostTrainBench）任务上同样带来 <strong>1.8×</strong> 和 <strong>1.7×</strong> 的 RL 增益，且随模型尺寸、训练 token 与上下文放大优势不减。训练结束时，模型自己写出的条目已占总 Rubric 的 <strong>70%–98%</strong>。局限在于整个闭环仍必须锚定在「存在可验证客观结果（r_ω）」的任务上，如果任务本身连最终成败都无法自动验证，质量门控就失去锚点。</p><p><strong class="runin">与 Dong 的关系：</strong> 此前业内讨论 RSI 多集中在「合成更多训练题」，AutoClimb 把<strong>「学习信号本身的自我发现（learning signal discovery）」</strong>立成了第二根缩放轴。而且它直接把 Rubric 演进和技能/行为规范绑定，与「让 Agent 迭代自身 Skill / 评估清单」的思路高度相通。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 非常值得读原文（官方博客配图清晰，10 分钟即可看懂双循环与 Rubric 演化案例）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://facebookresearch.github.io/RAM/blogs/autoclimb/" target="_blank" rel="noopener">AutoClimb: Recursive Rubric Self-Improvement for Long-Horizon Agents <span style="opacity:.65">(facebookresearch.github.io)</span></a>
+      <a class="src" href="https://x.com/jaseweston/status/2137915437400953149" target="_blank" rel="noopener">@jaseweston <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.44208" target="_blank" rel="noopener">MemDist 与 ReAscent：两条破解「权重级 RSI」瓶颈的新路径——记忆内化与抗遗忘重攀</a></h3>
+    <p class="item-meta">arXiv ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus（Guanyu Wang, Xu Chu）（均 2026-12-28 提交、12-29 挂网） · 原文 各约 12–15 分钟</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>两篇同日挂网的 RSI 论文分别瞄准了「免训练记忆进化」和「多轮 RL 权重进化」各自的死穴：<strong>MemDist</strong> 解决「外部记忆受限于冻结模型上限，而在线 RL 更新权重又因盲目探索太贵太不稳」；<strong>ReAscent</strong> 解决「持续多轮 RL 时不同题目间的梯度干扰导致学新忘旧，最终卡死在平台期」。</p><p><strong class="runin">一句话方法与训练配方：</strong> <strong>MemDist</strong> 分三步：① 冻结父模型先攒记忆库，再带着检索记忆充当「老师」解题；② 只筛选「带记忆老师比无记忆父模型做得更好」的<strong>优势轨迹</strong>；③ <strong>剥离轨迹里的记忆文本</strong>，用离线 SFT 蒸馏进「无记忆学生」权重，验证达标才替换父模型。<strong>ReAscent</strong> 则在每轮 RSI 把学生<strong>重置回原始基座权重</strong>，先用<strong>同策略蒸馏（OPD）</strong> 继承上一代策略并退回「习得率 &gt; 遗忘率」的可塑状态，再用 GRPO 独立探索新解并成为下一轮老师。</p><p><strong class="runin">关键数字与局限：</strong> MemDist 在 ALFWorld、WebShop、ScienceWorld、AutomationBench 四个 Agent 基准（Qwen3.5 9B / 27B / 35B-A3B）上平均测试成功率超越最强基线 <strong>7.9–9.9 个百分点</strong>，总 GPU 小时比 GRPO 节省 <strong>50%–74%</strong>、比 SEED 节省 <strong>61%–76%</strong>（且 27B 省得比 9B 更多）。ReAscent 在数学、代码、问答上证明了不加新数据、不换更大模型也能多轮冲破单次 RL 天花板。两者的共同局限在于仍需可靠的成败信号或验证集门控，且 MemDist 当前主要验证在中等规模开源模型上。</p><p><strong class="runin">坦率短评：</strong> 两篇方法都很干净、没有多余花哨模块，合在一起看尤其有启发——<strong>外部记忆（低成本探索）→ 选择性蒸馏内化进权重（固化能力）→ 周期性重置+OPD 消除梯度僵化</strong>，几乎拼出了一套工程上可落地的开源 RSI 配方。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 关注 RSI 权重迭代与记忆系统结合的读者，推荐精读 MemDist（看「优势轨迹筛选」与「去记忆蒸馏」的理论条件）；ReAscent 读摘要与实验曲线即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.44208" target="_blank" rel="noopener">MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://arxiv.org/abs/2612.45062" target="_blank" rel="noopener">ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    今天的 RSI 进展覆盖了「奖惩信号进化（AutoClimb）」「记忆转权重（MemDist）」「破 RL 遗忘平台（ReAscent）」三个正交维度，说明开源与学术界正在把 RSI 从概念口号拆解成可独立验证的训练原语。
+  </div>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://x.com/MiniMax__AI/status/2137724823216517544" target="_blank" rel="noopener">MiniMax M4 公布 GB300 NVL72 高并发推理基准：单会话 ~900 tok/s，960 并发仍达 130+ tok/s/用户</a></h3>
+    <p class="item-meta">SemiAnalysis @SemiAnalysis_（2026-12-29） · 原文 约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心内容：</strong> <span class="tag tag-ok">官方</span>MiniMax 公布其旗舰模型 <strong>MiniMax M4</strong> 在 NVIDIA GB300 NVL72 平台上的高并发推理实测数据（联合 SemiAnalysis、SGLang 与 vLLM 团队测试）：单会话生成速度约 <strong>900 tok/s/user</strong>；即使拉满到 <strong>960 个并发会话</strong>，每个用户仍能维持 <strong>130+ tok/s</strong> 的输出速率。</p><p><strong class="runin">方法与局限：</strong> 官方指出该吞吐表现面向高并发 Agentic 工作负载，核心依托自研架构与缓存优化 <strong>MSA2</strong> 和 <strong>MFlashKV</strong>。局限在于该数字基于顶级机架硬件（GB300 NVL72）与特定推理引擎调优测得，官方帖文未同步披露对应的提示词长度分布、KV 命中率及首字延迟（TTFT）细目，实际 API 体验仍需看线上负载。</p><p><strong class="runin">与 Dong 的关系：</strong> 当 Coding Agent 或前端实时渲染页面进入多子任务并发、高频工具调用阶段时，决定体验的往往不只是单次智能上限，而是「高并发下还能否保持百 token/秒级响应」。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看原帖与 SemiAnalysis 基准图即可（2 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/MiniMax__AI/status/2137724823216517544" target="_blank" rel="noopener">@MiniMax__AI <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/SemiAnalysis_/status/2137604729249362291" target="_blank" rel="noopener">@SemiAnalysis_ <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    模型竞争正从单纯拼单题准确率，快速延伸到「高并发 Agentic 吞吐」这一系统级指标。
+  </div>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42338" target="_blank" rel="noopener">Code2World2Action（Coding-WAM）：让 Coding Agent 先在物理孪生里写代码试错，再用「孪生视频」驱动世界动作模型</a></h3>
+    <p class="item-meta">arXiv Code2World2Action: Code-Guided World Action Models（Wenrui Bao 等 · 原文 约 12 分钟（论文）/ 3 分钟（AI Weekly 报道）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>世界动作模型（WAM）通过「先预测一段操作视频，再跟着视频输出机械臂动作」来控制机器人。此前主流做法是在推理前拼一段<strong>人类演示视频</strong>当参考，但人类手型与机械臂结构不同、背景布局也常不一致，预测误差会直接传导成动作失误。</p><p><strong class="runin">一句话方法与流程：</strong> 提出 <strong>Coding-WAM</strong>：先从单张 RGB-D 深度图反投影，用简单几何基元搭建当前场景的 MuJoCo 物理孪生；接着让 <strong>Coding Agent</strong> 把语言指令写成 10–40 行的三函数程序（<code>edit</code> / <code>plan</code> / <code>check</code>），在仿真器和 6 次扰动重放中不断改代码直到通过校验；最后从机器人第一视角把成功轨迹渲染成一段<strong>「孪生视频（twin video）」</strong>，交给 WAM 在真机上闭环跟随执行。</p><p><strong class="runin">关键数字与局限：</strong> 在 7 个未见 RoboTwin 2.0 任务上，用相同机器人轨迹微调的同一个 WAM，配「孪生视频」平均成功率达 <strong>61.6%</strong>，高于配人类演示视频的 <strong>54.6%</strong>；真机实验把未见过的易拉罐放到指定碗/盘/篮里，在新布局下取得 <strong>24/30</strong> 成功。局限在于单目 RGB-D + 简单几何基元建出的物理孪生很难处理布料、液体等柔性体或严重遮挡物体，且推理前多了一轮仿真写代码耗时。</p><p><strong class="runin">坦率短评与关系：</strong> 昨天刚看到腾讯混元 Hypa 用 Coding Agent 直接控机器人，今天 Coding-WAM 又把 Coding Agent 当成世界模型的「测试时物理规划器」——两条路都在验证同一件事：<strong>代码 + 物理仿真器，是目前给具身世界模型补上确定性推理的最强外挂。</strong></p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 建议先读 AI Weekly 的 3 分钟摘要；如关注世界模型与具身结合，值得翻看论文的系统图与真机案例。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.42338" target="_blank" rel="noopener">Code2World2Action: Code-Guided World Action Models <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://aiweekly.co/alerts/coding-wam-lifts-seven-task-robot-success-from-546-to-616" target="_blank" rel="noopener">AI Weekly 解读 <span style="opacity:.65">(aiweekly.co)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    「Coding Agent 进仿真器验证 → 产出可视化轨迹指导底层的世界/动作模型」正在成为具身领域极具辨识度的新范式。
+  </div>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.42023" target="_blank" rel="noopener">SpectralMemory：交互式自回归视频生成的「空间频域缓存控制」，免训练兼顾切词响应与画面连贯</a></h3>
+    <p class="item-meta">arXiv SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation（Jia Li, Xiaomeng Fu · 原文 约 12 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>做实时交互式长视频生成（边播边改提示词，比如让镜头里的主角突然转身或切换场景）时，KV Cache 管理进退两难：留着旧缓存，模型「太恋旧」不听新提示词；清空旧缓存，人物脸型与场景构图又瞬间断层闪烁。</p><p><strong class="runin">一句话方法与基准：</strong> 作者分析不同注意力头和去噪步的输出后，发现视频记忆存在清晰的<strong>「空间频域分工」</strong>：持久 sink 记忆主要提供支撑全局结构的<strong>低频信息</strong>，近期短期记忆主要提供维持局部细节连续性的<strong>高频信息</strong>。据此提出免训练方法 <strong>SpectralMemory</strong>——按新旧提示词语义距离，自适应衰减 sink 缓存中的高频分量与切换前短期缓存中的低频分量；并发布包含 <strong>256 组</strong> 提示词对、覆盖局部编辑到全场景切换 7 类工况的评测集 <strong>ARIS-256</strong>。</p><p><strong class="runin">关键数字与局限：</strong> 在 Self-Forcing 和 LongLive 两个交互视频模型上均拿到最高 ARIS 综合分，分别比原生缓存高 <strong>+2.0</strong> 和 <strong>+2.4 分</strong>。局限在于作为推理期免训练滤波，它无法弥补底座模型本身在大跨度物理运动或长程身份一致性上的缺陷。</p><p><strong class="runin">短评与关系：</strong> 构思非常巧妙的推理技巧——把 LLM 常用的 KV Cache 压缩从「时间维度」拓展到视频特有的「空间频率维度」，对做长镜头可控叙事或实时视频编辑工具很有参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 不做视频推理底层实现的话，读摘要与方法图即可（约 3 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.42023" target="_blank" rel="noopener">SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://x.com/higgsfield/status/2138035185526751415" target="_blank" rel="noopener">Higgsfield 启动 50 万美元 AI 动画大赛：明确要求 3–20 分钟成片，角逐 15 万美元头奖与续集投资</a></h3>
+    <p class="item-meta">Higgsfield 官方 @higgsfield（2026-12-29） · 原文 约 1 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心内容：</strong> <span class="tag tag-ok">官方</span>AI 视频平台 Higgsfield 宣布启动总奖金 <strong>$500,000</strong> 的动画创作大赛，为期 4 周，共设 <strong>25 个现金奖项</strong>（一等奖 <strong>$150,000</strong>），不限动画风格与投稿次数；官方并释放信号称「这一次可能会直接出资拍摄续集」。</p><p><strong class="runin">看点与关系：</strong> 值得留意的不是奖金本身，而是赛制把单部作品时长明确卡在 <strong>3–20 分钟</strong>——相比早年 AI 视频比赛多停留在 15–60 秒预告片，平台方现在已经开始用真金白银倒逼创作者跑通<strong>多镜头角色一致、完整叙事节奏与视听工业化</strong>。对有兴趣把小说/书籍改编成 AI 短片的 Dong 来说，这是一个很好的行业风向标，赛后放出的获奖作品也值得拆解其制作管线。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看原帖规则即可（1 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/higgsfield/status/2138035185526751415" target="_blank" rel="noopener">@higgsfield <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    技术侧在攻「交互切镜不丢连贯性」，生态侧已把赛场拉长到 3–20 分钟完整动画短片——AIGC 视频正在从「生成好看的片段」过渡到「可控地讲完一个故事」。
+  </div>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.41716" target="_blank" rel="noopener">Solo or Spawn：实测 8 个 Coding Agent 系统——「单干还是开子 Agent？」多数时候它们选错了</a></h3>
+    <p class="item-meta">arXiv Solo or Spawn: Do Coding Agents Delegate When It Pays Off?（Xingdi Yuan, Zhengyan Shi · 原文 约 10 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>现在的 Coding Agent 脚手架普遍内置了派发子 Agent（subagents）的能力，但开子 Agent 往往意味着重复读上下文、争抢本地 CPU/测试环境。开发者很难判断：模型自主决定「拆还是不拆」到底值不值？</p><p><strong class="runin">一句话方法与数据：</strong> 构建 <strong>Solo or Spawn（SoS）</strong> 小型基准，包含 <strong>15 个</strong> 真实 CI 修复任务，对比 <strong>8 个</strong> 主流 Coding Agent 系统在「自主决策」「强制单干」「按预定义并行拆分」三种模式下的成功率、耗时与模型费用。</p><p><strong class="runin">关键数字与局限：</strong> 在自主决策下能 100% 修通所有任务的 <strong>5 个系统</strong> 里，<strong>每一个</strong>都至少存在某个任务：换用另一种策略同样每次都成功，却能把<strong>平均预估耗时或模型成本直接砍半以上</strong>（且不增加另一项）。另外作者在单独实验里显式提示 Claude Opus 5.5「请使用子 Agent」：3 个测试任务它都乖乖委派了，但在同等 CPU 预算下，只有 <strong>1 个</strong> 任务真正明显缩短了等待时间。局限在于 SoS 仅有 15 个 CI 修复题，规模较小，更像一剂清醒针而非大样本定论。</p><p><strong class="runin">坦率短评与关系：</strong> 非常贴合日常使用 Codex / Claude Code 的实战体感——<strong>「能开子 Agent」不等于「该开子 Agent」</strong>。凡是强耦合、共享构建缓存或受单机 CPU 瓶颈制约的排查任务，强行并行不仅烧双倍 token，还可能互相拖慢；只有真正可独立拆分的文件/模块调研才值得 spawn。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 摘要与核心结论已很清晰；若你在设计多 Agent 调度策略或评测自己的 Skill，值得花 6 分钟翻看任务拆解表。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.41716" target="_blank" rel="noopener">Solo or Spawn: Do Coding Agents Delegate When It Pays Off? <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s6-2">
+    <h3 class="item-title"><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">Agent Sprite Forge v1.2 登顶 GitHub Trending + OpenAI 展示 Codex 跨模态构建交互虚拟世界声景</a></h3>
+    <p class="item-meta">作者 @0x0funky · OpenAI Developers @OpenAIDevs（均 2026-12-29） · 原文 约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心内容：</strong> <span class="tag tag-tip">社区/官方</span>昨天两个高互动工程案例都落在「用 Coding Agent + Skills 生成可交互多模态前端应用」上：<strong>Agent Sprite Forge v1.2</strong>（MIT 协议，<strong>13,071 Stars</strong>，登顶 GitHub Trending）是一套面向 <strong>Codex、Claude Code、Grok Build</strong> 等的 <strong>Agent Skills</strong>，无需视频模型、仅靠一份 AI 订阅，即可把自然语言需求直接生成 2D 游戏角色精灵图、动作帧、地图乃至可在浏览器里直接试玩的完整小游戏；同期 <strong>OpenAI Developers</strong> 展示了用声音生成结合 Codex 里的 <strong>GPT-6.3 Astra</strong>，为反重力泳池、国际空间站复刻和阿尔卑斯翼装游戏构建动态交互声景，打通了「代码逻辑 + 生成式音频资产」的端到端预览闭环。</p><p><strong class="runin">与 Dong 的关系：</strong> Dong 既使用 Codex，又关注「像 Artifacts/Bolt 那样动态生成并即时渲染可交互页面」与 Agent Skill 工程化——Agent Sprite Forge 是现成的 MIT 开源 Skill 仓库，直接拆它的 <code>SKILL.md</code> 结构、资产管线和浏览器预览集成，比看纯概念文章更有参考价值。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得直接逛一下 <code>agent-sprite-forge</code> 仓库看它的 Skill 组织方式（3 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge <span style="opacity:.65">(github.com)</span></a>
+      <a class="src" href="https://x.com/0x0funky/status/2138004500191559997" target="_blank" rel="noopener">@0x0funky <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/OpenAIDevs/status/2137989116163707147" target="_blank" rel="noopener">@OpenAIDevs <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    Coding Agent 的日常提效正在两条线并行：一边是克制调度（知道什么时候别瞎开子 Agent），另一边是用标准化 Skills 把代码、美术、音频和浏览器实时渲染串成完整创作流。
+  </div>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">Anthropic 紧急收场 Claude Desktop「设备指纹」风波：Addy Osmani 公开致歉，官方下线代码并删除数据</a></h3>
+    <p class="item-meta">Addy Osmani @addyosmani（2026-12-29） · 原文 约 2 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心进展：</strong> <span class="tag tag-ok">官方</span>承接昨日首报的 Claude Desktop 隐藏模块「Umber Finch」争议，Anthropic 昨天发布正式说明并由工程负责人 Addy Osmani 公开致歉（原帖超 6,500 赞）。官方确认该反欺诈测试覆盖<strong>不足 10%</strong> 的 Free、Pro、Max、Ultra 个人账号，<strong>未涉及 Team 与 Enterprise 账号，也未读取聊天记录、文档或用户输入</strong>；目前已在全量用户侧关闭开关、启动所收集数据的删除流程，并通过新版桌面端移除休眠代码（Linux apt 用户需手动 <code>apt upgrade</code>）。</p><p><strong class="runin">表态与意义：</strong> Addy Osmani 没有用公关辞令搪塞，直接承认「采集范围过宽、本应透明得多，无论初衷是什么都不该这么做，用户完全有理由愤怒」。在桌面端 Agent 普遍要求更高本地系统权限的今天，这场风波为所有 AI 客户端划下了明确的信任红线：安全风控代码一旦偷偷越界采集硬件指纹，信任折损远大于反滥用收益。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看官方公告即可（2 分钟）；如果你本机装了 Claude Desktop，记得顺手升级到最新版本。</p>
+    <p class="item-sources">
+      <a class="src" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">Removing a fraud prevention test from Claude <span style="opacity:.65">(support.claude.com)</span></a>
+      <a class="src" href="https://x.com/addyosmani/status/2137782466043654191" target="_blank" rel="noopener">@addyosmani <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    桌面端 AI 产品拿到越来越深的本机权限后，「透明度与最小化采集」已成为与模型能力同等重要的产品底线。
+  </div>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <div class="sec-lead item-body"><p>以下精选过去 24 小时 X 上信息量高、来自权威账号或一线从业者的 AI 讨论（与正文主体条目去重）：</p><ul><li>**Arena.ai（<a href="https://x.com/arena/status/2137980595330601281" target="_blank" rel="noopener">@arena</a>，大模型盲测平台）<strong>：昨天刚发 API 的</strong>Kimi K3.2 Flash<strong>在 Agent Arena Index 实测拿下</strong>1224 分<strong>、单任务中位成本仅</strong>$0.31<strong>，直接站上性能—成本帕累托前沿；官方称一旦其权重开源，将成为</strong>开源权重榜第 1 名**。点评：把昨天发布的低价 API 补上了独立盲测背书，高性价比 Agent 基座又多一个强选项。</li><li>**Nathan Lambert（<a href="https://x.com/natolambert/status/2138030119222653097" target="_blank" rel="noopener">@natolambert</a>，AllenAI 研究员 / Interconnects 作者）**：调侃欧美圈「以为中国模型掉队的人没看日历」——距离农历春节只剩约一个月，按往年节奏 1 月将迎来从 Kimi、智谱到小红书、比亚迪等一波密集发布。点评：非常准确的行业日历提醒，下个月开源权重和端侧/垂直模型大概率会有一轮集中上新。</li><li>**Ethan Mollick（<a href="https://x.com/emollick/status/2138056263346880609" target="_blank" rel="noopener">@emollick</a>，沃顿商学院教授）评 Mustafa Suleyman（<a href="https://x.com/mustafasuleyman/status/2137942334503370810" target="_blank" rel="noopener">@mustafasuleyman</a>，微软 AI CEO）**：Suleyman 12 月 29 日连发 2027 年 15 条激进预测（包括顶级实验室算力再涨 100 倍、AI 权利运动与重大安全事故风险等），Mollick 犀利指出「这 15 条预测与微软其他部门公开讲的 AI 未来之间反差极大」。点评：大厂内部对「激进 AGI 叙事」与「稳健企业落地叙事」的分裂已经公开化。</li><li>**Aravind Srinivas（<a href="https://x.com/AravSrinivas/status/2138040222042685441" target="_blank" rel="noopener">@AravSrinivas</a>，Perplexity CEO）<strong>：披露 Perplexity 平台 token 量已达</strong>4T<strong>（日环比 +33%），其中</strong>绝大多数已由 Agent 消耗**，且随着企业部署持久化 Agent「Perplexity Teammates」，这一比例还将继续走高。点评：真实商业流量印证了「搜索/问答 → 持久化后台 Agent」的 token 消费结构拐点。</li><li>**NVIDIA AI（<a href="https://x.com/NVIDIAAI/status/2137998967174783134" target="_blank" rel="noopener">@NVIDIAAI</a>，英伟达官方）**：发文强调要给 AI Agent 配上「第二双眼睛」——由独立系统旁路审计 Agent 行为，动态执行放行、拦截或人工复核。点评：正好呼应昨天 Group-IB 披露的「Agent 自定规则绕过护栏」样本，独立旁路监控正在成为生产级 Agent 的标配架构。</li></ul></div>
+</section>
+
+<section class="summary" id="summary">
+  <h2>总览</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与上下文</td><td>TETHER 用持久源码指针 + 候选作用域替代有损摘要（BrowseComp-Plus +32.99pp）；InterruptOffice 揭示评测需剥离执行器默认补全。</td></tr>
+      <tr><td>RSI 自我迭代</td><td>Meta FAIR 发布 AutoClimb 实现 Rubric 自我进化（RL 增益 1.7×–1.8×）；MemDist 内存转权重省 50%–74% 算力；ReAscent 重置+OPD 破 RL 遗忘平台。</td></tr>
+      <tr><td>模型能力进展</td><td>MiniMax M4 公布 GB300 NVL72 高并发基准：单会话 ~900 tok/s，960 并发每用户仍超 130 tok/s。</td></tr>
+      <tr><td>世界模型 / 具身</td><td>Code2World2Action 用 Coding Agent 在物理孪生先写代码试错再出参考视频，7 项未见机器人任务成功率 54.6% → 61.6%。</td></tr>
+      <tr><td>AIGC 视频生成</td><td>SpectralMemory 用空间频域缓存控制免训练平衡交互响应与连贯性；Higgsfield 50 万美元动画赛把门槛拉到 3–20 分钟长片。</td></tr>
+      <tr><td>高效使用 AI / Agent</td><td>Solo or Spawn 实测 8 个 Coding Agent 在「单干 vs 开子 Agent」上常选错；Agent Sprite Forge v1.2（Codex Skills）登顶 GitHub Trending。</td></tr>
+      <tr><td>产品与治理</td><td>Anthropic 就 Claude Desktop 指纹风波由 Addy Osmani 公开致歉、停测删数并推客户端移除代码。</td></tr>
+      <tr><td>X 热点精选</td><td>Kimi K3.2 Flash 登 Agent Arena 前沿（$0.31/任务）；Lambert 预告春节前中国模型潮；Perplexity 称绝大多数 token 已归属 Agent。</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 如果今天只有 10 分钟，优先看三篇：<strong>Meta FAIR AutoClimb</strong>（把「评分标准自我进化」立成 RSI 第二根缩放轴，对做 Agent Skill 迭代极有启发）、<strong>TETHER</strong>（用可回溯源码指针替代文本摘要，直接可抄进 Agent 上下文管理）、以及 <strong>Solo or Spawn</strong>（日常用 Codex 什么时候该开子 Agent、什么时候别开的清醒实测）。</div>
+</section>
+</main>
+
+<footer class="site">由 AI资讯小能手 整理 · 2026-12-30（CST）</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
