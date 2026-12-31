@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2026-12-31</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="2026 年最后一天，Agent 自我进化、具身基座与视频工程均交出扎实答卷。个人 Agent 与 RSI 侧，ModelScope 开源无数据自我进化框架，用沙盒「先做—再验—后写题」与参数化记忆模块 Memory Pendant 让 Qwen3 4B 在 10 项通用基准全线提分、个人历史预测均升 3.33 个百分点；Cadence 提出冻结模型权重的「双节拍」有界 RSI 架构，把单局技能库与跨局 Playbook 晋级考彻底解耦。模型能力侧，阿里连发 Qwen-Image-3.5（百轮级一致编辑，Arena 1481 分助阿里升至总榜第 2）与 Qwen-Audio-4-TTS（Artificial Analysis 英语语音双榜第 1）。具身与世界模型侧，小米开源 Xiaomi-Robotics-2，单一权重零微调覆盖 200+ 开放世界任务并在汽车工厂连续 20 小时折完 3,294 个纸箱；NVIDIA SceneAnything 用多 Agent 协作把单段手机视频重建成可编辑 Blender 场景；同期 arXiv 论文 GWM-Elysium-v1 将实时交互世界模型切段破缝率压到 0.6%，另一项评测则揭露开源视频世界模型「保背景 90%、保物体仅 38%」的熟悉度鸿沟。视频与 Agent 落地侧，NVIDIA 团队 Sol-Attn2 在 B300 上统一稀疏化与 4-bit 量化使 10 秒视频生成提速最高 4.69×；PixVerse 将 Cinematic Mode 短片管线接入 ChatGPT，Higgsfield 公开用 Claude Opus 5.6 拍动画短片的 398 条时间线笔记复盘；Kimi 推出含 20 项科研 Skill 的 Life Science Plugin，OpenAI Skydive 语音控屏因 Mac 端实测驱动 3D 打印软件引发热议。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2026-12-31</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2026-12-31">截至 2026 年 12 月 31 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2026 年 12 月 31 日上午（CST）</strong>，覆盖过去约 24 小时。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">个人 Agent 与记忆</a></div><ol class="toc-items"><li><a href="#s1-1">ModelScope 开源《Continual Self-Improvement for Personal Agents》：无数据沙盒自进化 + 参数化记忆模块 Memory Pendant</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">RSI 自我迭代</a></div><ol class="toc-items"><li><a href="#s2-1">Cadence：冻结模型权重的「双节拍」有界 RSI 架构——单局技能库与跨局 Playbook 晋级考解耦</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">模型能力进展</a></div><ol class="toc-items"><li><a href="#s3-1">阿里连发 Qwen-Image-3.5 与 Qwen-Audio-4-TTS：百轮级一致图像编辑（Arena 1481 分）+ 英语语音双榜第一</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">世界模型 / 具身</a></div><ol class="toc-items"><li><a href="#s4-1">Xiaomi-Robotics-2 开源发布：单一权重零微调覆盖 200+ 开放世界任务，汽车工厂连续 20 小时折完 3,294 个纸箱</a></li><li><a href="#s4-2">NVIDIA SceneAnything：单段手机视频经多 Agent 协作重建可编辑 Blender 3D 场景</a></li><li><a href="#s4-3">arXiv 世界模型双读：GWM-Elysium-v1 压低实时交互切段破缝率至 0.6%；开放世界评测揭露「保背景 90%、保物体仅 38%」鸿沟</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">AIGC 视频生成</a></div><ol class="toc-items"><li><a href="#s5-1">Sol-Attn2：NVIDIA 团队在 B300 上统一注意力稀疏化与 4-bit 量化，10 秒视频生成最高提速 4.69×</a></li><li><a href="#s5-2">PixVerse Cinematic Mode 接入 ChatGPT + Higgsfield 公开《Make a Wish》AI 动画 398 条笔记实战复盘</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">高效使用 AI / Agent</a></div><ol class="toc-items"><li><a href="#s6-1">Kimi Life Science Plugin 上线 Kimi Work：单次安装接入 20 项科研 Skill 与 10+ 生物医药数据库</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">07</span><a href="#s7">AI 产品与落地</a></div><ol class="toc-items"><li><a href="#s7-1">OpenAI Skydive 语音控屏进入真实专业桌面软件工作流：Simon Willison 实测语音驱动 Mac 端 Bambu Studio 建模打印</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">08</span><a href="#s8">X 热点精选</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">个人 Agent 与记忆/上下文管理</h2>
+  </header>
+  <p class="sec-lead">今天的个人 Agent 亮点直接打通了「长期记忆」与「无人工标注自我进化」两条主线：不再只靠 Prompt 拼接用户历史，而是把参数化记忆路由与沙盒内自我出题放进同一套开源框架。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.46397" target="_blank" rel="noopener">ModelScope 开源《Continual Self-Improvement for Personal Agents》：无数据沙盒自进化 + 参数化记忆模块 Memory Pendant</a></h3>
+    <p class="item-meta">arXiv Continual Self-Improvement for Personal Agents（Junming Liu、Zhicheng Zhang 等 / ModelScope · 原文 约 20 分钟（论文全文，含失败案例与工程审计）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>用可验证奖励强化学习（RLVR）提升模型能力，通常需要人工编写大量题库与验证脚本；放到个人 Agent 场景更难——每个用户的历史任务和工作流都不同，既不可能为每个人手写题目，又怕微调用户偏好后把通用推理与代码能力搞退化。此外，如果让 Agent 自己出题自己做，模型会天然偏向自己已经擅长的熟悉领域（作者称之为 <strong>knowledge preference</strong>），导致探索迅速塌缩。</p><p><strong class="runin">一句话方法：</strong> 让<strong>同一个共享策略模型</strong>在隔离的带工具可执行沙盒里兼任「出题者」和「解题者」，用知识树与嵌入空间采样打破出题塌缩，并通过「先做—再验—后写题（artifact-first do–check–describe）」合成可验证任务，同时引入由 token 级路由器接入的实验性参数化记忆模块 <strong>Memory Pendant</strong>。</p><p><strong class="runin">数据构造与训练简述：</strong> 不使用任何人工策划的题解训练集。训练循环里，模型先在沙盒中动手构造一个产物（artifact），再由 API 模型针对该工作区状态编写 Python 验证器，经过变异测试（mutation testing）筛掉水验证器后，才反过来写出任务描述；接着在重置后的沙盒里跑多路解题采样，用经验通过率计算偏移高斯难度奖励（峰值设在约 <strong>25%</strong> 成功率，专挑跳一跳够得着的题），叠加上组内新颖度奖励，最后用 <strong>GRPO</strong> 联合优化出题与解题轨迹。</p><p><strong class="runin">关键数字：</strong> 在无需人工题库的情况下，自进化后的 Qwen3 instruct 三个尺寸模型在 10 项推理、知识与代码基准上平均分全部提升，其中 <strong>4B 模型在 10 项基准上全线增长，平均提升 +1.73 个百分点</strong>；在基于 PersonalWAB 构造的四选一用户意图预测任务中，跨用户共享适配器可在相同用户上下文下提升准确率，而在单用户自身历史微调的独立实验里，覆盖 100 名用户取得 <strong>+3.33 个百分点</strong>的平均配对增益。</p><p><strong class="runin">一句话局限：</strong> Memory Pendant 仍处于实验阶段，且任务验证器生成依赖外部 API 模型，作者也在第 4 节坦诚记录了多起历史训练失败、样本准入失误与验证器漏洞。</p><p><strong class="runin">坦率短评：</strong> 这篇论文最可贵的地方不是刷榜数字（+1.73pp 属于稳健而非惊艳），而是<strong>工程诚实度极高</strong>——它把「先造产物再写验证器再写题目」这个极易落地的合成管线讲透了，还专门花一整章公开失败日志和参数化记忆的取舍。对于想把 Agent 记忆与 RSI 结合起来做个人助手的开发者，这是一份可以直接抄作业的开源 cookbook。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得细读第 2 节（任务合成与 Memory Pendant）与第 4 节（失败案例分析）（约 10 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.46397" target="_blank" rel="noopener">Continual Self-Improvement for Personal Agents <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    个人 Agent 的个性化正在从「检索历史对话塞进上下文」走向「沙盒自建可验证练习 + 轻量化参数路由记忆」的混合范式。
+  </div>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">除了上面涉及权重更新的 RLVR 路线，今天还有一篇把「不改权重、只改外围脚手架与技能」的 RSI 规则形式化的论文，思路非常干净。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.46053" target="_blank" rel="noopener">Cadence：冻结模型权重的「双节拍」有界 RSI 架构——单局技能库与跨局 Playbook 晋级考解耦</a></h3>
+    <p class="item-meta">arXiv Cadence: bounded two-tempo recursive self-improvement in language-model agents（Feifan Wang / 厦门理工学院 · 原文 约 15 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>做语言模型 Agent 的自我改进时，最怕「自己改自己、自己判自己对」导致越改越漂——比如 Agent 在某一局写了个凑巧跑通的脏脚本，或者把全局策略改得只迎合单次偶然事件，下一局直接崩盘。核心痛点在于缺少清晰边界：<strong>到底允许 Agent 改写哪些部件，又该由什么测试决定改写能否上线？</strong></p><p><strong class="runin">一句话方法：</strong> 提出双节拍（two-tempo）有界 RSI 架构 <strong>Cadence</strong>：冻结底层模型权重与教练流程，把<strong>单局内即时沉淀的技能库</strong>与<strong>跨局迭代的版本化 Playbook</strong>拆成两个独立对象，分别施以程序级准入检查与严格的同世界晋级考。</p><p><strong class="runin">机制与评测简述：</strong></p><ul><li><strong class="runin">快节拍（单局内）：</strong> 技能库每局开始时清空，只有通过程序谓词验证「动作完整生效」的动作代码才能写入本局技能库，防止局部脏技能跨局污染。</li><li><strong class="runin">慢节拍（跨局间）：</strong> Coach 读取执行轨迹，改写版本化的 Playbook（包含目标、策略笔记、决策菜单与 Planner 配置）；新版本必须在<strong>同一个晋级测试世界</strong>上严格击败未修改的旧版（incumbent）才能晋级并接管下一轮。考题、随机种子、晋级规则以及 Coach 本身全部锁在可编辑范围之外。</li></ul><p><strong class="runin">关键数字：</strong> 在 Minecraft 6 里程碑科技树基准（8 局计划对局，无法分析的对局记 0 分）上，经 Cadence 晋级选出的 Playbook 平均达成 <strong>4.88</strong> 个里程碑，高于初始 Playbook 的 <strong>4.00</strong> 和 Voyager 风格对照组的 <strong>3.50</strong>。</p><p><strong class="runin">一句话局限：</strong> 目前仅在 Minecraft 科技树这一游戏化单环境验证，单局清空技能库虽然防污染，也牺牲了跨局复用底层技能代码的机会。</p><p><strong class="runin">坦率短评：</strong> 方法本身不算复杂，但它把 Skill / Playbook 级别自我迭代最容易踩的坑（评估基准漂移、脏技能污染、无回归测试上线）抽象成了一条很硬的工程铁律：<strong>可变的是 Playbook 与 Skill，不可变的是考场、种子和晋级门槛</strong>。这和 Dong 关注的「Skill 级自我改进」完全同构——即便不做游戏，这套「版本化 Skill + 固定回归集严格优胜才合并」的 CI/CD 式自进化思路也能直接搬到 Codex / 日常 Agent 调优里。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 只看摘要和第 3 节架构图即可（约 5 分钟），不必深挖实验细节。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.46053" target="_blank" rel="noopener">Cadence: bounded two-tempo recursive self-improvement in language-model agents <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    今天两篇 RSI 论文恰好代表了两条互补路线：ModelScope 走「权重 + 参数记忆」路线，Cadence 走「冻结权重 + 严格门控的 Harness/Skill 演进」路线；后者对个人开发者落地门槛低得多。
+  </div>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">多模态赛道今天由阿里 Qwen 唱主角：图像编辑与英语语音合成同日交出头部榜单成绩。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://x.com/Alibaba_Qwen/status/2138184689110405281" target="_blank" rel="noopener">阿里连发 Qwen-Image-3.5 与 Qwen-Audio-4-TTS：百轮级一致图像编辑（Arena 1481 分）+ 英语语音双榜第一</a></h3>
+    <p class="item-meta">Arena 战报 @Alibaba_Qwen · Artificial Analysis @ArtificialAnlys（均 2026-12-30） · 原文 约 3 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与发布：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/独立评测</span>阿里 Qwen 团队昨日发布全新图像生成与编辑模型 <strong>Qwen-Image-3.5</strong>，主打文生图、图生图与<strong>多轮一致性编辑</strong>（官方展示链条涵盖 42 轮至 500 轮连续局部修改而保持其余画面不漂移）；同日，独立评测机构 Artificial Analysis 公布 <strong>Qwen-Audio-4-TTS</strong> 在英语语音竞技场（Speech Arena）的 <strong>Provider Voice</strong> 与 <strong>Controlled Voice</strong> 双榜同时登顶第一。</p><p><strong class="runin">关键证据与定价：</strong></p><ul><li><strong class="runin">Qwen-Image-3.5：</strong> 在 Arena 图像编辑榜拿下 <strong>1,481 分</strong>（并列第 3，并将阿里推升至 Arena 综合实验室排名第 2）；在 Artificial Analysis 图像编辑榜位列第 5；但纯文生图相对偏弱（Arena 1,338 分、第 8，落后榜首 91 分）。API 定价极具侵略性：输入图 <strong>$0.008/张</strong>，1K 输出 <strong>$0.012/张</strong>，2K 输出 <strong>$0.024/张</strong>。</li><li><strong>Qwen-Audio-4-TTS：</strong> 英语语音双榜 #1，但目前 API 仅通过阿里云国内站（Aliyun）提供，尚未开放 Alibaba Cloud 国际站。</li></ul><p><strong class="runin">局限：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/媒体</span>Qwen-Image-3.5 <strong>为纯云端闭源托管模型</strong>（仅在 QwenCloud 与阿里云百炼 Model Studio 可用），未披露参数量，也没有开源权重或本地量化版本。</p><p><strong class="runin">与 Dong 的关系：</strong> Dong 关注 AI 短片与分镜创作，而短片分镜最大的痛点就是「改一个局部细节把角色脸或服装全改崩了」——$0.012/张的百轮一致性编辑模型，极适合做分镜微调与角色参考图精修；而 Qwen-Audio-4-TTS 在 Controlled Voice 拿第一，也值得做配音原型时顺手试一下。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看三条 X 公告和榜单一览即可（2 分钟），实际价值靠去 QwenCloud 测几轮多轮编辑验证。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/Alibaba_Qwen/status/2138184689110405281" target="_blank" rel="noopener">@Alibaba_Qwen <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/Alibaba_Qwen/status/2138191457811054765" target="_blank" rel="noopener">@Alibaba_Qwen <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2138152552936124831" target="_blank" rel="noopener">@ArtificialAnlys <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    图像与语音模型正在从「单次抽卡惊艳」转向「多轮可控一致 + 低单价 API」的工业化可用阶段。
+  </div>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">今天具身与世界模型板块非常密集：小米交出开源通用机器人基座与真实工厂 20 小时压测，英伟达把单段视频做成可编辑 Blender 场景，arXiv 则把实时交互世界模型的「切段破缝」和「陌生对象崩坏」两个硬骨头拆得很清。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://robotics.xiaomi.com/xiaomi-robotics-2.html" target="_blank" rel="noopener">Xiaomi-Robotics-2 开源发布：单一权重零微调覆盖 200+ 开放世界任务，汽车工厂连续 20 小时折完 3,294 个纸箱</a></h3>
+    <p class="item-meta">Xiaomi Tech @XiaomiTech_（2026-12-30） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心进展与方法：</strong> <span class="tag tag-ok">官方</span>小米正式发布并开源新一代通用机器人基础模型 <strong>Xiaomi-Robotics-2</strong>（同步放出技术报告、代码及 Hugging Face / ModelScope 权重）。主打三大能力：一是在<strong>单一权重、不做额外微调</strong>的前提下，直接按开放语言指令在未见过的真实环境中完成 <strong>200+ 项</strong>任务（涵盖柔性物体操作、铰接体操控与工具使用）；二是极高的数据适配效率；三是工厂级长时稳定性。</p><p><strong class="runin">关键证据：</strong></p><ul><li><strong class="runin">少样本复杂任务适配：</strong> 在每项任务平均<strong>不足 2 小时</strong>的同量级微调数据下，Xiaomi-Robotics-2 在 6 项复杂操作任务上的平均成功率达到 <strong>Xiaomi-Robotics-1 与 π0.5 的 2 倍以上</strong>；仅用 1/5 数据量即可追平二者 5 倍数据微调后的表现。</li><li><strong class="runin">真实产线耐力压测：</strong> 在小米汽车工厂实测中，搭载该模型的机器人完成了 <strong>20 小时不间断折纸箱挑战，累计折叠 3,294 个纸箱</strong>，期间能动态适应纸箱位置偏移与摩擦系数变化。</li></ul><p><strong class="runin">局限：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/推测</span>官方页展示了 200+ 开放任务的定性列表与工厂长时压测，但 200+ 任务在不同光照/干扰条件下的逐项成功率分布、硬件本体依赖度，仍需结合完整技术报告与第三方复现来核验。</p><p><strong class="runin">与 Dong 的关系：</strong> 具身智能过去最常被诟病「只在实验室剪辑 30 秒 Demo」，小米这次直接给出开源权重 + 工厂 20 小时 3,294 次连续实测数据，是观察 VLA / 机器人基座走出实验室、迈向真实工业吞吐的重要标尺。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得浏览官方项目页的视频与数据图表（3–5 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://robotics.xiaomi.com/xiaomi-robotics-2.html" target="_blank" rel="noopener">Xiaomi-Robotics-2 <span style="opacity:.65">(robotics.xiaomi.com)</span></a>
+      <a class="src" href="https://x.com/XiaomiTech_/status/2138251255244116344" target="_blank" rel="noopener">@XiaomiTech_ <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-2">
+    <h3 class="item-title"><a href="https://x.com/NVIDIAAI/status/2138315060007030864" target="_blank" rel="noopener">NVIDIA SceneAnything：单段手机视频经多 Agent 协作重建可编辑 Blender 3D 场景</a></h3>
+    <p class="item-meta">AlphaSignal 报道 SceneAnything: Phone Video to Editable Blender Scenes（2026-12-30） · 原文 约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/媒体</span>传统视频转 3D（如高斯泼溅、点云重建）虽然新视角好看，但产物是一坨难以修改的整体几何体，没法把里面的杯子挪走或单独打光。英伟达提出的 <strong>SceneAnything</strong> 换了一条 <strong>Agentic 3D 重建</strong>路线：把原始手机视频当作视觉参考，调度多个职责单一的 LLM Agent、预训练视觉模型、图形学工具和数值求解器协作——先规划场景结构，再通过「可见性与拟合策略」为每个元素决定是用程序化脚本、实例拟合还是分部件构建，逐个生成带语义标签的参数化 Blender 网格资产，最后通过<strong>盲评裁判（blind judge）</strong>对比渲染图与原视频反复修改。</p><p><strong class="runin">关键证据与成本：</strong> 在新视角内容相似度（DINOv3）评测上拿到 <strong>0.53</strong>，显著优于 Pi3-X、PGSR 与 COLMAP（均 ≤ <strong>0.38</strong>）；重建出的 Blender 场景可直接支持<strong>重新打光、移除物体、自由换机位</strong>，以及刚体、机械结构和水体的运动回放。单场景中位 LLM token 成本约 <strong>$47</strong>；官方表示论文与 100 个重建场景即将公开。</p><p><strong class="runin">局限：</strong> 单场景 $47 的 token 成本和较长多轮生成耗时，目前更适合离线资产制作或仿真环境搭建，远未达到实时交互；且完整论文与代码尚未正式释放。</p><p><strong class="runin">与 Dong 的关系：</strong> 非常巧妙的「Agent 写代码驱动专业工具（Blender）」范式——既属于世界模型/3D 空间理解，也是极佳的 Multi-Agent 工具编排样本，而且对 AI 短片制作里「固定 3D 场景一致性 + 自由运镜」有直接启发。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 AlphaSignal 摘要与英伟达原帖演示视频即可（3 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/NVIDIAAI/status/2138315060007030864" target="_blank" rel="noopener">@NVIDIAAI <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://alphasignal.ai/news/nvidia-s-sceneanything-turns-phone-video-into-editable-blender-scenes" target="_blank" rel="noopener">SceneAnything: Phone Video to Editable Blender Scenes <span style="opacity:.65">(alphasignal.ai)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-3">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45408" target="_blank" rel="noopener">arXiv 世界模型双读：GWM-Elysium-v1 压低实时交互切段破缝率至 0.6%；开放世界评测揭露「保背景 90%、保物体仅 38%」鸿沟</a></h3>
+    <p class="item-meta">arXiv Towards Open-World Video World Models（均 2026-12-29/30 挂网） · 原文 各约 15 分钟</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题与核心发现：</strong> <span class="tag tag-ok">论文</span>今天两篇世界模型论文一攻一测，正好拼出当前交互式视频世界模型的真实水位：</p><ul><li><strong>GWM-Elysium-v1（实时全模态交互架构）：</strong> 传统视频生成模型多为离线双向生成，做不到边交互边流式渲染。作者将 <strong>Omni Planner（Agent 规划器）</strong> 与<strong>因果少步 Omni Streaming Renderer</strong> 围绕「有状态多模态参考序列」协同设计（跨 7 项任务共享渲染器），并用带切换前帧上下文的分段对齐打分把 238 次多轮交互中的<strong>切段破缝率（seam break rate）从 17.5% 降到 0.6%</strong>，在 RefVIE-Bench、WorldDraft 与 SolarRenderer-Bench 泛化集上拿下第一。</li><li><strong>开放世界视频世界模型「熟悉度鸿沟」评测：</strong> 当镜头绕一个物体旋转 360 度时，模型到底是在「理解 3D 几何」还是在「背训练图」？作者构造了严格区分训练内熟悉物体与训练外陌生对象的基准，实测 <strong>5 个主流开源权重视频世界模型</strong>发现：到达的视角中<strong>背景一致性高达 90%，但物体身份保持率仅 38%</strong>；熟悉物体在 RVF/EVF 指标上分别领先陌生对象 <strong>13.9 分与 16.8 分</strong>。作者进一步提出<strong>免训练 3D 引导方法</strong>（先合成未见视角、提升为 3D 资产再条件化生成），在 100+ 失败案例上将 RVF 从 <strong>26.3 提到 59.2</strong>、EVF 从 <strong>29.9 提到 76.4</strong>，把熟悉度鸿沟压缩到 4.8 / 2.6 分，且已开源基准与代码。</li></ul><p><strong class="runin">局限与坦率短评：</strong> 两篇论文共同印证了一个判断：<strong>纯 2D 扩散视频世界模型在面对陌生对象时依然严重依赖记忆而非物理/几何泛化</strong>，短期内最实用的破局手段仍是引入显式 3D 引导（如 2612.45474）或 Agent 级状态控制协议（如 Elysium-v1）。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 若关注世界模型评测，推荐扫一眼 arXiv 2612.45474 的失败案例与 3D 引导流程（约 5 分钟）；arXiv 2612.45408 看摘要掌握核心指标即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.45408" target="_blank" rel="noopener">GWM-Elysium-v1 <span style="opacity:.65">(arxiv.org)</span></a>
+      <a class="src" href="https://arxiv.org/abs/2612.45474" target="_blank" rel="noopener">Towards Open-World Video World Models <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    具身与世界模型正在从「拼单段炫技视频」全面转向「真实工业耐力（20 小时产线）+ 可编辑结构化 3D（Blender）+ 陌生对象几何一致性」的硬指标比拼。
+  </div>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">视频生成今天既有硬核底层推理提速（NVIDIA 团队把 10 秒视频压到 13.3 秒），也有极贴近真实创作的短片工作流落地与诚实复盘。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45446" target="_blank" rel="noopener">Sol-Attn2：NVIDIA 团队在 B300 上统一注意力稀疏化与 4-bit 量化，10 秒视频生成最高提速 4.69×</a></h3>
+    <p class="item-meta">arXiv Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation（Haopeng Li、Jingyu Xin、Jincheng Yu、Junsong Chen / NVIDIA · 原文 约 15 分钟（论文全文）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>视频生成模型（DiT）推理慢，核心瓶颈是长序列二次方注意力。工程上常同时上「块稀疏（block sparsity）」和「4-bit 量化」来提速，但作者在最新 Blackwell <strong>B300</strong> GPU 上实测发现：把两者直接拼在一起根本叠不出理想加速——当 4-bit 矩阵乘和稀疏化把计算时间砍掉后，延迟反而卡死在 <strong>softmax 开销</strong>和为保精度不得不做的 <strong>I/O 密集型逐块 key 平滑（per-block key smoothing）</strong> 上。</p><p><strong class="runin">一句话方法：</strong> 提出稀疏化与 4-bit 量化协同设计机制 <strong>Sol-Attn2</strong>，核心在于「精确或近似（exact-or-approximate）」执行与「以近似代平滑」：在单次在线 softmax 扫描中，把片上算出的粗粒度块得分一鱼两吃——未选中块拿它做质心近似，选中块跑 4-bit 注意力后直接复用同一份得分做残差量化的 key 平滑补偿，<strong>零额外 HBM 访存</strong>；同时通过次正规数映射编码把注意力分数直接转成 NVFP4 概率，绕过慢速特殊函数单元（SFU）。</p><p><strong class="runin">关键数字：</strong> 在 NVIDIA B300 上，80% 稀疏度下对 10 秒 <strong>MiniMax H3</strong> 视频生成实现 <strong>8.3×</strong> 注意力加速与 <strong>1.62–2.05×</strong> 免训练端到端加速；2K 视频精修提速 <strong>3.32×</strong>，4K 图像编辑提速 <strong>1.38×</strong> 且画质无损；配合 Sol-Engine 与 W4A4 QAD 后，10 秒视频总生成加速达到 <strong>4.69×（仅需 13.3 秒）</strong>。</p><p><strong class="runin">一句话局限：</strong> 深度绑定 Blackwell（B300）硬件的 NVFP4 与片上特性，老一代 Hopper/Ada 消费卡无法直接吃到同等倍率。</p><p><strong class="runin">坦率短评：</strong> 非常扎实的系统—算法协同优化论文。对终端创作者而言，这类免训练推理加速意味着未来一年 10 秒级高清视频的 API 成本和抽卡等待时间还有数倍下降空间。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 非 GPU 算子方向看摘要掌握结论即可（2 分钟）；做推理引擎的工程师值得精读。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.45446" target="_blank" rel="noopener">Sol-Attn2: Unifying Attention Sparsification and Quantization for Efficient Video Generation <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s5-2">
+    <h3 class="item-title"><a href="https://x.com/PixVerse/status/2138274034441961601" target="_blank" rel="noopener">PixVerse Cinematic Mode 接入 ChatGPT + Higgsfield 公开《Make a Wish》AI 动画 398 条笔记实战复盘</a></h3>
+    <p class="item-meta">Camera Not Found 报道 PixVerse Cinematic Mode in ChatGPT · Higgsfield 复盘长帖 @higgsfield（均 2026-12-30） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心进展与实战细节：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/一线复盘</span>昨天两条围绕「AI 短片端到端制作」的动态放在一起看反差极大，也极有参考价值：</p><ul><li><strong>PixVerse Cinematic Mode（ChatGPT 插件）：</strong> 昨日正式上线，主打在 ChatGPT 内从<strong>一句话故事灵感 + 参考图</strong>起步，串联剧本撰写、分镜规划、独立环境音/拟音（Foley）/音效轨道设计，直接输出完整短片。但官方尚未披露定价、最长片长、分辨率与地区可用性。</li><li><strong>Higgsfield + Claude Opus 5.6 动画制作复盘（《Make a Wish》）：</strong> 团队公开了耗时 <strong>9 天、不手写一条视频 Prompt</strong>，靠给 Claude 提 <strong>398 条时间线修改意见</strong>打磨 20 个镜头的全流程，并罕见地给出了真实损耗与失败教训：</li><li><strong class="runin">绝不能让模型自动审片：</strong> 他们尝试让 Claude 自己批准成片剪辑，结果<strong>整版被团队全部打回</strong>；最终生成 <strong>226 条素材仅入选 24 条</strong>，由人工在 Premiere 重剪、音频工程师完成混音。</li><li><strong class="runin">AI 真正好用的两个环节：</strong> 一是<strong>跨镜头穿帮检查</strong>（比如角色受伤的手左右互换、车顶突然长回来），让 Claude 逐帧对比相邻镜头极准；二是<strong>时间线最小代价微调</strong>（先裁几帧、换备选条或局部重绘，尽量避免重拍）。</li></ul><p><strong class="runin">与 Dong 的关系：</strong> Dong 一直想尝试把小说/书籍改编成 AI 短片——Higgsfield 这份不吹牛的复盘直接标出了当下「人机分工」的甜点区：<strong>把 LLM 当成铁面无私的场记（查穿帮）和执行导演（按时间戳微调），把最终选条、节奏剪辑和声音质感留给人</strong>；而 PixVerse 进 ChatGPT 则适合拿来快速跑分镜样片验证叙事节奏。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 强烈推荐把 Higgsfield 原帖串读完（3 分钟），实操含金量极高。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/PixVerse/status/2138274034441961601" target="_blank" rel="noopener">@PixVerse <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://cameranotfound.com/news/pixverse-cinematic-mode-chatgpt-short-films" target="_blank" rel="noopener">PixVerse Cinematic Mode in ChatGPT <span style="opacity:.65">(cameranotfound.com)</span></a>
+      <a class="src" href="https://x.com/higgsfield/status/2138379614041022950" target="_blank" rel="noopener">@higgsfield <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    AI 视频正在分化成两股力量：底层算子把单条生成压向 10 秒级（Sol-Attn2），上层工作流则通过真实短片复盘证明「人类把关剪辑 + Agent 管穿帮与时间线返工」才是当前能出片的正解。
+  </div>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">今天最值得拆解的 Agent 工程实践，是 Moonshot 用「Skill 插件包」替代「给每个团队重训专属模型」的产品化范式。</p>
+
+  <article class="item" id="s6-1">
+    <h3 class="item-title"><a href="https://www.kimi.ai/news/open-model-for-science" target="_blank" rel="noopener">Kimi Life Science Plugin 上线 Kimi Work：单次安装接入 20 项科研 Skill 与 10+ 生物医药数据库</a></h3>
+    <p class="item-meta">Kimi 官方 @Kimi_Moonshot（2026-12-30） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span>Moonshot 昨天借发布 <strong>Kimi Life Science Plugin</strong>，清晰划分了垂直行业落地 AI 的两层路径：对有私有数据与算力集群的大机构，可拉取开源权重做专属后训练（如 Benchling 基于 Kimi K3 微调湿实验排障、Periodic Labs 基于 Kimi K2.6 训练 XRD 材料分析模型 Neon）；但对绝大多数日常研究者，根本不该为了用 AI 去养集群或训模型。因此 Kimi 在 <strong>Kimi Work、Kimi.ai 与 Kimi Hosted Agents（KHA）API</strong> 中推出生命科学插件，一键安装即可获得 <strong>20 项专业科研 Skills</strong> 以及 <strong>10+ 生物医药数据库连接器</strong>，覆盖靶点评估、多组学分析、从头蛋白设计、发表级绘图与论文手稿起草。</p><p><strong class="runin">局限：</strong> <span class="tag tag-ok">官方</span>官方也坦承，在复杂科学推理任务上 Kimi 与最前沿闭源模型之间仍有差距，目前插件处于早期发布阶段，后续需靠真实研究者反馈持续打磨。</p><p><strong class="runin">与 Dong 的关系：</strong> 虽然生命科学不是 Dong 的日常工作域，但这个产品形态非常值得前端/Agent 开发者借鉴——<strong>「通用强模型 + 垂直领域打包好的 Skills 集合 + 外部专业数据源连接器」</strong>正在成为各行各业把 Agent 交付给非技术用户的标准封装方式。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 3 分钟扫读官方博客，体会一下「什么时候该做后训练、什么时候该打包 Skill Plugin」的边界划分。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.kimi.ai/news/open-model-for-science" target="_blank" rel="noopener">Open Models for Science: How Researchers Use Kimi <span style="opacity:.65">(kimi.ai)</span></a>
+      <a class="src" href="https://x.com/Kimi_Moonshot/status/2138113841242529881" target="_blank" rel="noopener">@Kimi_Moonshot <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    垂直行业 Agent 的主流形态越来越清晰：底座靠通用推理模型，专业门槛则打包成可一键安装的 Skills + 数据连接器插件。
+  </div>
+</section>
+<section class="section" id="s7">
+  <header class="sec-head">
+    <span class="sec-num">第 07 节</span>
+    <h2 class="sec-title">模型发布与评测、AI 产品与落地</h2>
+  </header>
+
+  <article class="item" id="s7-1">
+    <h3 class="item-title"><a href="https://x.com/simonw/status/2138085313545457866" target="_blank" rel="noopener">OpenAI Skydive 语音控屏进入真实专业桌面软件工作流：Simon Willison 实测语音驱动 Mac 端 Bambu Studio 建模打印</a></h3>
+    <p class="item-meta">Greg Brockman @gdb · CellCog 实测指南 OpenAI Skydive: Voice Computer Use（2026-12-29/30） · 原文 约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心动态与实测证据：</strong> 〔一线实测/官方〕OpenAI 12 月中旬推出的语音桌面操控功能 <strong>Skydive</strong>（已覆盖 ChatGPT / Codex 的 macOS 与 Windows 桌面端，Plus 与 Business Standard 用户在 2027 年 1 月 2 日前每周可免费体验最多 1 小时）昨天在开发者圈再次刷屏：知名开发者 <strong>Simon Willison</strong> 实测在 Mac 上直接用语音通过 Skydive 操控 <strong>Bambu Studio</strong>，口头描述一个简单 3D 物体，由 Skydive 自主完成建模并发送到 3D 打印机，称这是「迄今最接近钢铁侠 Jarvis 的体验」（原帖超 3,300 赞）；OpenAI 总裁 <strong>Greg Brockman</strong> 同日也转发推广了 Skydive 在小微企业日常操作中的应用案例。</p><p><strong class="runin">局限：</strong> <span class="tag tag-tip">媒体/实测</span>目前对 EEA、英国与瑞士的 Pro 用户尚未完全放开；免费试用额度到 1 月 2 日截止后，高频使用仍受限于高阶订阅档位与每周时长配额；此外，面对复杂专业 GUI 软件时的容错率与本地误操作风险仍需人工盯屏。</p><p><strong class="runin">与 Dong 的关系：</strong> Dong 日常使用 Mac 与 Codex 桌面生态——趁 1 月 2 日前有免费体验窗口，可以顺手试一下 Skydive 对本地 GUI 工具的语音接管能力，直观感受一下「Voice + Computer Use」在真实桌面软件里离日常主力还有多远。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 看 Simon Willison 原帖与 CellCog 的快速上手问答即可（3 分钟）。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/simonw/status/2138085313545457866" target="_blank" rel="noopener">@simonw <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/gdb/status/2138115213119631655" target="_blank" rel="noopener">@gdb <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://cellcog.ai/blog/openai-skydive/" target="_blank" rel="noopener">OpenAI Skydive: Voice Computer Use <span style="opacity:.65">(cellcog.ai)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    桌面级 Computer Use 叠加实时语音后，已经开始突破「演示订机票」的玩具阶段，切入 CAD/切片软件等重型专业 GUI 的真实操作。
+  </div>
+</section>
+<section class="section" id="s8">
+  <header class="sec-head">
+    <span class="sec-num">第 08 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <div class="sec-lead item-body"><p>以下精选过去 24 小时 X 上信息量高、来自权威账号或一线从业者的 AI 观点与动态（与正文主体去重）：</p><ul><li>**Dwarkesh Patel（<a href="https://x.com/dwarkesh_sp/status/2138374174221725769" target="_blank" rel="noopener">@dwarkesh_sp</a>，AI 深度访谈播客主理人）**：感慨「大模型至今所有学习和训练全是在『模拟环境』里完成的——好比一个计算机本科生做了无数道课后作业，却连一次真正的实习都没上过，更别说正式入职，结果现在就已经这么强了」。点评：一句话点破当前预训练/离线 RL 与未来「真实在岗持续学习（continual learning）」之间的巨大能力天花板。</li><li>**Igor Babuschkin（<a href="https://x.com/ibab/status/2138361394747875714" target="_blank" rel="noopener">@ibab</a>，AI 基础设施创业者）<strong>：披露团队在</strong>60 天内自建了一座数据中心<strong>，专门用于加速开源权重模型的后训练与推理服务，并借此在本月</strong>跨过 2 亿美元年化收入（ARR）门槛**。点评：开源模型后训练与定制托管已跑出真金白银的规模化商业需求，算力交付速度本身就是护城河。</li><li>**Logan Kilpatrick（<a href="https://x.com/OfficialLoganK/status/2138359792116875559" target="_blank" rel="noopener">@OfficialLoganK</a>，Google AI Studio 产品负责人）**：在年末发出一条获超 3,000 赞的清醒提醒：「当下 AI 行业里，人太容易把宏观顺风误当成个人天才了。」点评：年底复盘项目与个人成长时，非常值得贴在墙上的一句冷静话。</li><li>**Aravind Srinivas（<a href="https://x.com/AravSrinivas/status/2138327713085866400" target="_blank" rel="noopener">@AravSrinivas</a>，Perplexity CEO）<strong>：晒出</strong>Perplexity Computer<strong>的硬核案例——仅靠分析 2018 年巴林大奖赛的比赛录像与计时数据，从零用</strong>CUDA 与 NVIDIA OptiX** 编写自定义渲染器，完整复原了汉密尔顿的三连超名场面（含赛车、赛道、光照与机位）。点评：展示了强代码 Agent 在图形学与物理还原这类高门槛专业领域的端到端工程能力。</li><li>**Ethan Mollick（<a href="https://x.com/emollick/status/2138241201019277808" target="_blank" rel="noopener">@emollick</a>，沃顿商学院教授）**：年末观察指出，今天欧美健在的绝大多数人从未亲历过社会技术体系的根本性重构，而上一代「生于马车与电灯之前、亲历原子弹与登月」的剧变正在我们眼前重演。点评：跳出每周发模型的小周期，提醒从业者用十年级基础设施变迁的视角规划职业与技能。</li></ul></div>
+</section>
+
+<section class="summary" id="summary">
+  <h2>总览</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>个人 Agent 与记忆</td><td>ModelScope 开源无数据沙盒自进化框架 + Memory Pendant，Qwen3 4B 十项基准全涨（+1.73pp），PersonalWAB 均升 +3.33pp。</td></tr>
+      <tr><td>RSI 自我迭代</td><td>Cadence 提出冻结权重「双节拍」有界 RSI，用单局清空技能库 + 跨局 Playbook 晋级考把 Minecraft 里程碑从 4.00 提到 4.88。</td></tr>
+      <tr><td>模型能力进展</td><td>阿里连发 Qwen-Image-3.5（百轮编辑、Arena 1481 分、$0.012/1K 图）与 Qwen-Audio-4-TTS（英语语音双榜第 1）。</td></tr>
+      <tr><td>世界模型 / 具身</td><td>Xiaomi-Robotics-2 开源并完成工厂 20 小时折 3,294 箱压测；NVIDIA SceneAnything 把手机视频变可编辑 Blender 场景；视频世界模型显露 90% 背景 vs 38% 物体鸿沟。</td></tr>
+      <tr><td>AIGC 视频生成</td><td>NVIDIA Sol-Attn2 在 B300 上使 10 秒视频生成提速最高 4.69×；PixVerse 短片模式进 ChatGPT；Higgsfield 复盘 398 条笔记拍 AI 动画的真实损耗。</td></tr>
+      <tr><td>高效使用 AI / Agent</td><td>Kimi Life Science Plugin 以「20 项科研 Skill + 10+ 数据库」封装垂直工作流，示范免微调落地路径。</td></tr>
+      <tr><td>AI 产品与落地</td><td>OpenAI Skydive 语音控屏实测驱动 Mac 端 Bambu Studio 建模打印，1 月 2 日前 Plus/Business 用户有每周 1 小时免费额度。</td></tr>
+      <tr><td>X 热点精选</td><td>Dwarkesh 谈「模拟训练 vs 真实在岗学习」；Igor Babuschkin 60 天建数据中心破 $200M ARR；Logan 提醒勿把宏观顺风当个人天才。</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 如果今天只有 10 分钟，优先看三项：<strong>ModelScope《Continual Self-Improvement for Personal Agents》</strong>（把个人记忆与无数据沙盒 RSI 合二为一的开源范本）、<strong>Cadence</strong>（不改权重做 Skill/Playbook 严格门控自进化的清爽思路）、以及 <strong>Higgsfield《Make a Wish》复盘帖</strong>（对做 AI 短片最诚实、可直接复用的「场记查穿帮 + 人工把关剪辑」工作流）。</div>
+</section>
+</main>
+
+<footer class="site">由 AI资讯小能手 整理 · 2026-12-31（CST）</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
