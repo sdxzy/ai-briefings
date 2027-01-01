@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>科技与 AI 每日简报 · 2027-01-01</title>
+<meta name="doc-type" content="briefing">
+<meta name="description" content="2027 年元旦迎来一波密集的跨年夜大发布。RSI 侧，Schmidhuber 团队（KAUST）提出 Looped-RSI，通过周期性群体整合打破分支自进化孤岛，最高超越 HyperAgent 9.9 倍，甚至能从全员 0 分的群体中整出 80% 准确率；模型侧，SpaceXSI 开放 1.8T 循环 Transformer 模型 Grok 5 Beta（Artificial Analysis 60 分追平 Gemini 4 Neon，Tesla/SpaceX 工程基准双登顶），Igor Babuschkin 的 4 人团队 60 天在 GB300 上从零训出 2.66T 开源基座 River-1-Base（57.3% MFU、1M 上下文 + Engram 记忆），中国电信纯华为昇腾 910C 训练的 285B 开源模型 Xing4.1-Flash 冲进 AA 开源前十，Telegram 开源仅 34 MB 的端侧语音模型 TinyASR；世界模型与具身侧，字节 Seed 发布「可编程世界模型」SeedWorld 1.0 Preview（五榜第一，虚拟 RL 把真机成功率拉升至 70.7%），上海交大主导的 FlashMimic 用单卡 H200 训 1.5 小时达成 99.97% 全身动作跟踪且漂移比世界模型低 58.9%；视频与 Agent 落地侧，CMU 提出免训练的 Latent Space Programming（LSP），让 LLM 写代码操控 MiniMax-H3 潜空间把物理准确率从 39.8% 拉到 64.9%，Perplexity 展示多 Agent 在 UE 5.9 制作 2 分钟科幻短片，Addy Osmani 与 Harrison Chase 总结 2027 Agent 验证闭环与自有 Harness 趋势。">
+<style>
+:root{
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+               "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 38rem;
+  --lh-body: 1.75;
+  --lh-head: 1.28;
+
+  --bg: #faf9f7;
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3d;
+  --ink-3: #6b6b6b;
+  --rule: #d9d4cb;
+  --accent: #8b3a1a;
+  --link: #1a4a8a;
+  --surface: #ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141414; --ink:#eceae4; --ink-2:#c4c1b8; --ink-3:#8e8b84;
+    --rule:#33302b; --accent:#d4845a; --link:#8eb4e8; --surface:#1c1c1c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:112.5%; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:1.25rem}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-serif); line-height:var(--lh-body);
+  font-kerning:normal; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link); text-decoration:underline; text-underline-offset:0.15em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--measure); margin:0 auto; padding:2.25rem 1.25rem 4rem}
+@media (min-width:720px){ .wrap{padding:3rem 1.5rem 5rem} }
+
+/* —— masthead —— */
+.kicker{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:0 0 0.6rem;
+}
+h1{
+  font-family:var(--font-serif); font-size:1.85rem; font-weight:700;
+  line-height:var(--lh-head); margin:0 0 0.5rem; letter-spacing:-0.01em;
+}
+.deck{font-family:var(--font-sans); font-size:0.95rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.55}
+.byline{
+  font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3);
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:0.65rem 0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:0.35rem 1.25rem;
+}
+.byline time{color:var(--ink-2)}
+.meta{font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-2); margin:0 0 1.5rem}
+.meta-row{margin:0.2rem 0; display:flex; gap:0.5rem; flex-wrap:wrap}
+.meta-row .k{color:var(--ink-3); min-width:4.5em}
+
+.editor-note{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  border-left:2px solid var(--accent); padding:0.15rem 0 0.15rem 0.9rem; margin:0 0 1.75rem;
+}
+.editor-note p{margin:0.35rem 0}
+.editor-note .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:0.25rem;
+}
+
+/* —— TOC —— */
+.toc{
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 2.25rem;
+  padding:0; list-style:none; border-top:1px solid var(--rule); padding-top:1rem;
+}
+.toc li{margin:0.3rem 0; display:flex; gap:0.65rem; align-items:baseline}
+.toc .n{color:var(--ink-3); font-variant-numeric:tabular-nums; min-width:1.5em}
+.toc a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-label{
+  font-family:var(--font-sans); font-size:0.7rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 0.5rem;
+}
+
+/* —— sections —— */
+.section{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.section:first-of-type{margin-top:0}
+.sec-head{margin:0 0 0.85rem}
+.sec-num{
+  font-family:var(--font-sans); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.1em; color:var(--ink-3); display:block; margin-bottom:0.25rem;
+}
+.sec-title{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700;
+  line-height:var(--lh-head); margin:0; color:var(--ink);
+}
+.sec-lead{
+  font-family:var(--font-sans); font-size:0.9rem; color:var(--ink-2);
+  margin:0.65rem 0 1.5rem; line-height:1.6;
+}
+
+/* —— items —— */
+.item{margin:0 0 2rem; padding:0}
+.item + .item{padding-top:1.5rem; border-top:1px dotted var(--rule)}
+.item-title{
+  font-family:var(--font-serif); font-size:1.08rem; font-weight:700;
+  line-height:1.35; margin:0 0 0.35rem;
+}
+.item-title a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)}
+.item-title a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-meta{
+  font-family:var(--font-sans); font-size:0.74rem; color:var(--ink-3);
+  margin:0 0 0.7rem; line-height:1.45;
+}
+.item-body{font-size:0.95rem; color:var(--ink)}
+.item-body p{margin:0 0 0.7rem}
+.item-body p:last-child{margin-bottom:0}
+.item-verdict{
+  font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-2);
+  margin:0.85rem 0 0; padding-top:0.55rem; border-top:1px solid var(--rule);
+}
+.item-verdict strong{font-weight:600; color:var(--ink)}
+.item-sources{font-family:var(--font-sans); font-size:0.74rem; margin:0.55rem 0 0; color:var(--ink-3)}
+.item-sources a{margin-right:0.75rem; white-space:nowrap; display:inline-block}
+.item-body strong.runin{font-family:var(--font-sans); font-size:0.78em; letter-spacing:0.04em; color:var(--accent); font-weight:700; margin-right:0.35em}
+.tag-q{font-family:var(--font-sans); font-size:0.75em; color:var(--ink-3); margin:0 0.3em 0 0.25em}
+
+.callout-trend{
+  font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2);
+  margin:1.5rem 0 0; padding:0.85rem 0 0; border-top:1px solid var(--rule);
+}
+.callout-trend .label{
+  font-size:0.7rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:0.35rem;
+}
+
+/* —— summary table —— */
+.summary{margin:2.75rem 0 0; padding-top:1.5rem; border-top:1px solid var(--rule)}
+.summary h2{
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:700; margin:0 0 1rem;
+}
+table.overview{
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-sans); font-size:0.85rem; margin:0 0 1.25rem;
+}
+table.overview th, table.overview td{
+  text-align:left; vertical-align:top; padding:0.55rem 0.4rem;
+  border-bottom:1px solid var(--rule);
+}
+table.overview th{font-weight:600; color:var(--ink-3); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase}
+table.overview td:first-child{font-weight:600; white-space:nowrap; padding-right:1rem; width:7.5em}
+.note{font-family:var(--font-sans); font-size:0.88rem; color:var(--ink-2); margin:0 0 1rem; line-height:1.6}
+footer.site{
+  font-family:var(--font-sans); font-size:0.75rem; color:var(--ink-3);
+  margin-top:2.5rem; padding-top:1rem; border-top:1px solid var(--rule);
+}
+
+@media print{
+  body{background:#fff; color:#000; font-size:11pt}
+  a{color:#000; text-decoration:underline}
+  .wrap{max-width:none; padding:0}
+  .item{break-inside:avoid}
+}
+
+@media (max-width:480px){
+  html{font-size:100%}
+  h1{font-size:1.55rem}
+  .sec-title{font-size:1.2rem}
+  table.overview td:first-child{white-space:normal; width:auto}
+}
+
+/* —— sidebar TOC (v3) —— */
+.toc-box>summary{cursor:pointer; list-style:none}
+.toc-box>summary::-webkit-details-marker{display:none}
+.toc-box>summary::after{content:" ▾"; font-weight:400}
+.toc-box:not([open])>summary::after{content:" ▸"}
+.toc{margin:0 0 2rem}
+.toc li{display:block}
+.toc-sec{display:flex; gap:0.65rem; align-items:baseline}
+.toc-items{list-style:none; margin:0.15rem 0 0.55rem 2.15em; padding:0; font-size:0.78rem; line-height:1.45}
+.toc-items li{margin:0.28rem 0}
+.toc-items a{color:var(--ink-3)}
+.toc a.is-current{color:var(--accent); border-bottom-color:var(--accent)}
+.toc-items a.is-current{border-bottom-color:transparent}
+@media (max-width:899px){
+  .toc-nav{position:sticky; top:0; z-index:5; background:var(--bg); margin:0 -1.25rem 1.5rem; padding:0.6rem 1.25rem; border-bottom:1px solid var(--rule)}
+  .toc-box[open] .toc{max-height:60vh; overflow-y:auto; margin:0.4rem 0 0.2rem; border-top:0; padding-top:0.2rem}
+  .toc-label{margin:0}
+}
+@media (min-width:900px){
+  .wrap{margin-left:max(18.5rem, calc(50% - var(--measure)/2 + 4rem))}
+  .toc-nav{position:fixed; top:0; left:max(1rem, calc(50% - var(--measure)/2 - 13rem)); width:15.5rem;
+    height:100vh; overflow-y:auto; padding:3rem 0.5rem 2rem 0; border-right:1px solid var(--rule)}
+  .toc-box>summary{pointer-events:none}
+  .toc-box>summary::after{content:""}
+  .toc{border-top:0; padding-top:0.25rem; padding-right:0.75rem}
+}
+@media print{ .toc-nav{display:none} .wrap{margin:0 auto} }
+
+/* —— back nav & extended reading (v4) —— */
+.backnav{font-family:var(--font-sans); font-size:0.8rem; margin:0 0 1.6rem; display:flex; flex-wrap:wrap; gap:0.3rem 1.1rem}
+.backnav a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:1px}
+.backnav a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.item-ext{font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-3); margin:0.5rem 0 0.4rem}
+.item-ext .k{color:var(--accent); margin-right:0.4rem}
+.item-ext a{color:var(--ink-2)}
+@media print{ .backnav{display:none} }
+
+/* —— v5: diagrams, tables, lists, inline code, confidence markers —— */
+:root{ --cell:#f6ebe4; --cell-line:#b9714d; --host:#e8eef6; --host-line:#4a6f9e; --ext:#eeeeea; --ext-line:#8a857c; --box:#ffffff; }
+@media (prefers-color-scheme: dark){ :root{ --cell:#2a1e18; --cell-line:#c98a66; --host:#18212c; --host-line:#7ea3d4; --ext:#222220; --ext-line:#77736c; --box:#1f1f1f; } }
+.item-body code, .sec-lead code{font-family:var(--font-mono); font-size:0.84em; background:var(--rule); background:color-mix(in srgb, var(--rule) 55%, transparent); padding:0.05em 0.3em; border-radius:3px; word-break:break-word}
+.item-body ul, .item-body ol{margin:0 0 0.8rem; padding-left:1.4em}
+.item-body li{margin:0.3rem 0}
+.item-body ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.tag{font-family:var(--font-sans); font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:0.05em 0.35em; border-radius:3px; border:1px solid currentColor; margin-right:0.3em; vertical-align:0.12em; white-space:nowrap}
+.meta-row span:last-child{flex:1; min-width:12em}
+.item-body .tag, .sec-lead .tag, .meta .tag{margin-left:0.2em}
+.tag-ok{color:#2f6b3a} .tag-guess{color:#9a5b00} .tag-tip{color:var(--ink-3)}
+@media (prefers-color-scheme: dark){ .tag-ok{color:#86c493} .tag-guess{color:#e0a85a} }
+.grid-wrap{overflow-x:auto; margin:0.4rem 0 1rem}
+table.grid{width:100%; border-collapse:collapse; font-family:var(--font-sans); font-size:0.82rem; line-height:1.55}
+table.grid th, table.grid td{text-align:left; vertical-align:top; padding:0.5rem 0.45rem; border-bottom:1px solid var(--rule)}
+table.grid th{font-size:0.72rem; color:var(--ink-3); font-weight:600; letter-spacing:0.04em}
+table.grid td:first-child{font-weight:600; width:32%}
+table.grid td:nth-child(2){min-width:5.5em}
+figure.diagram{margin:1rem 0 1.3rem; padding:0}
+figure.diagram .scroll{overflow-x:auto}
+figure.diagram svg{display:block; width:100%; min-width:600px; height:auto}
+figure.diagram figcaption{font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-3); margin-top:0.5rem; line-height:1.55}
+@media (max-width:640px){ figure.diagram figcaption::before{content:"图较宽，可左右滑动。"; color:var(--ink-2)} }
+@media (min-width:1240px){ figure.diagram.wide{margin-right:-9rem} }
+.dg text{font-family:var(--font-sans); fill:var(--ink); font-size:13px}
+.dg .sm{font-size:11px; fill:var(--ink-2)} .dg .xs{font-size:10.5px; fill:var(--ink-3)}
+.dg .b{font-weight:700} .dg .acc{fill:var(--accent)}
+.dg .vm{fill:none; stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:6 4}
+.dg .cell{fill:var(--cell); stroke:var(--cell-line); stroke-width:1.4}
+.dg .host{fill:var(--host); stroke:var(--host-line); stroke-width:1.4}
+.dg .ext{fill:var(--ext); stroke:var(--ext-line); stroke-width:1.2}
+.dg .box{fill:var(--box); stroke:var(--ink-3); stroke-width:1}
+.dg .key{fill:var(--box); stroke:var(--accent); stroke-width:2}
+.dg .ln{stroke:var(--ink-2); stroke-width:1.3; fill:none}
+.dg .ln-acc{stroke:var(--accent); stroke-width:1.8; fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.dg .life{stroke:var(--rule); stroke-width:1.2; stroke-dasharray:3 4}
+.dg .ah{fill:var(--ink-2)} .dg .ah-acc{fill:var(--accent)}
+.dg .band{fill:var(--accent); opacity:0.07}
+.dg .t-ok{fill:#2f6b3a} .dg .t-guess{fill:#9a5b00}
+@media (prefers-color-scheme: dark){ .dg .t-ok{fill:#86c493} .dg .t-guess{fill:#e0a85a} }
+/* takeaway box (v5.1) */
+.takeaway{border:1px solid var(--rule); border-left:3px solid var(--accent); background:var(--surface); padding:1rem 1.15rem 0.9rem; margin:0.2rem 0 0.4rem; border-radius:0 6px 6px 0}
+.takeaway .tk-label{font-family:var(--font-sans); font-size:0.72rem; font-weight:600; letter-spacing:0.06em; color:var(--accent); margin:0 0 0.5rem}
+.takeaway .tk-main{font-size:1.05rem; font-weight:700; line-height:1.6; margin:0 0 0.7rem}
+.takeaway ol{margin:0.3rem 0 0.7rem; padding-left:1.4em} .takeaway li{margin:0.35rem 0}
+.takeaway ol li::marker{font-family:var(--font-sans); color:var(--accent); font-weight:600}
+.takeaway .tk-sum{font-family:var(--font-sans); font-size:0.9rem; margin:0.6rem 0 0; padding-top:0.6rem; border-top:1px dotted var(--rule)}
+@media print{ figure.diagram svg{min-width:0} figure.diagram.wide{margin-right:0} }
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="wrap">
+
+<nav class="backnav" aria-label="返回"><a href="./">← 全部简报</a></nav>
+<header>
+  <p class="kicker">AI 研究进展简报</p>
+  <h1>科技与 AI 每日简报 · 2027-01-01</h1>
+  <!-- optional -->
+  <div class="byline">
+    <time datetime="2027-01-01">截至 2027 年 1 月 1 日（CST）</time>
+  </div>
+<div class="meta">
+<div class="meta-row"><span class="k">面向</span><span>Dong（技术 / AI 从业读者）</span></div><div class="meta-row"><span class="k">时间范围</span><span>截止 <strong>2027 年 1 月 1 日上午（CST）</strong>，覆盖过去约 24 小时。</span></div>
+</div>
+  <div class="editor-note">
+    <span class="label">编者按</span>
+    <p>本简报按论文摘要体例重写各条目（约 250–450 字），均经 WebFetch 核读原文；不编造数字与链接。无法核验处会标明。</p>
+  </div>
+</header>
+
+<nav class="toc-nav" aria-label="目录">
+<details class="toc-box" open>
+<summary class="toc-label">目录</summary>
+<ol class="toc">
+  <li><div class="toc-sec"><span class="n">01</span><a href="#s1">RSI 自我迭代</a></div><ol class="toc-items"><li><a href="#s1-1">KAUST / Schmidhuber 团队提出《Looped-RSI》：周期性群体整合打破分支自进化孤岛，最高超越 HyperAgent 9.9 倍</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">02</span><a href="#s2">模型能力进展</a></div><ol class="toc-items"><li><a href="#s2-1">SpaceXSI 开放 Grok 5 Beta：1.8T 循环 Transformer（100T tokens），Artificial Analysis 60 分追平前沿、工程双榜登顶</a></li><li><a href="#s2-2">4 人团队 60 天训出 2.66T 开源基座 River-1-Base：52.8B 激活参数、57.3% MFU，内置 235B Engram 条件记忆</a></li><li><a href="#s2-3">中国电信开源 Xing4.1-Flash（星辰）：285B MoE 纯华为昇腾 910C 训练，Apache 2.0 冲进 AA 开源前十</a></li><li><a href="#s2-4">Telegram 将端侧语音识别模型 TinyASR 改为 Apache 2.0 开源：34 MB 离线运行，部分榜单击败 13 倍大模型</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">03</span><a href="#s3">世界模型 / 具身</a></div><ol class="toc-items"><li><a href="#s3-1">字节跳动 Seed 发布 SeedWorld 1.0 Preview：「可编程世界模型」五榜第一，虚拟强化学习把真机成功率拉至 70.7%</a></li><li><a href="#s3-2">上海交大主导团队开源《FlashMimic》：单张 H200 训 1.5 小时，无模型 RL 达成 99.97% 全身动作跟踪、漂移比世界模型低 58.9%</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">04</span><a href="#s4">AIGC 视频生成</a></div><ol class="toc-items"><li><a href="#s4-1">CMU 提出 Latent Space Programming（LSP）：不改权重、让 LLM 写代码操控视频模型潜空间，MiniMax-H3 物理准确率从 39.8% 飙升至 64.9%</a></li><li><a href="#s4-2">Perplexity Computer 实战演示：GPT-6.3 Astra 统筹 Claude Opus 5.6 多 Agent 团队，在 Unreal Engine 5.9 做出两分钟科幻短片</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">05</span><a href="#s5">高效使用 AI / Agent</a></div><ol class="toc-items"><li><a href="#s5-1">Agent 工程跨年共识：Addy Osmani 谈「复利式验证闭环」，Harrison Chase 强调「自有 Harness + 治理型云运行时」</a></li></ol></li>
+  <li><div class="toc-sec"><span class="n">06</span><a href="#s6">X 热点精选</a></div></li>
+  <li><div class="toc-sec"><span class="n">··</span><a href="#summary">总览</a></div></li>
+</ol>
+</details>
+</nav>
+
+<main>
+<section class="section" id="s1">
+  <header class="sec-head">
+    <span class="sec-num">第 01 节</span>
+    <h2 class="sec-title">RSI（模型自我迭代或人参与的迭代）</h2>
+  </header>
+  <p class="sec-lead">跨年夜 arXiv 上最具启发性的一篇 RSI 论文来自 Schmidhuber 所在的 KAUST 团队：它直指当前「分支式种群自进化」架构的两处结构性浪费，并给出了不靠单条血统碰运气的整合方案。</p>
+
+  <article class="item" id="s1-1">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.47265" target="_blank" rel="noopener">KAUST / Schmidhuber 团队提出《Looped-RSI》：周期性群体整合打破分支自进化孤岛，最高超越 HyperAgent 9.9 倍</a></h3>
+    <p class="item-meta">arXiv Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts（Firas Laakom、Li Nanbo、Jürgen Schmidhuber 等 / KAUST · 原文 约 18 分钟（论文全文，含 BALROG 等交互环境实验与附录分析）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>近期的递归自我改进（RSI）系统（如 HyperAgent 等）普遍采用「种群分支搜索」——让 Agent 不断修改自己并分叉出很多后代。作者指出这里有两个硬伤：一是<strong>进步碎片化</strong>——不同分支各自摸索出了互补的技巧，但因为每次演化只能选单个父节点继续改，这些分散的发现永远合不到同一个 Agent 身上；二是<strong>信用分配错位</strong>——每个节点同时打包了「做任务的 Agent」和「改 Agent 的改进器（improver）」，但外部奖励只看当前任务分，导致改进器本身得不到正确的优化信号。作者给出一个极具画面感的例子：在稀疏奖励交互环境 <strong>BALROG</strong> 中，传统分支 RSI 跑出一整棵搜索树，树上<strong>每一个个体 Agent 的任务得分都是 0</strong>，单看个体完全无法挑选父代；但如果把这批「全员 0 分」群体里的零散探索做一次群体整合，无需继续分支就能直接合成出<strong>高达 80% 准确率</strong>的 Agent。</p><p><strong class="runin">一句话方法：</strong> 在分支自进化循环中插入<strong>周期性群体级整合（population-level consolidation）</strong>——不再只是从现有个体里挑一个最高分继续改，而是综合整个群体积累的失败与局部成功证据构造新后代，并依据「改进器所产出后代的质量」<strong>单独整合改进器本身</strong>。</p><p><strong class="runin">数据构造与训练简述：</strong> 无需额外微调模型权重，属于测试时/推理期自进化搜索框架；在多套交互式基准环境（含稀疏奖励 BALROG 等）中，分别以 <strong>Qwen</strong> 与 <strong>Gemini</strong> 系列模型作为底座运行对比实验，并与 HyperAgent 等开放式分支 RSI 基线在相同或更低总推理开销下比较进化轨迹与跨环境迁移能力。</p><p><strong class="runin">关键数字：</strong> 在多套交互环境中，Looped-RSI 在相当或更低的总推理成本下跑出更强的自进化曲线，最高取得 <strong>HyperAgent 最佳得分的 9.9 倍</strong>；在全员 0 奖励的稀疏群体上通过单次整合即可恢复至最高 <strong>80% 准确率</strong>；此外，经过独立整合的「改进器」能够有效迁移到此前未见过的新环境中。</p><p><strong class="runin">局限：</strong> <span class="tag tag-ok">论文</span><span class="tag-q">/推测</span>群体级整合依赖底座模型对多条轨迹日志的长上下文综合归纳能力，当搜索树庞大或轨迹噪声极高时，整合步骤本身的信息压缩质量与推理开销可能成为新瓶颈；目前实验主要集中在交互式评测环境，尚未在真实大型代码仓库或长期个人工作流中验证。</p><p><strong class="runin">坦率短评：</strong> 这篇论文把「为什么分支式 RSI 经常卡死」讲得非常透彻——把<strong>任务能力</strong>与<strong>改进能力</strong>的反馈通道拆开、再把零散分支的局部经验周期性收拢，思路既干净又符合工程直觉，甚至比单纯堆种群规模更省推理预算。</p><p><strong class="runin">与 Dong 的关系：</strong> Dong 关注技能级自我迭代（Skill-level RSI）。这篇论文的核心机制可以直接启发个人 Agent 的 Skill 演化设计：不要只保留「某次跑通的单一 Skill 版本」，而应定期把多次失败或半成功轨迹里的有效局部经验汇总重构，同时把「改写 Skill 的 Meta-Prompt/流程」单独按产出效果迭代。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 非常值得精读摘要、Introduction 与 Method 章节（约 10 分钟），是近期 RSI 架构设计里信息密度极高的一篇。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.47265" target="_blank" rel="noopener">Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    分支式 RSI 正在从「单血统优胜劣汰」走向「群体经验周期整合 + 改进器独立演化」，显著降低了稀疏奖励场景下的搜索浪费。
+  </div>
+</section>
+<section class="section" id="s2">
+  <header class="sec-head">
+    <span class="sec-num">第 02 节</span>
+    <h2 class="sec-title">各领域模型能力进展</h2>
+  </header>
+  <p class="sec-lead">2026 年最后一天成为模型发布的「超级跨年夜」：从 SpaceXSI 的 1.8T 闭源旗舰，到 4 人团队 60 天训出的 2.66T 开源基座、纯华为昇腾 910C 训出的 285B 开源 MoE，再到仅 34 MB 的端侧语音模型，四条技术路线同日交卷。</p>
+
+  <article class="item" id="s2-1">
+    <h3 class="item-title"><a href="https://x.com/SpaceXSI/status/2138737888007487986" target="_blank" rel="noopener">SpaceXSI 开放 Grok 5 Beta：1.8T 循环 Transformer（100T tokens），Artificial Analysis 60 分追平前沿、工程双榜登顶</a></h3>
+    <p class="item-meta">Artificial Analysis 独立评测 @ArtificialAnlys · SiliconANGLE SpaceXSI opens Grok 5 beta（2026-12-31） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与架构：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/独立评测</span>SpaceX 旗下 AI 部门 SpaceXSI（前 xAI）于 12 月 31 日开启旗舰模型 <strong>Grok 5 Beta</strong>。技术上，Grok 5 采用 <strong>1.8 万亿参数循环 Transformer（Looped Transformer）</strong>架构——同一组网络层在推理时可多次循环复用，以相同参数量换取更深的计算深度——并在自研全新 C++ 训练栈上，使用 <strong>22 万张 NVIDIA GPU</strong>（Colossus 2，GB300 NVL72 机柜中位功耗达额定功率 86%）仅耗时 <strong>11 天</strong>完成 <strong>100 万亿 token</strong> 训练。</p><p><strong class="runin">关键证据与数字：</strong> 〔独立评测/官方〕在独立机构 <strong>Artificial Analysis Intelligence Index</strong> 上，Grok 5 拿到 <strong>60 分</strong>，较 Grok 4.7 暴涨 <strong>25 分</strong>，领先 Google Gemini 4 Neon（59 分），仅次于 Claude Opus 5.6（65）、Claude Fable 5.2（62）与 GPT-6.3 Astra（61）；在长程 Agent 知识工作基准 <strong>AA-Briefcase</strong> 上以 <strong>1,822 Elo 登顶第一</strong>，幻觉率仅 <strong>6%</strong>（AA 历史最低梯队）。官方工程测试中，面向汽车与 Optimus 机器人嵌入式开发的 <strong>TeslaBench</strong> 达 <strong>85.3%</strong>（超 Opus 5.6 的 82.7%），<strong>SpaceX 制导与控制（GNC）基准</strong>从 Grok 4.7 的 33.1% 飙升至 <strong>94.8%</strong>。定价上，标准 API 为 <strong>$2 / $6（每百万输入/输出 token，Beta 期半价）</strong>，CodeBench 4.1 单任务成本约 <strong>$4.27</strong>（Opus 5.6 为 $15.62）。</p><p><strong class="runin">局限：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/社区评论</span>即便在 SpaceXSI 自报榜单中，高难度推理 <strong>HLE-Diamond</strong>（60.2% vs Opus 5.6 的 75.9%）与终端工程 <strong>Terminal-Bench 4.1</strong>（67.7% vs 73.7%）仍落后于 Opus 5.6；1M 长上下文 Beta 后需按标准价 3 倍计费。AI2 研究者 Nathan Lambert 也直言该预览版跑分「有点怪」，真实场景体感仍待全面公测检验。</p><p><strong class="runin">与 Dong 的关系：</strong> 循环 Transformer 首次在 1.8T 级别前沿旗舰上得到大规模验证，同时 Grok 5 以明显更低的单任务成本把第一梯队门槛再次拉低——对于高消耗的 Coding Agent 场景，多模型路由的性价比选项又多了一张硬牌。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 3 分钟读 SiliconANGLE 报道与 Artificial Analysis 原帖，重点看 AA-Briefcase 与定价对比。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/SpaceXSI/status/2138737888007487986" target="_blank" rel="noopener">@SpaceXSI <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2138740972381184323" target="_blank" rel="noopener">@ArtificialAnlys <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/" target="_blank" rel="noopener">SpaceXSI opens Grok 5 beta <span style="opacity:.65">(siliconangle.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-2">
+    <h3 class="item-title"><a href="https://news.lavx.hu/article/river-1-base-packs-2-66t-parameters-into-52-8b-active-tokens-at-57-mfu" target="_blank" rel="noopener">4 人团队 60 天训出 2.66T 开源基座 River-1-Base：52.8B 激活参数、57.3% MFU，内置 235B Engram 条件记忆</a></h3>
+    <p class="item-meta">Aravind Srinivas @AravSrinivas（2026-12-31） · 原文 约 10 分钟（含完整架构拆解与 RL API 示例）</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/媒体</span>由 Igor Babuschkin（@ibab）领衔的 <strong>River AI</strong> 仅凭 <strong>4 人团队、约 60 天时间</strong>，在 <strong>2,304 张 NVIDIA GB300 GPU</strong> 上以 <strong>57.3% 的持续 MFU</strong>（算力利用率）从零预训练出 <strong>2.66 万亿总参 / 52.8B 激活参数（50.4:1 稀疏度）</strong>的开源权重基座 <strong>River-1-Base</strong>，原生支持 <strong>100 万 token 上下文</strong>。其架构几乎集齐了 2026 年底最前沿的稀疏与记忆优化：全 62 层 Latent MoE（1,536 选 16 专家 + 2 共享，token 先从 8192 维压到 4096 维再路由，NVLink 通信减半）；3:1 局部滑动窗口 GQA（2048 窗）+ 全局 Projected MLA（FP8 下每 token KV Cache 仅 <strong>576 字节</strong>，较传统 GQA 省 <strong>14.2 倍</strong>）；全局层去 RoPE（NoPE）配 Clipped SSMax + Exclusive Self-Attention；4 流双随机超连接残差（DS-mHC）；以及在第 1、30 层嵌入总计 <strong>234.98B 参数的 Engram n-gram 条件记忆查找表</strong>。</p><p><strong class="runin">证据与生态信号：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/一线动态</span>River-1-Base 仅用 <strong>15.42T tokens</strong>（约 4.88×10²⁴ FLOPs，显著低于 DeepSeek-V4-Pro-Base 的 33T 与估算 52T 的 Kimi K3.1 Pro），在 River 自己的 2026 年 12 月后截断开源代码评测集上取得 <strong>0.1856 BPB</strong>（低于复原版 Kimi K3.1 Pro 的 0.2057 与 DeepSeek-V4-Pro-Base 的 0.2413）。NVIDIA 官方转发祝贺，<strong>Perplexity CEO Aravind Srinivas</strong> 当天宣布将立刻对该模型展开后训练并接入 Perplexity Computer。</p><p><strong class="runin">局限：</strong> <span class="tag tag-tip">媒体</span>全部评测分数、复原基线与算力估算均来自 River 官方自测，尚无独立第三方复现；此外，其 <strong>River Open Model License</strong> 虽允许任意规模商用与二次训练，但附带条款要求<strong>任何公开发布的衍生模型名称中必须明确带有 "River"</strong>，在开源社区引发一定讨论。</p><p><strong class="runin">与 Dong 的关系：</strong> 4 人 60 天训出 2.66T 级别的架构示范极具冲击力——它说明小团队借助新一代硬件（GB300）与 Latent MoE + Engram 记忆等架构红利，也能在基座预训练效率上正面叫板巨头；同时其配套的 <code>river_client</code> 异步 RL 后训练接口也代表了「开源基座 + 领域定制 RL」的新商业形态。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 对大模型架构演进（Latent MoE / Projected MLA / Engram 记忆）感兴趣的读者非常值得花 8 分钟细读 LavX 拆解文。</p>
+    <p class="item-sources">
+      <a class="src" href="https://news.lavx.hu/article/river-1-base-packs-2-66t-parameters-into-52-8b-active-tokens-at-57-mfu" target="_blank" rel="noopener">River-1-Base packs 2.66T parameters into 52.8B active tokens at 57% MFU <span style="opacity:.65">(news.lavx.hu)</span></a>
+      <a class="src" href="https://x.com/AravSrinivas/status/2138703493225722043" target="_blank" rel="noopener">@AravSrinivas <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-3">
+    <h3 class="item-title"><a href="https://trustthebench.com/news/xing4-1-flash-china-telecom-open-weights" target="_blank" rel="noopener">中国电信开源 Xing4.1-Flash（星辰）：285B MoE 纯华为昇腾 910C 训练，Apache 2.0 冲进 AA 开源前十</a></h3>
+    <p class="item-meta">Nathan Lambert @natolambert（2026-12-30/31） · 原文 约 5 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/独立评测</span>中国电信 AI 团队（XingChen-AGI）于 12 月 30 日在 Hugging Face 以 <strong>Apache 2.0</strong> 协议正式发布 <strong>Xing4.1-Flash</strong>（摘掉 11 月 Preview 标签）。模型为 <strong>285B 总参 / 17B 激活参数</strong>稀疏 MoE，原生 <strong>1M 上下文</strong>，最大看点在于<strong>完全不依赖 NVIDIA 硬件</strong>——全程在 <strong>8,192 张华为昇腾 910C NPU</strong> 上基于 <strong>MindSpore</strong> 框架训练。为适配昇腾 910C 的矩阵算力特性，团队刻意采用 <strong>45 层、hidden size 4096 的「宽而浅（wide-and-shallow）」设计</strong>，并在 MLA + DeepSeek Sparse Attention 之上提出 <strong>IndexShare</strong>：每 4 层共享一套 top-K 索引，将索引器运行次数减少 <strong>75%</strong>。</p><p><strong class="runin">关键证据：</strong> <span class="tag tag-tip">独立评测</span>在 <strong>Artificial Analysis Intelligence Index</strong> 独立评测中，Xing4.1-Flash 获得 <strong>33 分</strong>，位列 22 个大型开源权重模型<strong>第 9 名</strong>。AI2 研究者 Nathan Lambert 在 X 上专门点赞称，一家海外圈此前几乎没关注过的机构用 286B 参数、纯昇腾芯片冲进开源前十，「LLM 领域永远要做好被惊喜的准备」。</p><p><strong class="runin">局限：</strong> 〔媒体/独立评测〕模型卡中关于编码与 Agent 基准的领先成绩仍为厂商自报；33 分的 AA 独立综合分虽然证明了纯国产算力栈的工程可行性，但距离最头部开源旗舰（如 DeepSeek V4.1 Flash）仍有明显身位差。</p><p><strong class="runin">与 Dong 的关系：</strong> 标志国产非英伟达训练栈（昇腾 910C + MindSpore）在「硬件协同架构设计（宽浅层 + IndexShare）」上已经能稳定产出进入国际独立榜单前十的开源权重模型。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 扫读 TrustTheBench 摘要即可（3 分钟），信息已经很浓缩。</p>
+    <p class="item-sources">
+      <a class="src" href="https://trustthebench.com/news/xing4-1-flash-china-telecom-open-weights" target="_blank" rel="noopener">Xing4.1-Flash: China Telecom's 285B open model on Ascend <span style="opacity:.65">(trustthebench.com)</span></a>
+      <a class="src" href="https://x.com/natolambert/status/2138661255640416536" target="_blank" rel="noopener">@natolambert <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s2-4">
+    <h3 class="item-title"><a href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank" rel="noopener">Telegram 将端侧语音识别模型 TinyASR 改为 Apache 2.0 开源：34 MB 离线运行，部分榜单击败 13 倍大模型</a></h3>
+    <p class="item-meta">Artificial Analysis @ArtificialAnlys（2026-12-29/31） · 原文 约 4 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/独立评测</span>Telegram 将自研端侧语音转文字库 <strong>TinyASR</strong> 切换为 <strong>Apache 2.0</strong> 开源。它用 <strong>Rust 运行时</strong>搭配 38 个 INT4 量化语言包（覆盖 <strong>75 种语言与文字变体</strong>），每个语言包仅 <strong>30–38 MiB（约 60M 参数）</strong>，通过滑动窗口流式处理长音频，无需 GPU 即可在手机、笔记本 CPU 乃至<strong>浏览器 WebAssembly</strong> 中完全离线运行。架构采用 Zipformer / 新版 Zapformer 编码器与两阶段解码（先快速贪心出实时字幕，再做 beam=4 全上下文精修）。</p><p><strong class="runin">关键数字与局限：</strong> <span class="tag tag-tip">独立评测</span>在 Artificial Analysis 12 月 31 日发布的独立评测中，TinyASR 在 <strong>VoxPopuli</strong> 上录得 <strong>3.3% WER</strong>，击败参数量大它约 13 倍的 Whisper Large v3 Turbo（3.9%）；Telegram 自测在 197 项共享测试中 193 项赢过 Whisper Small。但在 AA-WER v2.2 综合榜上它仅排 <strong>第 68/72 名（7.3% WER）</strong>，商业财报场景 Earnings22 为 12.4%，与昨天刚登顶 AA-WER 榜首（1.58% WER）的云端 <strong>Qwen-Audio-4-ASR</strong> 不在一个精度量级。</p><p><strong class="runin">与 Dong 的关系：</strong> 作为前端/全栈工程师，<strong>34 MB + Rust + WebAssembly 浏览器内零后端离线语音识别（Apache 2.0）</strong>非常适合拿来做 Web 端个人 Agent 的本地语音输入入口或隐私敏感型桌面/浏览器插件。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 需要做前端离线语音交互时值得花 4 分钟读原文并收藏仓库，否则看本条摘要即可。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank" rel="noopener">Telegram Releases TinyASR, a 34 MB Speech Recognition Model <span style="opacity:.65">(marktechpost.com)</span></a>
+      <a class="src" href="https://x.com/ArtificialAnlys/status/2138500453684142512" target="_blank" rel="noopener">@ArtificialAnlys <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    元旦档模型分化极其清晰：云端旗舰拼循环架构与极限算力效率（Grok 5、River-1-Base），国产算力拼硬件协同开源（Xing4.1-Flash），端侧交互拼几十 MB 级 WebAssembly 零延迟离线（TinyASR）。
+  </div>
+</section>
+<section class="section" id="s3">
+  <header class="sec-head">
+    <span class="sec-num">第 03 节</span>
+    <h2 class="sec-title">世界模型 / 具身</h2>
+  </header>
+  <p class="sec-lead">世界模型在 2026 年底正式跨过「只能看不能用」的门槛，但同期一篇来自上海交大的论文也用硬核对照提醒大家：在刚体物理控制里，优化到极致的无模型 RL 依然能打赢世界模型代理。</p>
+
+  <article class="item" id="s3-1">
+    <h3 class="item-title"><a href="https://seed.bytedance.com/en/blog/world-model-seedworld-launch" target="_blank" rel="noopener">字节跳动 Seed 发布 SeedWorld 1.0 Preview：「可编程世界模型」五榜第一，虚拟强化学习把真机成功率拉至 70.7%</a></h3>
+    <p class="item-meta">ByteDance Seed 官方博客 World Model SeedWorld Launch（2026-12-29 发布，12-31 实测与讨论发酵） · 原文 约 6 分钟（含多组交互与真机演示）</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">官方</span>字节跳动 Seed 团队发布 <strong>SeedWorld 1.0 Preview</strong>，明确提出<strong>「可编程世界模型（Programmable World Model）」</strong>范式：不再只靠一句提示词盲抽视频，而是把<strong>空间 3D 布局、物体运动轨迹、相机视角与事件逻辑</strong>拆成可独立操控的接口。用户可以从单图、草图或 3D 布局搭建 4D 世界，在连续交互中同时混合键鼠操控、拖拽轨迹与自然语言指令（甚至冻结时间实现「子弹时间」绕拍），并<strong>原生联合生成视频、环境音、人物对白与音乐</strong>；长时交互中离开视野的物体与房间在折返后仍能保持几何与外观记忆。</p><p><strong class="runin">关键证据与数字：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">/媒体报道</span>截至 2026 年 12 月 15 日评测，SeedWorld 1.0 Preview 在物理预测、音视频物理、相机控制、交互导航与长时仿真 <strong>5 项公开世界模型基准上全部刷新 SOTA</strong>。更具说服力的是具身闭环验证：团队用 SeedWorld 当环境模拟器，对视觉-语言-动作（VLA）机器人策略在世界模型内做强化学习，随着模型内 RL 算力从 <strong>1× 扩展到 64×</strong>，真实物理机器人的任务成功率单调稳步上升；据同期社区实测与报道，真机任务成功率由基线 <strong>41.6% 提升至 70.7%</strong>。</p><p><strong class="runin">局限：</strong> <span class="tag tag-ok">官方</span>目前仅开放 Preview 候补名单（Waitlist）供合作伙伴试用，未公布开源计划、模型参数规模以及交互端到端延迟数据，真实机器人的 41.6% → 70.7% 提升细节仍待完整技术报告公布。</p><p><strong class="runin">与 Dong 的关系：</strong> 兼具 Dong 关注的两条线——既是「在世界模型里做 RL 自我迭代」的典型落地证据，其「3D 布局 + 相机轨迹 + 音画同步」的可编程范式也直接预示了下一代 AI 短片与互动叙事工具的形态。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 5 分钟打开官方博客看交互演示与 VLA 缩放曲线。</p>
+    <p class="item-sources">
+      <a class="src" href="https://seed.bytedance.com/en/blog/world-model-seedworld-launch" target="_blank" rel="noopener">World Model SeedWorld Launch <span style="opacity:.65">(seed.bytedance.com)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s3-2">
+    <h3 class="item-title"><a href="https://arxiv.org/abs/2612.45543" target="_blank" rel="noopener">上海交大主导团队开源《FlashMimic》：单张 H200 训 1.5 小时，无模型 RL 达成 99.97% 全身动作跟踪、漂移比世界模型低 58.9%</a></h3>
+    <p class="item-meta">arXiv FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL（Zhanxiang Cao 等 / 上海交大、清华 AIR、UC Berkeley 等 · 原文 约 20 分钟（论文全文，含算法-系统协同细节与 G1 真机实验）</p>
+    <div class="item-body"><p><strong class="runin">解决什么问题：</strong> <span class="tag tag-ok">论文</span>想让一台人形机器人只靠单个机载控制器就学会跟踪十几万段全身动作，传统无模型强化学习（MFRL）往往要在 GPU 集群上训一整周；近年兴起的可微世界模型强化学习（MBRL）虽把训练压到单卡，但学出来的动力学代理模型为了速度牺牲了精度——预测误差在闭环控制里不断累积导致全局漂移，一遇离散接触、崎岖地形或新体型就容易失真。团队要回答一个犀利问题：<strong>直接跑在刚体物理引擎里的无模型 RL，能不能同样打进单卡小时级训练，而且跟踪更准？</strong></p><p><strong class="runin">一句话方法：</strong> 通过<strong>算法-系统协同设计</strong>（batch-independent 残差策略 + 分通道分布式价值分解 + 单进程双流 CUDA Graphs + host-pinned 零拷贝动作库存储），让 off-policy 无模型 RL 在单卡上高速直训刚体物理。</p><p><strong class="runin">数据构造与训练简述：</strong> 直接在刚体物理仿真引擎中面向 <strong>129,000 段动作库</strong>训练通用跟踪策略，单张 <strong>NVIDIA H200 GPU 仅需 1.5 小时</strong>（且无需分片即可在消费级 GPU 上训练），并扩展到带高程感知的复杂地形与第二种人形机器人构型。</p><p><strong class="runin">关键数字：</strong> 在 129k 动作库上实现 <strong>99.97% 无摔倒完成率</strong>与亚厘米级局部误差，平均根部漂移比同预算的 <strong>PartyMimic 世界模型低 58.9%</strong>；面对 52 名未见演员达成 <strong>94.13% 严格通过率</strong>，训练外数据集 LAFAN1 达 <strong>62.45% 严格通过率</strong>；在真实 <strong>Unitree G1</strong> 人形机器人上完成 <strong>40/40 有缆测试</strong>。</p><p><strong class="runin">局限：</strong> <span class="tag tag-ok">论文</span><span class="tag-q">/社区评论</span>作者坦诚，在「仰卧地面起身」这类强接触恢复动作上，世界模型方法仍保持更高存活率；另外社区也指出，论文的 99.97% 等高分均为仿真成绩，目前真机硬件测试仅覆盖平地 10 个有缆动作。</p><p><strong class="runin">坦率短评：</strong> 一记非常漂亮的「反泡沫」工程论文——当全行业都在神化世界模型替代仿真器时，FlashMimic 证明只要把 CUDA Graphs 和零拷贝数据通路抠到极致，老派刚体物理 + 无模型 RL 照样能单卡 90 分钟训完且精度吊打动力学代理。</p><p><strong class="runin">与 Dong 的关系：</strong> 帮 Dong 建立对世界模型边界的清醒判断：世界模型擅长开放语义、长程想象与视觉-物理联合预测（如 SeedWorld），但在精确刚体接触与低漂移控制上，真实物理引擎 + 高效工程化 MFRL 依然有不可替代的优势。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 不做机器人底层控制只需读摘要（2 分钟）；对 CUDA/RL 系统优化有兴趣可跳读系统设计章节。</p>
+    <p class="item-sources">
+      <a class="src" href="https://arxiv.org/abs/2612.45543" target="_blank" rel="noopener">FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL <span style="opacity:.65">(arxiv.org)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    SeedWorld 展示了「世界模型内做 RL 提升真机策略」的上限潜力，而 FlashMimic 则划清了界限：在刚体精确跟踪上，把工程做到极致的无模型 RL 仍比学习型动力学代理更稳。
+  </div>
+</section>
+<section class="section" id="s4">
+  <header class="sec-head">
+    <span class="sec-num">第 04 节</span>
+    <h2 class="sec-title">AIGC 视频生成</h2>
+  </header>
+  <p class="sec-lead">今天视频生成板块出现两条极具启发性的新路线：一条是在不重训模型的前提下「用 LLM 写代码直接修潜空间」，另一条是跳出纯像素扩散、用多 Agent 驱动 3D 资产与 Unreal Engine 5.9 拍片。</p>
+
+  <article class="item" id="s4-1">
+    <h3 class="item-title"><a href="https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/" target="_blank" rel="noopener">CMU 提出 Latent Space Programming（LSP）：不改权重、让 LLM 写代码操控视频模型潜空间，MiniMax-H3 物理准确率从 39.8% 飙升至 64.9%</a></h3>
+    <p class="item-meta">项目主页 Latent Space Programming（2026-12-31） · 原文 约 6 分钟</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-ok">论文</span><span class="tag-q">/项目页</span>卡内基梅隆大学（CMU）研究者提出免训练控制层 <strong>Latent Space Programming（LSP）</strong>：完全冻结生成模型权重，让前沿 LLM（实验用 GPT-6.3 Astra 与 Sol 6.2）按「写潜空间程序 → 运行生成 → 检查输出 → 修改代码」最多迭代 5 轮，直接编程干预视频模型（主基座为 33B 稠密模型 <strong>MiniMax-H3</strong>）的三类内部状态：</p><ol><li><strong>编码器特征</strong>：在空间或时间维度平移，实现精确运镜（如给托尼·霍克 900° 滑板片段加上 32° 环绕与 1.5× 推镜）；</li><li><strong>采样中的含噪潜变量</strong>：仅对局部 patch 重噪精修（最后一步修瑕疵仅改了 154,560 个潜空间位置中的 <strong>290 个</strong>）；</li><li><strong>注意力模式</strong>：强行把运动物体与早先帧绑定、同步逆光方向。面对最长 1 分钟的长视频，LLM 还会维护外部场景账本（如棋盘状态）。</li></ol><p><strong class="runin">关键数字：</strong> <span class="tag tag-tip">作者自报</span>在 <strong>Physics-IQ Verified</strong> 图生视频上，MiniMax-H3 单独跑仅 <strong>39.8%</strong>，接入 Sol 6.2 升至 <strong>61.1%</strong>，接入 GPT-6.3 Astra 飙升至 <strong>64.9%</strong>（超前 SOTA 55.1%）；视频生视频从 <strong>47.9% 升至 72.2%</strong>（超 Odyssey-3 Pro 的 66.1%）；<strong>World Models' Last Exam in Physics</strong> 从 <strong>54.9% 升至 70.5%</strong>（超前 SOTA 62.17%）。同一范式还泛化到音频计数、蛋白质折叠（ESMFold2 构象 TM-score 0.620 → 0.882）、细胞成像与机器人策略（GR00T N1.6 抓杯 5.5% → 14.25%）。</p><p><strong class="runin">局限：</strong> <span class="tag tag-tip">媒体审读</span>MarkTechPost 明确提醒：所有分数目前为作者自报（12 月 31 日公开榜单尚未收录），对比基线用的是 best-of-8 提示词采样而 LSP 用了多轮 LLM 代码修改，且<strong>未披露推理成本、尚未开源代码</strong>；在图像编辑上（4.19/5）仍略低于原生微调模型 Qwen-Image-2.1（4.28）。</p><p><strong class="runin">与 Dong 的关系：</strong> 对想做小说改编 AI 短片的 Dong 来说，这是一条极其性感的控制思路——未来精准调镜头、保物理一致性、局部修穿帮未必非要重训或赌抽卡，<strong>「强推理 LLM 写代码操控开源视频模型中间层」</strong>有望成为可控视频工作流的新范式。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 值得花 4 分钟逛一下项目主页看滑板运镜与局部潜空间修复的直观对比。</p>
+    <p class="item-sources">
+      <a class="src" href="https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/" target="_blank" rel="noopener">CMU's Latent Space Programming Lifts MiniMax-H3 to 64.9% on Physics-IQ <span style="opacity:.65">(marktechpost.com)</span></a>
+      <a class="src" href="https://latent-space-programming.github.io/" target="_blank" rel="noopener">Latent Space Programming <span style="opacity:.65">(latent-space-programming.github.io)</span></a>
+    </p>
+  </article>
+  <article class="item" id="s4-2">
+    <h3 class="item-title"><a href="https://x.com/AravSrinivas/status/2138488237668934141" target="_blank" rel="noopener">Perplexity Computer 实战演示：GPT-6.3 Astra 统筹 Claude Opus 5.6 多 Agent 团队，在 Unreal Engine 5.9 做出两分钟科幻短片</a></h3>
+    <p class="item-meta">Aravind Srinivas（Perplexity CEO）@AravSrinivas（2026-12-31） · 原文 约 2 分钟（原帖含演示视频）</p>
+    <div class="item-body"><p><strong class="runin">核心动态与管线：</strong> <span class="tag tag-ok">官方</span><span class="tag-q">演示</span>Perplexity CEO Aravind Srinivas 晒出 <strong>Perplexity Computer</strong> 的一条完整短片制作案例：由 <strong>GPT-6.3 Astra</strong> 担任总导演/调度，协调一组 <strong>Claude Opus 5.6</strong> 子 Agent 分工协作——先调用 <strong>Nano Banana 3</strong> 生成概念美术图，再用 <strong>Tripo H3.5</strong> 把参考图转为高精度 3D 模型资产，最终导入 <strong>Unreal Engine 5.9</strong> 完成场景搭建、镜头编排与渲染，产出一部 2 分钟科幻短片（宇航员登陆异星发现山峰竟是活体巨人）。</p><p><strong class="runin">局限：</strong> <span class="tag tag-guess">推测</span>属于官方精选演示，未公开端到端耗时、Token 消耗及过程中人工纠偏的次数；3D 引擎管线在镜头稳定性与空间一致性上天然强于纯视频扩散，但人物微表情与自然表演门槛仍高。</p><p><strong class="runin">与 Dong 的关系：</strong> 正契合 Dong 探索的 AI 短片方向——2027 年做中长篇或强世界观短片时，可以把<strong>「多 Agent 编排 + 3D 资产生成 + UE 渲染」</strong>和「纯视频扩散模型」当成两条互补管线来组合，而不必把所有一致性压力都压在视频扩散抽卡上。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 2 分钟看原帖视频即可，直观感受多 Agent 驱动 3D 引擎的成品水准。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/AravSrinivas/status/2138488237668934141" target="_blank" rel="noopener">@AravSrinivas <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    视频创作正从「单模型提示词抽卡」裂变为两条工程化路径：一条是用 LLM 编程精修视频扩散潜空间（LSP），另一条是用多 Agent 驱动 3D 资产与传统图形引擎（Perplexity + UE 5.9）。
+  </div>
+</section>
+<section class="section" id="s5">
+  <header class="sec-head">
+    <span class="sec-num">第 05 节</span>
+    <h2 class="sec-title">高效使用 AI / Agent</h2>
+  </header>
+  <p class="sec-lead">跨年节点上，两位一线工程领袖不约而同把 2027 年 Agent 落地的关键指向同一个词：<strong>验证与治理（Verification &amp; Governance）</strong>，而不是继续卷提示词技巧。</p>
+
+  <article class="item" id="s5-1">
+    <h3 class="item-title"><a href="https://x.com/addyosmani/status/2138534760326774900" target="_blank" rel="noopener">Agent 工程跨年共识：Addy Osmani 谈「复利式验证闭环」，Harrison Chase 强调「自有 Harness + 治理型云运行时」</a></h3>
+    <p class="item-meta">Harrison Chase @hwchase17 / 自有 Harness 讨论（2026-12-31） · 原文 约 3 分钟（一组短帖）</p>
+    <div class="item-body"><p><strong class="runin">核心观点与方法：</strong> <span class="tag tag-tip">一线实践</span></p><ol><li><strong>Addy Osmani（知名 Web 工程实践者，原帖超 2,100 赞）</strong>总结道，过去一年唯一没有过期的 Agent 建议就是「找到让 Agent 自己检查工作的方法」，而且这条建议具有<strong>复利效应<strong class="runin">。他给出一条可直接照搬的动作：</strong>每次你在 Code Review 里抓到一个漏网 Bug，不要只让 Agent 把 Bug 修掉，还要追问「为什么你自己的测试没拦住它」</strong>——是压根没跑起来，还是测试本身就写错了？然后立刻把这次教训固化成一条属性测试（property test）、lint 规则，或写进 Agent 的 <code>verify</code> Skill 步骤里；同时人类也要定期 Review 验证层本身，别盲信测试。</li><li><strong>Harrison Chase（LangChain CEO）</strong>同日连发三帖勾勒 2027 年持久化 Agent 的工程重心：一是<strong>最低限度也要把自己的 Harness（编排壳）与模型厂商解耦</strong>，尤其是 <strong>traces（轨迹日志）和从中派生的 evals（评测集）必须完全掌握在自己手里</strong>；二是随着模型能力跃升，团队花在 Harness 上的精力正迅速从「Prompt 链和上下文工程奇技淫巧」转向<strong>治理型云运行时（governed cloud runtimes）</strong>——把工具鉴权、持久化执行（durable execution）与策略引擎合为一体。</li></ol><p><strong class="runin">局限：</strong> <span class="tag tag-guess">推测</span>对个人小项目或一次性原型而言，直接用模型厂商内置 Harness（如 Codex / Claude Code 原生外壳）往往效率更高，Harrison Chase 也承认存在适合直接用厂商 Harness 的场景，不必过度设计。</p><p><strong class="runin">与 Dong 的关系：</strong> Dong 日常使用 Codex 做 React/全栈开发，同时以构建 Agent 系统为长期目标。Addy Osmani 的「Review 漏网 Bug → 追问为何漏测 → 沉淀进 <code>verify</code> Skill / lint」今天就能直接加进 Codex 的日常开发流程里，属于零成本、持续复利的小习惯。</p></div>
+    <p class="item-verdict"><strong>是否值得读原文</strong> · 两条原帖加起来不到 2 分钟，推荐直接点开收藏。</p>
+    <p class="item-sources">
+      <a class="src" href="https://x.com/addyosmani/status/2138534760326774900" target="_blank" rel="noopener">@addyosmani <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/hwchase17/status/2138711492568764815" target="_blank" rel="noopener">@hwchase17 <span style="opacity:.65">(x.com)</span></a>
+      <a class="src" href="https://x.com/hwchase17/status/2138747031430865391" target="_blank" rel="noopener">自有 Harness 讨论 <span style="opacity:.65">(x.com)</span></a>
+    </p>
+  </article>
+
+  <div class="callout-trend">
+    <span class="label">小结</span>
+    2027 年用好 Agent 的分水岭不再是「谁会写更长的 Prompt」，而是谁的验证闭环会随每次踩坑自动变厚、谁把轨迹与评测资产握在自己手里。
+  </div>
+</section>
+<section class="section" id="s6">
+  <header class="sec-head">
+    <span class="sec-num">第 06 节</span>
+    <h2 class="sec-title">X 热点精选</h2>
+  </header>
+  <div class="sec-lead item-body"><p>以下精选过去 24 小时 X 上信息量高、来自权威人士与独立评测机构的 AI 观点与动态（与正文去重）：</p><ul><li>**Sebastian Raschka（<a href="https://x.com/rasbt/status/2138643560694157364" target="_blank" rel="noopener">@rasbt</a>，知名开源模型架构研究者）**：发布年度万字复盘 <a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026" target="_blank" rel="noopener">《The State of LLMs 2026》</a> 与 2027 五大预测——全年共统计 <strong>98 次</strong>重要开源权重发布（12 月最密集），估算开源落后闭源约 <strong>3–6 个月</strong>且 2027 年差距大概率维持；文章最反直觉的图表显示，OpenAI 在 2026 年单年预训练 Loss 降幅（0.89 → 0.76）就超过去三年总和，「预训练撞墙论」并未成真。点评：元旦假期最值得精读的一篇技术年终总览，架构演进与训练趋势一文看透。</li><li>**Noam Brown（<a href="https://x.com/polynoamial/status/2138761582499000813" target="_blank" rel="noopener">@polynoamial</a>，OpenAI 推理研究科学家）× Ethan Mollick（<a href="https://x.com/emollick/status/2138769285958815929" target="_blank" rel="noopener">@emollick</a>，沃顿商学院教授）<strong>：Noam 回顾 9 年前在 Reddit AMA 押注「AI 十年内写不出能获文学奖的原创长篇小说」，如今模型都攻克了千禧年数学难题却仍写不好长篇小说；但他决定在最后一年反押自己——预测</strong>2027 年底前 LLM 将能独立写出获奖级长篇小说**。Ethan Mollick 转发点评：这正是当前 AI 最显眼的「锯齿前沿（jagged frontier）」——长篇叙事、原创情节、差异化人物与反套路主题仍是硬骨头。点评：对关注小说改编 AI 短片的读者很有启发，长篇叙事一致性正是 2027 年值得紧盯的能力跃迁点。</li><li>**Nathan Lambert（<a href="https://x.com/natolambert/status/2138749925655515338" target="_blank" rel="noopener">@natolambert</a>，AI2 研究者 / Interconnects 作者）<strong>：在跨年夜连番发布中给出冷静短评——点评</strong>Grok 5 Preview** 在 Artificial Analysis 上落后 Gemini 4 Neon 发布节奏 45 天，且基准分布「有点怪」、真实使用差距可能比跑分更大，但仍是 xAI/SpaceXSI 训练体系「起死回生」的关键节点。点评：官方榜单热闹时，最需要这种盯紧真实体感与时间差的一线冷静视角。</li><li>**Artificial Analysis（<a href="https://x.com/ArtificialAnlys/status/2138788466439942280" target="_blank" rel="noopener">@ArtificialAnlys</a> / <a href="https://x.com/ArtificialAnlys/status/2138783687521235232" target="_blank" rel="noopener">Claude 5.6 对比</a>，独立 AI 评测机构）<strong>：同步放出 <code>AA-PersonalityBench</code> 风格评测——</strong>Grok 5<strong>在透明度与信息量上得分很高（擅长标注细微差别、承认不确定性）；而</strong>Claude Opus 5.6 / Sonnet 5.6** 相比前代更温暖、回复更短，但信息量和条理感有所下降。同期 X 上不少开发者反馈 Opus 5.6 在无关任务中擅自改写或删除代码，提示 2027 年用强自主 Coding Agent 时，严格的 Git Diff 审查依然不可省。</li></ul></div>
+</section>
+
+<section class="summary" id="summary">
+  <h2>总览</h2>
+  <table class="overview">
+    <thead><tr><th>方向</th><th>近况一句话</th></tr></thead>
+    <tbody>
+      <tr><td>RSI 自我迭代</td><td>KAUST / Schmidhuber 团队提出 Looped-RSI，用周期性群体整合 + 独立整合改进器最高超越 HyperAgent 9.9 倍，甚至能从全员 0 分群体中整出 80% 准确率。</td></tr>
+      <tr><td>模型能力进展</td><td>SpaceXSI 开放 1.8T 循环 Transformer Grok 5 Beta（AA 60 分、$2/$6）；4 人团队 60 天训出 2.66T 开源基座 River-1-Base（57.3% MFU）；中国电信纯昇腾 285B Xing4.1-Flash 进 AA 开源前十；Telegram 开源 34 MB 端侧 TinyASR。</td></tr>
+      <tr><td>世界模型 / 具身</td><td>字节 SeedWorld 1.0 Preview 五榜登顶，虚拟 RL 将真机成功率拉至 70.7%；上海交大 FlashMimic 单卡 H200 1.5 小时无模型 RL 达 99.97% 跟踪、漂移比世界模型低 58.9%。</td></tr>
+      <tr><td>AIGC 视频生成</td><td>CMU 提出免训练 Latent Space Programming，让 LLM 写代码操控 MiniMax-H3 潜空间使物理准确率 39.8% → 64.9%；Perplexity 演示多 Agent 驱动 UE 5.9 产出 2 分钟科幻短片。</td></tr>
+      <tr><td>高效使用 AI / Agent</td><td>Addy Osmani 建议把每次漏网 Bug 沉淀进 Agent 的 verify Skill 形成复利；Harrison Chase 强调自有 Harness、自握 traces/evals 与治理型云运行时。</td></tr>
+      <tr><td>X 热点精选</td><td>Sebastian Raschka 发布《The State of LLMs 2026》（98 款开源模型、预训练未撞墙）；Noam Brown 押注 2027 年底前 AI 写出获奖级长篇小说；AA-PersonalityBench 对比 Grok 5 与 Claude 5.6 写作风格。</td></tr>
+    </tbody>
+  </table>
+  <!-- optional --><div class="note"><strong class="runin">阅读建议：</strong> 如果元旦只有 10 分钟，优先看三项：<strong>KAUST《Looped-RSI》</strong>（把分散的失败探索整合出质变，对 Skill 级自进化极有启发）、<strong>River-1-Base 架构拆解</strong>（4 人 60 天如何用 Latent MoE + Projected MLA + Engram 记忆训出 2.66T 开源基座）、以及 <strong>CMU Latent Space Programming</strong>（免训练让 LLM 写代码直接修视频模型潜空间与物理一致性）。</div>
+</section>
+</main>
+
+<footer class="site">由 AI资讯小能手 整理 · 2027-01-01（CST）</footer>
+</div>
+</div>
+
+<script>
+/* v3: sidebar TOC — collapse on narrow, highlight current section/item (page works without JS) */
+(function(){
+  var box=document.querySelector('.toc-box'); var mq=window.matchMedia('(min-width:900px)');
+  function sync(){ if(mq.matches) box.open=true; else box.open=false; } sync();
+  mq.addEventListener&&mq.addEventListener('change',sync);
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(){ if(!mq.matches) box.open=false; }); });
+  var links=[].slice.call(document.querySelectorAll('.toc a')); var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var nav=document.querySelector('.toc-nav'), tick=false;
+  function update(){ tick=false; var y=window.innerHeight*0.3, curSec=null, curItem=null;
+    targets.forEach(function(el){ if(el.getBoundingClientRect().top<=y){ if(el.tagName==='ARTICLE') curItem=el; else {curSec=el; curItem=null;} } });
+    links.forEach(function(a){a.classList.remove('is-current')});
+    [curSec,curItem].forEach(function(el){ if(el&&map[el.id]){ map[el.id].classList.add('is-current'); } });
+    var c=curItem&&map[curItem.id]||curSec&&map[curSec.id];
+    if(c&&mq.matches){ var r=c.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(r.top<nr.top+40||r.bottom>nr.bottom-40) nav.scrollTop+=r.top-nr.top-nr.height/3; }
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true; requestAnimationFrame(update);} },{passive:true}); update();
+})();
+</script>
+</body>
+</html>
